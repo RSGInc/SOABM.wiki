@@ -69,4 +69,4 @@ scenario folder since it is referenced in the RunModel.bat via `..\dependencies`
 
 ## Running the Model
 
-Open a DOS command window in the scenario folder and run RunModel.bat
+Open a DOS command window in the scenario folder and run RunModel.bat.  Make sure to edit any inputs in the inputs folder if needed.
