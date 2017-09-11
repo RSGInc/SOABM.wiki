@@ -57,7 +57,7 @@ root/scenario_name/
   config/ – ORRAMP properties file, ORRAMP JPPF config files
     cvm/ – CVM model parameters
     visum/ – skimming procedure files
-  inputs/ – Popsyn input files, VISUM scenario version file, external model input files
+  inputs/ – Popsyn files, VISUM scenario version file, external model files, etc.
   logs/ – ORRAMP output log files
   outputs/ – all model outputs – skims, trip lists, matrices, etc.
   scripts/ – VISUM skimming, OMX reader/writer, external model, CVM
