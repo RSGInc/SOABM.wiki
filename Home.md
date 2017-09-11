@@ -7,32 +7,41 @@ The SOABM is a collection of travel modeling components.  The core components of
   - External model – ODOT’s external travel model based on select link analysis flows from SWIM at each SOABM external station location.
   - RunModel – A DOS batch program for running the overall model system.
 
-## Contents
-
+## Template and Source Files
+This repo includes the following resources:
   - source: Java source code and dependencies for building the AB demand model program
   - template: Template full model setup (except for inputs) for the Southern Oregon ABM
   - dependencies.zip: Complete Java, Python, and R installs for running the model
-  
-## Installation
-Check out the repository. This repository uses [`git-lfs`](https://git-lfs.github.com), which the user will need to install separately.
 
-```sh
+## Inputs / Tests
+The complete set of inputs are stored [here](https://github.com/RSGInc/SOABMTest) in a private repository.
+
+## Download Setup and Inputs
+Check out this repository. This repository uses [`git-lfs`](https://git-lfs.github.com), which the user will need to install separately.
+
+```
 # with git-lfs installed
 git clone https://username:password@github.com/rsginc/SOABM
 ```
 
-If you clone the repository before installing `git-lfs`, you can download the large file resources with
+Check out the [SOABMTest](https://github.com/RSGInc/SOABMTest) repository. This repository uses [`git-lfs`](https://git-lfs.github.com) as well.
 
-```sh
-git lfs fetch
+```
+# with git-lfs installed
+git clone https://username:password@github.com/rsginc/SOABMTest
 ```
 
-On initial checkout, the user will need to:
+## Setup 
+On initial checkout/download, the user will need to:
+  
+  - Create a scenario folder with a scenario specific name such as NoBuild2040 
+  - Expand dependencies.zip, which includes versions of Java, Python, and R.  The downloaded file should be hundreds of MBs.  If not, git lfs is probably not working correctly on your machine.  The dependencies folder must be next to the scenario folder since it will be used by multiple scenarios.
+  - Copy the Template folder contents to the scenario folder.
+  - Copy the inputs from the SOABMTest repository to the inputs folder in the new scenario folder.  Or use your own inputs.
 
-  1. Expand dependencies.zip: included versions of Java, Python, and R.  This file should be hundreds of MBs.  If not, git lfs is probably not working correctly on your machine.  
-  2. Ensure [Visum 16](http://vision-traffic.ptvgroup.com/en-us/products/ptv-visum/) is installed.  The user will need to install a licensed version of this software prior to running the model.
+Ensure [Visum 16](http://vision-traffic.ptvgroup.com/en-us/products/ptv-visum/) is installed.  The user will need to install a licensed version of this software prior to running the model.
 
-The current version of the model requires a computer with a 64-bit Windows operating system. The computer should have 40 GB+ RAM, and at least 100 GB of free space on the model hard drive.
+The current version of the model requires a computer with a 64-bit Windows. The computer should have 40 GB+ RAM, and at least 100 GB of free space on the model hard drive.
 
 ## File Structure
 The installed model has a general file structure as shown below (all paths relative to the installation location):
