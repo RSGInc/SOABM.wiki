@@ -4,8 +4,8 @@
 
 ### CONTENTS
 
-- OVERVIEW
-* [[Overview]]
+* OVERVIEW
+  * [[Overview]]
   * [[Model Components]]
 
 **2.0 HARDWARE AND SOFTWARE SETUP**
