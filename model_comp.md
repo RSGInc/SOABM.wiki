@@ -1,4 +1,4 @@
-## 1.2  |   MODEL COMPONENTS
+## 1.2  |     MODEL COMPONENTS
 
 The SOABM is a collection of travel modeling components. The core components of the system are:
 
