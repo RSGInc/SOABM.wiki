@@ -4,7 +4,7 @@
 
 ### CONTENTS
 
-1. 0 OVERVIEW
+1. OVERVIEW
 1. 1. [[Overview]]
 1. 2. [[Model Components]]
 
