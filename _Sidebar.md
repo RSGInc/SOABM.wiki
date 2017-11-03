@@ -4,9 +4,9 @@
 
 ### CONTENTS
 
-* OVERVIEW
-  * [[Overview]]
-  * [[Model Components]]
+1. OVERVIEW
+1. 1. [[Overview]]
+1. 1. [[Model Components]]
 
 **2.0 HARDWARE AND SOFTWARE SETUP**
 2.1. [[Hardware Requirements]](hard_soft_setup)
