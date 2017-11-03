@@ -7,10 +7,9 @@
 * OVERVIEW
   * [[Overview]]
   * [[Model Components]]
-
-**2.0 HARDWARE AND SOFTWARE SETUP**
-2.1. [[Hardware Requirements]](hard_soft_setup)
-2.2. [[Software Requirements]](hard_soft_setup)
-2.3. [[Template Model Setup]](hard_soft_setup)
-2.4. [[Running the Model]](hard_soft_setup)
+* HARDWARE AND SOFTWARE SETUP**
+  * [[Hardware Requirements]](hard_soft_setup)
+  * [[Software Requirements]](hard_soft_setup)
+  * [[Template Model Setup]](hard_soft_setup)
+  * [[Running the Model]](hard_soft_setup)
 
