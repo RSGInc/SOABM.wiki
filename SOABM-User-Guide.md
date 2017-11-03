@@ -1,3 +1,17 @@
-Welcome to the User Guide of the Southern Oregon Activity Based Model 
+SOUTHERN OREGON ACTIVITY-BASED TRAVEL DEMAND MODEL
+
+USER GUIDE
+
+![](wiki_images/figure1.jpg)
+
+PREPARED FOR:
+OREGON DEPARTMENT OF TRANSPORTATION
+
+SUBMITTED BY:
+RSG
+
+IN COOPERATION WITH:
+PARSONS BRINCKERHOFF
+
 
 ![](wiki_images/figure1.jpg)
