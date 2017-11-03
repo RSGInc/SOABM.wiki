@@ -5,7 +5,7 @@
 ### CONTENTS
 
 **1.0 OVERVIEW**
-* [[overview]]
+* [[Overview]]
   * [[model_comp]]
 
 **2.0 HARDWARE AND SOFTWARE SETUP**
