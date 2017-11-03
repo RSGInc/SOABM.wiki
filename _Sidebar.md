@@ -5,8 +5,8 @@
 ### CONTENTS
 
 **1.0 OVERVIEW**
-1. 1.  [Overview](overview)
-1. 2.  [Model Components](model_comp)
+1.1. [Overview](overview)
+1.2. [Model Components](model_comp)
 
 **2.0 HARDWARE AND SOFTWARE SETUP**
 
