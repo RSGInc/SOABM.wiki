@@ -2,7 +2,7 @@ SOUTHERN OREGON ACTIVITY-BASED TRAVEL DEMAND MODEL
 
 USER GUIDE
 
-![](wiki_images/figure1.jpg)
+![](wiki_images/intro.jpg)
 
 PREPARED FOR:
 OREGON DEPARTMENT OF TRANSPORTATION
@@ -12,6 +12,3 @@ RSG
 
 IN COOPERATION WITH:
 PARSONS BRINCKERHOFF
-
-
-![](wiki_images/figure1.jpg)
