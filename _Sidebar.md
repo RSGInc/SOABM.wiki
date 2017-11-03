@@ -6,7 +6,7 @@
 
 **1.0 OVERVIEW**
 * [[overview]]
-* * [[model_comp]]
+  * [[model_comp]]
 
 **2.0 HARDWARE AND SOFTWARE SETUP**
 2.1. [[Hardware Requirements]](hard_soft_setup)
