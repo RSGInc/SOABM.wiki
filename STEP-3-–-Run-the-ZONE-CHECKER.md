@@ -1,0 +1,2 @@
+## 3.5  |	STEP 3 – RUN THE ZONE CHECKER
+The next step in the model is to run the zone checker and updater.  This script is run via Python and is called by running the scripts\zoneChecker.py script.  The script renumbers the synthetic household MAZs to sequential MAZs based on the MAZ data input file output by VISUM and checks to ensure that all households have a home MAZ that is also in the MAZ data file.
