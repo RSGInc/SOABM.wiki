@@ -2,9 +2,9 @@
 
 The SOABM is run via the RunModel.bat DOS batch file.  The model system has been developed as a ‘turnkey’ system; the user has only to code the model inputs and run the model through the batch file. It will run all model components, iterate the system, and write all outputs. The batch file performs the following sequential steps:
 
-0. 	Set properties
-1.	Build networks for skimming in VISUM + Python
-a.	TAZ
+0. Set properties
+1. Build networks for skimming in VISUM + Python
+1. 1. TAZ
 b.	MAZ
 c.	TAP
 2.	Create skims using TomTom speeds in VISUM + Python
