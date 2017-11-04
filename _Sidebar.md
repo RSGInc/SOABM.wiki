@@ -4,10 +4,10 @@
 
 ### CONTENTS
 
-#### * OVERVIEW
+* OVERVIEW
   * [[Overview]]
   * [[Model Components]]
-#### * HARDWARE AND SOFTWARE SETUP
+* HARDWARE AND SOFTWARE SETUP
   * [Hardware Requirements](hard_soft_setup)
   * [Software Requirements](hard_soft_setup)
   * [Template Model Setup](hard_soft_setup)
