@@ -4,9 +4,9 @@ The SOABM is run via the RunModel.bat DOS batch file.  The model system has been
 
 0. Set properties
 1. Build networks for skimming in VISUM + Python
-   a. TAZ
-b.	MAZ
-c.	TAP
+   1. TAZ
+   1. MAZ
+   1. TAP
 2.	Create skims using TomTom speeds in VISUM + Python
 a.	TAZ
 b.	MAZ
