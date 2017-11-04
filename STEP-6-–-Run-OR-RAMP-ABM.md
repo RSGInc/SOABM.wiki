@@ -1,4 +1,4 @@
-## 3.9  |	STEP 6 – RUN OR-RAMP ABM 
+## 3.9  |  STEP 6 – RUN OR-RAMP ABM 
 
 OR-RAMP, the Oregon DOT version of CT-RAMP, is run in this model step.  The procedure starts by instantiating three Java processes:
 1) Household data server to store all households and their persons, tours, and trips
