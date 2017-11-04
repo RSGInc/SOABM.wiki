@@ -15,7 +15,7 @@
 * MODEL STEPS
   * [[Model FLow]]
   * [[STEP 0 – Set Properties]]
-  * STEP 1 – Build Networks for Skimming
+  * [[STEP 1 – Build Networks for Skimming]]
     * [[TAZ Network]]
     * [[TAP Network]]
     * [[MAZ Network]]
