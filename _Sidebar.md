@@ -19,7 +19,7 @@
     * [[TAZ Network]]
     * [[TAP Network]]
     * [[MAZ Network]]
-  * STEP 2 – Create Skims using TomTom Speeds
+  * [[STEP 2 – Create Skims using TomTom Speeds]]
     * [[TAZ Skims]]
     * [[MAZ Skims]]
     * [[TAP Skims]]
