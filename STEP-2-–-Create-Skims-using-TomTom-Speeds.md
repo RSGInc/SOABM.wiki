@@ -1,4 +1,4 @@
-3.4  |	STEP 2 – CREATE SKIMS USING TOMTOM SPEEDS
+## 3.4  |	STEP 2 – CREATE SKIMS USING TOMTOM SPEEDS
 
 The next step in the model is to create skims using the TomTom link speed data.  As shown in Figure 4 below, the VISUM master version file includes TomTom link speeds by time-of-day (TOD).
 
