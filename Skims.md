@@ -72,4 +72,5 @@ TABLE 5.16 TAZ SKIM DEFINITIONS
 | AD2    | HOV2 only distance*    | 0.5 * mean nearest 3    |
 | AD3    | HOV3 only distance*    | 0.5 * mean nearest 3    |
 | TOL    | Toll    | 0.5 * mean nearest 3    |
-| *Before skimming each demand segment,AddVal1 = Length * (Toll_PrTSys() > 0),AddVal2 = Length * (T0_PrTSys(HOV2|HOV2Toll) = 99999),AddVal3 = Length * (T0_PrTSys(HOV3|HOV3Toll) = 99999) | | |
+| *Before skimming each demand segment,AddVal1 = Length * (Toll_PrTSys() > 0),AddVal2 = Length * (T0_PrTSys(HOV2|HOV2Toll) = 99999),AddVal3 = Length * (T0_PrTSys(HOV3|HOV3Toll) = 99999) |  |  |
+
