@@ -1,6 +1,6 @@
 ## 3.10  |	STEP 7 – BUILD TRIP DEMAND MATRICES
 
-After running the microsimulation person travel models, the trips output need to be aggregated to demand matrices for assignment in VISUM.  This is done with the build_trip_matrices entry point in the SOABM.py Python script.  The procedure has two steps:
+After running the microsimulation person travel models, the trips output need to be aggregated to demand matrices for assignment in VISUM.  This is done with the _build_trip_matrices_ entry point in the SOABM.py Python script.  The procedure has two steps:
 1. build CT-RAMP TAZ and TAP matrices
 2. load the CT-RAMP matrices + the CVM and external matrices into VISUM
 
@@ -28,7 +28,7 @@ When loading the matrices into VISUM for assignment, the demand matrices are agg
 * HOV2Toll (matrix 105) = ct_hov2toll
 * HOV3Toll (matrix 106) = ct_hov3toll
 * Transit (matrix 107) = ct_transit #each transit set is in a different version file
-where
-ct = CT-RAMP
-cvm = commercial vehicle model
-ext = external model
+_where_
+_ct = CT-RAMP_
+_cvm = commercial vehicle model_
+_ext = external model_
