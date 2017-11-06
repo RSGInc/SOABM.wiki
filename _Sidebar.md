@@ -30,8 +30,8 @@
   * [[STEP 6 – Run OR-RAMP ABM]]
   * [[STEP 7 – Build Trip Demand Matrices]]
   * [[STEP 8 – Create Skims and Assignments Using Congested Speeds]]
-    * [TAZ Skims](TAZ Skims2)
-    * [TAP Skims](TAP Skims2)
+    * [TAZ Skims](TAZ%20Skims2)
+    * [TAP Skims](TAP%20Skims2)
   * [[STEP 9 – Check for Completion]]
 * [[INPUTS]]
 
