@@ -1,4 +1,4 @@
-**3.10  |	STEP 7 – BUILD TRIP DEMAND MATRICES **
+**3.10  |	STEP 7 – BUILD TRIP DEMAND MATRICES**
 
 After running the microsimulation person travel models, the trips output need to be aggregated to demand matrices for assignment in VISUM.  This is done with the build_trip_matrices entry point in the SOABM.py Python script.  The procedure has two steps:
 1. build CT-RAMP TAZ and TAP matrices
