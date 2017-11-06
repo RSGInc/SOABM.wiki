@@ -19,3 +19,20 @@ The highway network is shown in Figure 9, with a detailed view of Medford in Fig
 
 ![](wiki_images/figure8.jpg)
 FIGURE 8 - TOMTOM SPEED LINKS
+
+![](wiki_images/figure9.jpg)
+FIGURE 9 - VISUM HIGHWAY NETWORK
+
+![](wiki_images/figure10.jpg)
+FIGURE 10 - MEDFORD HIGHWAY NETWORK
+
+![](wiki_images/figure11.jpg)
+FIGURE 11 - GRANTS PASS HIGHWAY NETWORK
+
+The version file also contains the transit networks.  Each transit line route has a headway by time-of-day and each line route is currently coded roundtrip.  Line routes could be coded by direction if desired.  The VISUM stop model (shown in Figure 12) is used as follows: 1) stop points – transit stop locations, 2) stop areas – TAPs, and 3) stops – groups of stop areas for virtual transferring.  Transit walk transferring is also allowed by the assignment and skimming procedures if desired.  Since Stop Areas are converted to VISUM zones for TAP skimming and assignment, a stop area to nearest network node connector is built on-the-fly (as described earlier).  The Grants Pass transit network is shown in Figure 13, whereas the Medford transit network is shown in Figure 14.  
+
+![](wiki_images/figure12.jpg)
+FIGURE 12 - VISUM STOP MODEL
+
+![](wiki_images/figure13.jpg)
+FIGURE 13 - GRANTS PASS TRANSIT NETWORK
