@@ -60,3 +60,5 @@ TABLE 4.1 LINK ATTRIBUTES
 | Sidewalk             | (NOT CURRENTLY USED FOR   ASSIGNMENT OR SKIMMING)  0 = No sidewalk, 1 = Sidewalk present                                         |
 |    BikeFac           | (NOT CURRENTLY USED FOR   ASSIGNMENT OR SKIMMING)  Bike facility 1 = Class I Path 2 = Class II Lane 3 = Class III Route          |
 |  PlanNo              | Facility type 1=Interstate 3=Principal Arterial 4=Minor Arterial 5=Major Collector 6=Minor Collector 7=Local Road 30=Ramp        |
+
+TABLE 4.2 MAZ (MAINZONE) ATTRIBUTES
