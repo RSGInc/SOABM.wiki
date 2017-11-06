@@ -16,4 +16,5 @@ The primary input for a scenario is the SOABM.ver VISUM master version file.  Th
 The highway network is shown in Figure 9, with a detailed view of Medford in Figure 10 and Grants Pass in Figure 11.  Table 4.1 lists the input link attributes.  In addition to standard VISUM link attributes such as TsysSet, Length, TypeNo (for VDF lookup), V0PrT (free flow speed), and Toll_PrTSys(Dseg), the network includes some additional attributes calculated by ODOT’s network development script.  These additional attributes include hourly capacity, number of lanes, facility type, and defaults congested speeds by time-of-day based on the TomTom data.  The percent of links with TomTom speed data is summarized in Figure 8 below.  This data was used to develop the general method for coding congested speeds in the script.  Please refer to the script when coding the additional required link attributes. 
 
 ![](wiki_images/figure8.jpg)
+
 FIGURE 8 - TOMTOM SPEED LINKS
