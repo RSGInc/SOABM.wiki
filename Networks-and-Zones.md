@@ -42,6 +42,7 @@ FIGURE 13 - GRANTS PASS TRANSIT NETWORK
 FIGURE 14 - MEDFORD TRANSIT NETWORK
 
 TABLE 4.1 LINK ATTRIBUTES
+
 | Tables   |      Are      |  Cool |
 |----------|:-------------:|------:|
 | col 1 is |  left-aligned | $1600 |
