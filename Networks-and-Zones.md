@@ -36,3 +36,7 @@ FIGURE 12 - VISUM STOP MODEL
 
 ![](wiki_images/figure13.jpg)
 FIGURE 13 - GRANTS PASS TRANSIT NETWORK
+
+![](wiki_images/figure14.jpg)
+FIGURE 14 - MEDFORD TRANSIT NETWORK
+
