@@ -137,3 +137,36 @@ TABLE 4.2 MAZ (MAINZONE) ATTRIBUTES
 | HH_4    | Number of 4+ persons household    |
 | TERMTIME    | Terminal time    |
 | PARKACRES    | Park acres    |
+
+TABLE 4.3 LINEROUTE ATTRIBUTES
+
+| Field    | Description    |
+|---------------|---------------------------------|
+| EA_Headway    | EA period headway in seconds    |
+| AM_Headway    | AM period headway in seconds    |
+| MD_Headway    | MD period headway in seconds    |
+| PM_Headway    | PM period headway in seconds    |
+| EV_Headway    | EV period headway in seconds    |
+
+TABLE 4.4 TAZ (ZONE) ATTRIBUTES
+
+| Field    | Description    |
+|----------|--------------------------------|
+| No    | 1-7 external; 100+ internal    |
+
+TABLE 4.5 TAP (STOPAREA) ATTRIBUTES
+
+| Field    | Description    |
+|-----------|---------------------------------------------|
+| No    | TAP number. From 1 to N (number of TAPs)    |
+| CanPnr    | 1 for park and ride available; 0 if not    |
+
+TABLE 4.6 TIME-OF-DAY PERIODS AND LINK CAPACITIES
+
+| Time-of-Day    | Description    | Hourly   Factor    | VISUM   Network Object    |
+|----------------|----------------|--------------------|---------------------------|
+| EA    | 3:00-7:00    | 4    | Network\TOD_FACTOR_EA    |
+| AM    | 7:00-8:30    | 1.5    | Network\TOD_FACTOR_AM    |
+| MD    | 8:30-16:30    | 8    | Network\TOD_FACTOR_MD    |
+| PM    | 16:30-18:30    | 2    | Network\TOD_FACTOR_PM    |
+| EV    | 18:30-27:00    | 8.5    | Network\TOD_FACTOR_EV    |
