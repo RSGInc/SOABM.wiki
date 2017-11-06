@@ -64,7 +64,7 @@ TABLE 5.15 TAZ SKIM MATRICES - TAZ_SKIM_<DSEG> _<TOD>.OMX
 TABLE 5.16 TAZ SKIM DEFINITIONS
 
 | Skim    | Description    | Intrazonal    |
-|---------|--------------------------|-------------------------|
+|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------|-------------------------|
 | TT0    | Free flow travel time    | 0.5 * mean nearest 3    |
 | TTC    | Congested travel time    | 0.5 * mean nearest 3    |
 | DIS    | Trip distance    | 0.5 * mean nearest 3    |
@@ -72,5 +72,4 @@ TABLE 5.16 TAZ SKIM DEFINITIONS
 | AD2    | HOV2 only distance*    | 0.5 * mean nearest 3    |
 | AD3    | HOV3 only distance*    | 0.5 * mean nearest 3    |
 | TOL    | Toll    | 0.5 * mean nearest 3    |
-| *Before skimming each demand segment AddVal1 = Length * (Toll_PrTSys(<DSEG>) > 0) AddVal2 = Length * (T0_PrTSys(HOV2|HOV2Toll) < 99999 & T0_PrTSys(SOV) >= 99999) AddVal3 = Length * (T0_PrTSys(HOV3|HOV3Toll) < 99999 & T0_PrTSys(SOV) >= 99999) |
-
+| *Before skimming each demand segment,AddVal1 = Length * (Toll_PrTSys() > 0),AddVal2 = Length * (T0_PrTSys(HOV2|HOV2Toll) = 99999),AddVal3 = Length * (T0_PrTSys(HOV3|HOV3Toll) = 99999) | 
