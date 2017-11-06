@@ -111,11 +111,7 @@ TABLE 4.2 MAZ (MAINZONE) ATTRIBUTES
 | ECH_DIST    | Elementary school district    |
 | HCH_DIST    | High school district    |
 | HOTELRMTOT    | Total number of hotel rooms    |
-| PARKAREA    | Parking model code:   
-1 - Trips with destinations in   this MAZ may choose to park in a different MAZ, parking charges apply   (downtown)   
-2 - Trips with destinations in   parkarea 1 may choose to park in this MAZ, parking charges might apply (1/4 mile   buffer around downtown)   
-3 - Only trips with destinations   in this MAZ may park here, parking charges apply (outside downtown paid   parking, only show cost no capacity issue)   
-4 - Only trips with destinations in this MAZ may park here,   parking charges do not apply (outside downtown, free parking)    |
+| PARKAREA    | Parking model code:   1 - Trips with destinations in   this MAZ may choose to park in a different MAZ, parking charges apply   (downtown)   2 - Trips with destinations in   parkarea 1 may choose to park in this MAZ, parking charges might apply (1/4 mile   buffer around downtown)   3 - Only trips with destinations   in this MAZ may park here, parking charges apply (outside downtown paid   parking, only show cost no capacity issue)   4 - Only trips with destinations in this MAZ may park here,   parking charges do not apply (outside downtown, free parking)    |
 | HSTALLSOTH    | Number of stalls allowing hourly parking for trips with   destinations in other MAZs    |
 | HSTALLSSAM    | Number of stalls allowing hourly parking for trips with   destinations in the same MAZ    |
 | HPARKCOST    | Average cost of parking for one hour in hourly stalls in this   MAZ, dollars    |
