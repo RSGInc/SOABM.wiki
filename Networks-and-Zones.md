@@ -42,20 +42,8 @@ FIGURE 13 - GRANTS PASS TRANSIT NETWORK
 FIGURE 14 - MEDFORD TRANSIT NETWORK
 
 TABLE 4.1 LINK ATTRIBUTES
-|    Field                |    Description                                                                                                                                |
-|-------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------|
-|    FromNodeNo           |    From node                                                                                                                                  |
-|    ToNodeNo             |    To node                                                                                                                                    |
-|    TypeNo               |    Link type (used for the VDF function lookup)                                                                                               |
-|    TSysSet              |    Allowed transport   systems (i.e. modes):   SOV, SOVToll   HOV2, HOV2Toll   HOV3, HOV3Toll   Truck, TruckToll   Bike   Walk                |
-|    V0PrT                |    VISUM’s built-in attribute for free flow speed                                                                                             |
-|    Length               |    Link length in miles                                                                                                                       |
-|    Toll_PrTSys(DSEG)    |    Toll for each demand segment                                                                                                               |
-|    Numlanes             |    Number of lanes                                                                                                                            |
-|    LaneCap              |    Per lane capacity. VISUM’s CapPrT attribute is overwritten by   the skimming and assignment procedures.                                    |
-|    Speed                |    Free flow speed                                                                                                                            |
-|    <TOD>_Speed          |    TomTom speed by time-of-day                                                                                                                |
-|    Lanes_<TOD>          |    Lanes by time-of-day, which is currently set by the TAZ skimming   and assignment procedures based on the Numlanes attribute.              |
-|    Sidewalk             |    (NOT CURRENTLY USED FOR   ASSIGNMENT OR SKIMMING)    0 = No sidewalk, 1 = Sidewalk   present                                               |
-|    BikeFac              |    (NOT CURRENTLY USED FOR   ASSIGNMENT OR SKIMMING)    Bike facility   1 = Class I Path   2 = Class II Lane   3 = Class III Route            |
-|    PlanNo               |    Facility type   1=Interstate   3=Principal Arterial   4=Minor Arterial   5=Major Collector   6=Minor Collector   7=Local Road   30=Ramp    |
+| Tables   |      Are      |  Cool |
+|----------|:-------------:|------:|
+| col 1 is |  left-aligned | $1600 |
+| col 2 is |    centered   |   $12 |
+| col 3 is | right-aligned |    $1 |
