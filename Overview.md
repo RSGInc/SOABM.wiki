@@ -1,6 +1,4 @@
-# 1.0 OVERVIEW
-
-## 1.1 | OVERVIEW
+# Overview
 
 The Oregon Department of Transportation (ODOT) Southern Oregon Activity-Based Travel Demand Model (ABM) is a new travel demand model for the Middle Rogue and Rogue Valley MPOs.  The new modeling system is based on the CT-RAMP family of ABMs and includes the 50,000+ person Grants Pass and 175,000+ person Medford urban areas. 
 
@@ -20,10 +18,18 @@ Activity-based models can exploit more explicit geographic and location informat
 
 The new model has three zone systems – microzones (MAZs) for modeling non-motorized travel such as walk, bike, and transit access/egress, Transportation Analysis Zones (TAZs) for auto travel, and transit access points (TAPs), also called ‘stop areas’, for modeling transit trips from stop to stop, as shown in Figure 1 .  All transit access and egress calculations and ultimate transit paths from origin MAZ to destination MAZ through boarding and alighting TAPs are computed within OR-RAMP, and rely upon detailed geographic information regarding MAZ-TAP distances and accessibilities.  A graphical depiction of the MAZ – TAP transit calculations is given in Figure 2.
 
+TAZS, MAZS, AND TAPS
 ![](wiki_images/figure1.jpg)
-FIGURE 1 - TAZS, MAZS, AND TAPS
 
+TRANSIT VIRTUAL PATH BUILDING
 ![](wiki_images/figure2.jpg)
-FIGURE 2 - TRANSIT VIRTUAL PATH BUILDING
 
 This document describes how to setup and run the model, key inputs, and key outputs.  For more information about the model components, including their design and validation/calibration, refer to other technical memos developed as part of this effort. 
+
+## MODEL COMPONENTS
+The SOABM is a collection of travel modeling components.  The core components of the system are:
+* OR-RAMP – ODOT’s version of the CT-RAMP family of ABMs for modeling resident travel.
+* VISUM + Python – Zone and network data management, as well as network skimming and assignment procedures.
+* Commercial vehicle model – ODOT’s trip-based commercial vehicle model implemented in R.
+* External model – ODOT’s external travel model based on select link analysis flows from SWIM at each SOABM external station location.
+* RunModel – A DOS batch program for running the overall model system.
