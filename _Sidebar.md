@@ -2,9 +2,7 @@
 
 ### CONTENTS
 
-* OVERVIEW
-  * [[Overview]]
-  * [[Model Components]]
+* [[Overview]]
 * HARDWARE AND SOFTWARE SETUP
   * [[Hardware Requirements]]
   * [[Software Requirements]]
