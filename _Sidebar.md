@@ -1,8 +1,6 @@
 # [[Summary Guidelines]]
 
-### CONTENTS
-
-* [[Overview]]
+## [[Overview]]
 * HARDWARE AND SOFTWARE SETUP
   * [[Hardware Requirements]]
   * [[Software Requirements]]
