@@ -5,13 +5,13 @@ The procedure selects stops to become TAPs through a series of sampling and buff
 1. Calculate or retrieve the following stop attributes:
 
 * a. Number
-b. Number of lines served
-c. X coordinate
-d. Y coordinate
-e. Modes served
-f. Is beginning or end of a line
-g. Number of stops within a user specified buffer distance (currently ½ mile)
-h. Best mode served (Express service if available; if not then bus)
+* b. Number of lines served
+* c. X coordinate
+* d. Y coordinate
+* e. Modes served
+* f. Is beginning or end of a line
+* g. Number of stops within a user specified buffer distance (currently ½ mile)
+* h. Best mode served (Express service if available; if not then bus)
 
 2. Label each stop that is the beginning or ending of a line as a TAP.  
 3. Labels each stop that serves a premium (fixed-guideway transit such as bus rapid transit or light-rail) mode as a TAP.
