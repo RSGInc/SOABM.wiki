@@ -4,7 +4,7 @@ The procedure selects stops to become TAPs through a series of sampling and buff
 
 1. Calculate or retrieve the following stop attributes:
 
-a. Number
+* a. Number
 b. Number of lines served
 c. X coordinate
 d. Y coordinate
