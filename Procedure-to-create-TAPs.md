@@ -20,4 +20,20 @@ The procedure selects stops to become TAPs through a series of sampling and buff
 ![](wiki_images/eq.JPG)
 
 Table 10.1 shows the buffer thresholds used when processing the Oregon statewide network. These thresholds should be customized by the analyst to better represent TAP coverage in the region. 
+
 This buffer is used to identify candidate stops to become TAPs.  Essentially it is used to sample stops along routes and is sensitive to stop density to ensure more TAPs are created in more stop dense areas.
+
+TABLE 10.1 THRESHOLDS USED FOR CREATING MAZ SYSTEM FOR MORPC
+
+|    Stops In Buffer    |    Base Buffer (miles)    |    Buffer range (from / to (miles))    |
+|-----------------------|---------------------------|----------------------------------------|
+|    1-5    |    0.50    |    0.224 to 0.500    |
+|    6-15    |    0.33    |    0.085 to 0.135    |
+|    16-30    |    0.25    |    0.046 to 0.063    |
+|    31+    |    0.15    |    <0.027 to 0.027    |
+
+5. After identifying candidate stops to label as TAPs, loop through the candidate stops and condense the candidate stops to TAPs using a restricted buffer set to a 0.25 miles distance.
+6. All unassigned candidate stops by mode within the current TAP buffer are assigned to the current TAP.  
+7. Finally, all stops without a TAP are assigned the closest TAP by mode.
+
+At the end of the procedure each stop is coded with its TAP stop.  In practice, a new zone centroid will be created for each TAP node and stop to TAP connectors will be created programmatically to connect the transit network stops to the TAP nodes for assignment.
