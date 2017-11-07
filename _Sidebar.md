@@ -1,11 +1,7 @@
 # [[Summary Guidelines]]
 
 ## [[Overview]]
-## [Hardware and Software Setup](Hardware%20Requirements)(Software%20Requirements)
-  * [[Hardware Requirements]]
-  * [[Software Requirements]]
-  * [[Template Model Setup]]
-  * [[Running the Model]]
+## [[Hardware and Software Setup]]
 * MODEL STEPS
   * [[Model FLow]]
   * [[STEP 0 – Set Properties]]
