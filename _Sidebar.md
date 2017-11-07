@@ -1,7 +1,7 @@
 # [[Summary Guidelines]]
 
 ## [[Overview]]
-## [HARDWARE AND SOFTWARE SETUP](Hardware Requirements, Software Requirements)
+## [HARDWARE AND SOFTWARE SETUP](Hardware Requirements)
   * [[Hardware Requirements]]
   * [[Software Requirements]]
   * [[Template Model Setup]]
