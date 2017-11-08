@@ -155,14 +155,30 @@ The next step in the model is to run the commercial vehicle model (CVM). The CVM
 
 ## Step 5 – Run The External Model
  
-The next step in the model is to run the SWIM external model.  The SWIM external model is run via RSCRIPT and is called by running the scripts\externalModel_SWIM.R script. The SWIM external model input and output files are described in [Table]() 5.10. The SWIM external model, based on the Oregon statewide integrated model runs select link analysis in the SWIM assignment at each SOABM external station in order to build traversal matrices by mode and time-of-day for the SOABM external flows (as shown for example in [Figure]()). For more information on the SWIM external model, refer to the SWIM external model documentation.
+The next step in the model is to run the SWIM external model.  The SWIM external model is run via RSCRIPT and is called by running the scripts\externalModel_SWIM.R script. The SWIM external model input and output files are described in [Table]() 5.10. The SWIM external model, based on the Oregon statewide integrated model runs select link analysis in the SWIM assignment at each SOABM external station in order to build traversal matrices by mode and time-of-day for the SOABM external flows (as shown for example in [Figure](#swim-flows-entering-southern-oregon-at-station-1-i-5-north)). For more information on the SWIM external model, refer to the SWIM external model documentation.
 
 ### Swim Flows Entering Southern Oregon at Station 1 (I-5 NORTH)
-![]()wiki_images/figure5.jpg
+![](wiki_images/figure5.jpg)
 
 ## Start Feedback Loop
  
 This step starts the overall model feedback loop which runs up to iterations equal to %MAX_ITER%, set in Step 0. The feedback loop is used to equilibrate the person travel demand models and the network capacity models. First, the model generates estimates of person trips. The person trips and auxiliary trips (commercial trips and external trips) are then loaded onto the network. As a result, congestion occurs on select links and new OD travel times are calculated using the link volume-delay functions. After generating new travel time matrices, the person travel models are re-run and new destinations, modes, etc. are chosen and the trips re-loaded onto the network. This process is repeated until an acceptable level of convergence is achieved.
 
 The model makes use of assignment warm starting in order to smooth convergence. The VISUM highway assignment procedure files - config/visum/taz_skim_<TOD>.par - are set to use the existing paths in the version file if available as the starting point for assignment.
+
+## Step 6 – Run OR-RAMP ABM 
+
+OR-RAMP, the Oregon DOT version of CT-RAMP, is run in this model step.  The procedure starts by instantiating three Java processes:
+1) Household data server to store all households and their persons, tours, and trips
+2) Matrix data server to store all the TAZ and TAP matrices required for the model
+3) The main model process that starts the model run, reads in the households, runs each household through the synthetic travel diary creation process, and then writes out tour and trip files for each household.
+
+For SOABM, all three processes are run on the same machine.  OR-RAMP can be setup to run on multiple machines if required (i.e. faster runtimes and/or more RAM is required). 
+
+The OR-RAMP model flow chart is shown in [Figure](#or-ramp-model-flow).  The model starts with long-term and mobility choice models such as auto ownership and usual work and school location choice.  Next, the model simulates a typical day of travel for each individual in the region.  It starts with day pattern – whether a person stays at home on the simulation day, makes mandatory travel (work and/or school), and/or non-mandatory travel.  For each type of travel, it then generates tours and assigns all the required attributes – purpose, destination, time-of-day, and mode.  After generating tours, each tour is processed to assign the number of stops along the tour, their purpose, location, and time-of-day.  These stops are then processed as trips to assign mode and parking location.  Finally, trips are aggregated into demand matrices for assignment at the TAZ and TAP level in VISUM  
+Each model component is described briefly below.  
+
+### OR-RAMP Model Flow
+![](wiki_images/figure6.jpg)
+
 
