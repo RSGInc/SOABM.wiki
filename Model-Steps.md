@@ -155,10 +155,10 @@ The next step in the model is to run the commercial vehicle model (CVM). The CVM
 
 ## Step 5 – Run The External Model
  
-The next step in the model is to run the SWIM external model.  The SWIM external model is run via RSCRIPT and is called by running the scripts\externalModel_SWIM.R script. The SWIM external model input and output files are described in [Table]() 5.10. The SWIM external model, based on the Oregon statewide integrated model runs select link analysis in the SWIM assignment at each SOABM external station in order to build traversal matrices by mode and time-of-day for the SOABM external flows (as shown for example in [Figure]()). For more information on the SWIM external model, refer to the SWIM external model documentation.
+The next step in the model is to run the SWIM external model.  The SWIM external model is run via RSCRIPT and is called by running the scripts\externalModel_SWIM.R script. The SWIM external model input and output files are described in [Table]() 5.10. The SWIM external model, based on the Oregon statewide integrated model runs select link analysis in the SWIM assignment at each SOABM external station in order to build traversal matrices by mode and time-of-day for the SOABM external flows (as shown for example in [Figure](#swim-flows-entering-southern-oregon-at-station-1-(i-5-north))). For more information on the SWIM external model, refer to the SWIM external model documentation.
 
 ### Swim Flows Entering Southern Oregon at Station 1 (I-5 NORTH)
-![]()wiki_images/figure5.jpg
+![](wiki_images/figure5.jpg)
 
 ## Start Feedback Loop
  
