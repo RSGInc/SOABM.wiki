@@ -24,7 +24,7 @@ The new model has three zone systems – microzones (MAZs) for modeling non-moto
 
 This document describes how to setup and run the model, key inputs, and key outputs.  For more information about the model components, including their design and validation/calibration, refer to other technical memos developed as part of this effort. 
 
-## MODEL COMPONENTS
+## Model Components
 The SOABM is a collection of travel modeling components.  The core components of the system are:
 * OR-RAMP – ODOT’s version of the CT-RAMP family of ABMs for modeling resident travel.
 * VISUM + Python – Zone and network data management, as well as network skimming and assignment procedures.
