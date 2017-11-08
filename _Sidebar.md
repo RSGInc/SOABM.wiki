@@ -5,16 +5,16 @@
   * [Step 0](#step-0--set-properties-and-empty-outputs-folder)
   * [Step 1](#step-1--build-networks-for-skimming)
   * [Step 2](#step-2--create-skims-using-tomtom-speeds)
-  * [[STEP 3 – Run the ZONE CHECKER]]
-  * [[STEP 4 – Run the Commercial Vehicle Model]]
-  * [[STEP 5 – Run the External Model]]
-  * [[START Feedback Loop]]
-  * [[STEP 6 – Run OR-RAMP ABM]]
-  * [[STEP 7 – Build Trip Demand Matrices]]
-  * [[STEP 8 – Create Skims and Assignments Using Congested Speeds]]
+  * [Step 3](#step-2--create-skims-using-tomtom-speeds)
+  * [Step 4](#step-2--create-skims-using-tomtom-speeds)
+  * [Step 5](#step-2--create-skims-using-tomtom-speeds)
+  * [START Feedback Loop]
+  * [Step 6](#step-2--create-skims-using-tomtom-speeds)
+  * [Step 7](#step-2--create-skims-using-tomtom-speeds)
+  * [Step 8](#step-2--create-skims-using-tomtom-speeds)
     * [TAZ Skims](TAZ%20Skims2)
     * [TAP Skims](TAP%20Skims2)
-  * [[STEP 9 – Check for Completion]]
+  * [Step 9](#step-2--create-skims-using-tomtom-speeds)
 * [[INPUTS]]
   * [[Networks and Zones]]
   * [[Population Synthesizer]]
