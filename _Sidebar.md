@@ -7,7 +7,7 @@
   * [Step 2](#step-2--create-skims-using-tomtom-speeds)
   * [Step 3](#step-3--run-the-zone-checker)
   * [Step 4](#step-4--run-the-commercial-vehicle-model)
-  * [Step 5](#step-2--create-skims-using-tomtom-speeds)
+  * [Step 5](#step-5--run-the-external-model)
   * [START Feedback Loop]
   * [Step 6](#step-2--create-skims-using-tomtom-speeds)
   * [Step 7](#step-2--create-skims-using-tomtom-speeds)
