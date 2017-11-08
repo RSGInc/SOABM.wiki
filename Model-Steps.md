@@ -7,7 +7,7 @@ The SOABM is run via the RunModel.bat DOS batch file.  The model system has been
 3. Runs the zone checker program to set sequential MAZ numbers in the synthetic household file
 4. Run the commercial vehicle model and external model in R
 5. Start a feedback loop up to max iterations
-a. Run OR-RAMP ABM in Java
+6. Run OR-RAMP ABM in Java
 b. Build TAZ and TAP trip demand matrices for assignment in Python
 c. Create skims and assignments using congested speeds in VISUM + Python for TAZs and then TAPs
 d. Check for completion and repeat feedback loop if needed
