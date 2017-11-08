@@ -16,10 +16,10 @@ Activity-based models can exploit more explicit geographic and location informat
 
 The new model has three zone systems – microzones (MAZs) for modeling non-motorized travel such as walk, bike, and transit access/egress, Transportation Analysis Zones (TAZs) for auto travel, and transit access points (TAPs), also called ‘stop areas’, for modeling transit trips from stop to stop, as shown in [Figure](#tazs-mazs-and-taps).  All transit access and egress calculations and ultimate transit paths from origin MAZ to destination MAZ through boarding and alighting TAPs are computed within OR-RAMP, and rely upon detailed geographic information regarding MAZ-TAP distances and accessibilities.  A graphical depiction of the MAZ – TAP transit calculations is given in [Figure](#transit-virtual-path-building).
 
-### TAZS, MAZS, AND TAPS
+### TAZS, MAZS, and TAPS
 ![](wiki_images/figure1.jpg)
 
-### TRANSIT VIRTUAL PATH BUILDING
+### Transit Virtual Path Building
 ![](wiki_images/figure2.jpg)
 
 This document describes how to setup and run the model, key inputs, and key outputs.  For more information about the model components, including their design and validation/calibration, refer to other technical memos developed as part of this effort. 
