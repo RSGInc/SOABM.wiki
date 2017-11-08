@@ -10,7 +10,7 @@ The model is configured to run on Windows, and uses VISUM, Python, Java, R, and 
 VISUM is a commercial transport modeling software package developed by PTV.  64bit VISUM 16 is required and the latest installer is available [here](http://cgi.ptvgroup.com/cgi-bin/en/traffic/visum_download.pl). The free Microsoft SQL Server Express is required for the population synthesizer. Refer to the Population Synthesizer technical memo for detailed installation instruction.  When installing SQL Server Express, make sure to enable TCP/IP via Start + All Programs + SQL Server Configuration Manager, then SQL Server Network Configuration and then “Protocols” and then “TCP/IP” and set to enable.  This will ensure that the population synthesizer Java program can find the database.
 
 ### Template Model Setup
-The template model setup is maintained ([here](https://github.com/RSGInc/SOABM)) and contains seven subfolders, as shown in [Figure](###template-model-directory).  In addition, the template model directory contains the RunModel.bat file that is used to launch a full model run.  
+The template model setup is maintained [here](https://github.com/RSGInc/SOABM) and contains seven subfolders, as shown in [Figure](###template-model-directory).  In addition, the template model directory contains the RunModel.bat file that is used to launch a full model run.  
 
 ### Template Model Directory
 ![](wiki_images/figure3.jpg)
