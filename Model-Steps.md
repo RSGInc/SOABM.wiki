@@ -144,3 +144,25 @@ The third set of skims created are the TAP (transit stop-to-stop) skims. The TAP
 7) Updates the fare matrix created in the skimming procedure (which is 0) with the custom fare matrix created earlier – outputs\skims\fare.omx
 8) Revises skims across skim sets with duplicate levels-of-service in order to avoid CT-RAMP seeing duplicate service.  This is done by setting all skims to 0 if the total time in an OD pair (IVT+OWT+TWT+WKT) is the same across skim sets.  This is done only in the OMX files and not in the skims in the VISUM version files.
 9) Closes VISUM
+
+## Step 3 – Run The Zone Checker
+
+The next step in the model is to run the zone checker and updater. This script is run via Python and is called by running the scripts\zoneChecker.py script.  The script renumbers the synthetic household MAZs to sequential MAZs based on the MAZ data input file output by VISUM and checks to ensure that all households have a home MAZ that is also in the MAZ data file.
+
+## Step 4 – Run The Commercial Vehicle Model
+
+The next step in the model is to run the commercial vehicle model (CVM). The CVM model is run via RSCRIPT and is called by running the scripts\cvm.R script.  The CVM model input and output files are described in [Table]() 5.9. The CVM is a trip-based truck model that produces trips by car, single-unit truck, and multi-unit truck by time-of-day. For more information on the CVM, refer to the CVM model documentation.
+
+## Step 5 – Run The External Model
+ 
+The next step in the model is to run the SWIM external model.  The SWIM external model is run via RSCRIPT and is called by running the scripts\externalModel_SWIM.R script. The SWIM external model input and output files are described in [Table]() 5.10. The SWIM external model, based on the Oregon statewide integrated model runs select link analysis in the SWIM assignment at each SOABM external station in order to build traversal matrices by mode and time-of-day for the SOABM external flows (as shown for example in [Figure]()). For more information on the SWIM external model, refer to the SWIM external model documentation.
+
+### Swim Flows Entering Southern Oregon at Station 1 (I-5 NORTH)
+![]()wiki_images/figure5.jpg
+
+## Start Feedback Loop
+ 
+This step starts the overall model feedback loop which runs up to iterations equal to %MAX_ITER%, set in Step 0. The feedback loop is used to equilibrate the person travel demand models and the network capacity models. First, the model generates estimates of person trips. The person trips and auxiliary trips (commercial trips and external trips) are then loaded onto the network. As a result, congestion occurs on select links and new OD travel times are calculated using the link volume-delay functions. After generating new travel time matrices, the person travel models are re-run and new destinations, modes, etc. are chosen and the trips re-loaded onto the network. This process is repeated until an acceptable level of convergence is achieved.
+
+The model makes use of assignment warm starting in order to smooth convergence. The VISUM highway assignment procedure files - config/visum/taz_skim_<TOD>.par - are set to use the existing paths in the version file if available as the starting point for assignment.
+
