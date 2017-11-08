@@ -2,7 +2,7 @@
 ### [[Overview]]
 ### [[Hardware and Software Setup]]
 ### [[Model Steps: Step 0 to 1]]
-  * [[STEP 2]]
+  * [[Step 2]]
   * [[STEP 3 – Run the ZONE CHECKER]]
   * [[STEP 4 – Run the Commercial Vehicle Model]]
   * [[STEP 5 – Run the External Model]]
