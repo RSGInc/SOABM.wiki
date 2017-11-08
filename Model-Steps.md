@@ -1,4 +1,4 @@
-### Model Flow
+## Model Flow
 
 The SOABM is run via the RunModel.bat DOS batch file.  The model system has been developed as a ‘turnkey’ system; the user has only to code the model inputs and run the model through the batch file. It will run all model components, iterate the system, and write all outputs. The batch file performs the following sequential steps:
 
@@ -9,18 +9,18 @@ The SOABM is run via the RunModel.bat DOS batch file.  The model system has been
 4. Run the commercial vehicle model and external model in R
 5. Start a feedback loop up to max iterations
 
-   a. Run OR-RAMP ABM in Java
-   b. Build TAZ and TAP trip demand matrices for assignment in Python
-   c. Create skims and assignments using congested speeds in VISUM + Python for TAZs and then TAPs
-   d. Check for completion and repeat feedback loop if needed
+   1. Run OR-RAMP ABM in Java
+   2. Build TAZ and TAP trip demand matrices for assignment in Python
+   3. Create skims and assignments using congested speeds in VISUM + Python for TAZs and then TAPs
+   4. Check for completion and repeat feedback loop if needed
 
 The subsequent sections describe these steps in detail.
 
-### STEP 0 – Set Properties and Empty Outputs Folder
+## STEP 0 – Set Properties and Empty Outputs Folder
 
 Before running any modeling procedures, software paths and scenario properties are set for the model run. These settings are automatically determined in the latest version of the script and are logged to the console.  This allows a model setup (i.e. scenario) to be easily copied from one scenario to another, and from one machine to another.  The outputs folder and the subfolders are emptied to ensure model steps do not run with old input files.
 
-### STEP 1 – Build Networks for Skimming
+## STEP 1 – Build Networks for Skimming
  
 The first step in the model process is to build the TAZ, TAP, and MAZ networks for skimming based on the input master VISUM version – SOABM.ver.
 
@@ -35,7 +35,8 @@ The first network created is the TAZ network, which is used for auto skims.  Thi
 
 ### TAP Network
 
-The second network created is the TAP network, which is used for transit skims from boarding TAP through any potential transfer TAPs, to alighting TAP.  This network is created using the tap_initial entry point in the SOABM.py Python script.  The tap_initial call of the script does the following:
+The second network created is the TAP network, which is used for transit skims from boarding TAP through any potential transfer TAPs, to alighting TAP.  This network is created using the _tap_initial_ entry point in the SOABM.py Python script.  The tap_initial call of the script does the following:
+
 1) Starts VISUM via the Python win32 COM server
 2) Loads the inputs/SOABM.ver master version file
 3) Assigns VISUM stops areas (TAPs) to transit access nodes so trips can get from TAPs to the network.  The results are essentially transit access connectors.  The procedure selects all candidate network nodes (all links except for freeways and ramps) and then assigns each stop area to the closest candidate node by setting the StopArea’s NodeNo attribute.  
@@ -48,16 +49,19 @@ The second network created is the TAP network, which is used for transit skims f
 ### MAZ Network
 
 The third network created is the MAZ network, which is used to calculate non-motorized times and distances, including access and egress walking times between MAZs and boarding\alighting TAPs, and walk\bike times between close MAZs.  Drive times to TAPs are calculated after TAZ skims are created in the next model step.  This network is created using the maz_initial entry point in the SOABM.py Python script.  The maz_initial call of the script does the following:
+
 1) Starts VISUM via the Python win32 COM server
 2) Loads the inputs/SOABM.ver master version file
 3) Assigns VISUM stops areas (TAPs) to transit access nodes so trips can get from TAPs to the network.  The results are essentially transit access connectors.  The procedure selects all candidate network nodes (all links except for freeways and ramps) and then assigns each stop area to the closest candidate node by setting the StopArea’s NodeNo attribute.  This is required for creating the MAZ to TAP walk access distance files.  
-4) Switches the VISUM Zone objects from TAZs to MAZs.  The initial SOABM version file has Zones coded as TAZs and Mainzones coded as MAZs.  In order to generate MAZ to MAZ/TAP distances, the procedure deletes the TAZ zones and creates MAZ zones.  Each mainzone X and Y is used to create a new zone X and Y centroid.  Then up to four zone connectors are created to the closest candidate nodes.  Candidate nodes are only local and collector facility type links.  Finally, all mainzone user-defined attributes are copied over to the zone attributes, including the zone polygons as well-known-text  (WKT).  
+4) Switches the VISUM Zone objects from TAZs to MAZs.  The initial SOABM version file has Zones coded as TAZs and Mainzones coded as MAZs.  In order to generate MAZ to MAZ/TAP distances, the procedure deletes the TAZ zones and creates MAZ zones.  Each mainzone X and Y is used to create a new zone X and Y centroid.  Then up to four zone connectors are created to the closest candidate nodes.  Candidate nodes are only local and collector facility type links.  Finally, all mainzone user-defined attributes are copied over to the zone attributes, including the zone polygons as well-known-text  ([WKT](https://en.wikipedia.org/wiki/Well-known_text)).  
 5) Calculates CT-RAMP MAZ density measures as zone attributes.  The attributes are: 
-  a. DUDEN – total MAZ households / total MAZ acres within a ½ mile of each MAZ centroid
-  b. EMPDEN – total MAZ employment / total MAZ acres within a ½ mile of each MAZ centroid
-  c. TOTINT – total intersections within a ½ mile of each MAZ centroid
-  d. POPDEN – total MAZ population / total MAZ acres within a ½ mile of each MAZ centroid
-  e. RETDEN – total MAZ retail employment / total MAZ acres within a ½ mile of each MAZ centroid
+
+   1. DUDEN – total MAZ households / total MAZ acres within a ½ mile of each MAZ centroid
+   2. EMPDEN – total MAZ employment / total MAZ acres within a ½ mile of each MAZ centroid
+   3. TOTINT – total intersections within a ½ mile of each MAZ centroid
+   4. POPDEN – total MAZ population / total MAZ acres within a ½ mile of each MAZ centroid
+   5. RETDEN – total MAZ retail employment / total MAZ acres within a ½ mile of each MAZ centroid
+
 6) Sets the SEQMAZ attribute as 1 to the number of MAZs since this is required for CT-RAMP
 7) Save the version file for MAZ skimming to outputs\networks\maz_skim_initial.ver
 8) Creates the CT-RAMP sub-model destination alternative files in the output folder.   
