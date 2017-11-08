@@ -2,7 +2,7 @@
 ### [[Overview]]
 ### [[Hardware and Software Setup]]
 ### [[Model Steps]]
-  * [Step 0](#step-0%20–%20set-properties-and-empty-outputs-folder)
+  * [Step 0](#step-0-–-set-properties-and-empty-outputs-folder)
   * [[Step 1]]
   * [[Step 2]]
   * [[STEP 3 – Run the ZONE CHECKER]]
