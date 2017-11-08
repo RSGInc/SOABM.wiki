@@ -6,7 +6,7 @@
   * [Step 1](#step-1--build-networks-for-skimming)
   * [Step 2](#step-2--create-skims-using-tomtom-speeds)
   * [Step 3](#step-3--run-the-zone-checker)
-  * [Step 4](#step-2--create-skims-using-tomtom-speeds)
+  * [Step 4](#step-4--run-the-commercial-vehicle-model)
   * [Step 5](#step-2--create-skims-using-tomtom-speeds)
   * [START Feedback Loop]
   * [Step 6](#step-2--create-skims-using-tomtom-speeds)
