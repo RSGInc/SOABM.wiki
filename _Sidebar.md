@@ -4,7 +4,7 @@
 ### [[Model Steps]]
   * [Step 0](#step-0--set-properties-and-empty-outputs-folder)
   * [Step 1](#step-1--build-networks-for-skimming)
-  * [[Step 2]]
+  * [Step 2](#step-2--create-skims-using-tomtom-speeds)
   * [[STEP 3 – Run the ZONE CHECKER]]
   * [[STEP 4 – Run the Commercial Vehicle Model]]
   * [[STEP 5 – Run the External Model]]
