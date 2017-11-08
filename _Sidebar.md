@@ -1,7 +1,7 @@
-# [[Summary Guidelines]]
+## [[Summary Guidelines]]
 
-## [[Overview]]
-## [[Hardware and Software Setup]]
+### [[Overview]]
+### [[Hardware and Software Setup]]
 * MODEL STEPS
   * [[Model FLow]]
   * [[STEP 0 – Set Properties]]
