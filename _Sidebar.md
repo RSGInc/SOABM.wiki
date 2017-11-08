@@ -1,5 +1,4 @@
-## [[Summary Guidelines]]
-
+### [[Summary Guidelines]]
 ### [[Overview]]
 ### [[Hardware and Software Setup]]
 * MODEL STEPS
