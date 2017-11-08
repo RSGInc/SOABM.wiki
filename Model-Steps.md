@@ -65,9 +65,11 @@ The third network created is the MAZ network, which is used to calculate non-mot
 6) Sets the SEQMAZ attribute as 1 to the number of MAZs since this is required for CT-RAMP
 7) Save the version file for MAZ skimming to outputs\networks\maz_skim_initial.ver
 8) Creates the CT-RAMP sub-model destination alternative files in the output folder.   
-  a. ParkLocationAlts.csv – Alt, MAZ, ParkArea type (see Table 5.5)
-  b. DestinationChoiceAlternatives.csv -  Alt, MAZ, TAZ (see Table 5.6)
-  c. SoaTazDistAlternatives.csv – Alt, TAZ (see Table 5.7)
-  d. ParkLocationSampleAlts.csv – Alt, MAZ (see Table 5.8)
+
+   1. ParkLocationAlts.csv – Alt, MAZ, ParkArea type (see [Table]() 5.5)
+   2. DestinationChoiceAlternatives.csv -  Alt, MAZ, TAZ (see [Table]() 5.6)
+   3. SoaTazDistAlternatives.csv – Alt, TAZ (see [Table]() 5.7)
+   4. ParkLocationSampleAlts.csv – Alt, MAZ (see [Table]() 5.8)
+
 9) Writes the MAZ land use data output file to inputs\maz_data_export.csv.  This is the key land use input file to CT-RAMP and contains the fields in Table 5.1.
 10) Closes VISUM
