@@ -179,6 +179,6 @@ The OR-RAMP model flow chart is shown in [Figure](#or-ramp-model-flow).  The mod
 Each model component is described briefly below.  
 
 ### OR-RAMP Model Flow
-![](wiki_images/figure6.jpg)
+![](wiki_images/figure7.jpg)
 
 
