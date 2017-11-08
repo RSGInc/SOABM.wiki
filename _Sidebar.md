@@ -5,7 +5,7 @@
   * [Step 0](#step-0--set-properties-and-empty-outputs-folder)
   * [Step 1](#step-1--build-networks-for-skimming)
   * [Step 2](#step-2--create-skims-using-tomtom-speeds)
-  * [Step 3](#step-2--create-skims-using-tomtom-speeds)
+  * [Step 3](#step-3--run-the-zone-checker)
   * [Step 4](#step-2--create-skims-using-tomtom-speeds)
   * [Step 5](#step-2--create-skims-using-tomtom-speeds)
   * [START Feedback Loop]
