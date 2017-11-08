@@ -1,6 +1,6 @@
 ## STEP 2 – Create Skims Using TOMTOM Speeds
 
-The next step in the model is to create skims using the TomTom link speed data.  As shown in [Figure](# tomtom-data-integration) below, the VISUM master version file includes TomTom link speeds by time-of-day (TOD).
+The next step in the model is to create skims using the TomTom link speed data.  As shown in [Figure](#tomtom-data-integration) below, the VISUM master version file includes TomTom link speeds by time-of-day (TOD).
 
 ### TOMTOM Data Integration
 ![](wiki_images/figure4.jpg)
