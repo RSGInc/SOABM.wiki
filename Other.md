@@ -87,7 +87,7 @@ Transit line run and dwell times are set using congested link travel times.  In 
 
 1. Set Lines as the active network objects
 2. Switch the dialog to Line Routes and double click the line route of interest
-3. Switch to the Items and time profiles tab as shown in [Figure]() below.  
+3. Switch to the Items and time profiles tab as shown in [Figure](Other#figure-28--line-route-run-and-dwell-times) below.  
 4. Make sure the Board, Alight, Stop time, and Run time values are as expected. It is important to do this after the Set Run and Dwell Times procedure is run by the TAP skimming and assignment procedures since it updates these values.  
 
 ### Figure 28 – Line Route Run and Dwell Times
