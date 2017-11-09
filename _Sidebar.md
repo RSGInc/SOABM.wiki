@@ -30,11 +30,9 @@
   * [Assignments](Outputs#assignments)
   * [Other CT-RAMP Outputs](Outputs#other-ct-ramp-outputs)
 ### [[Other]]
-  * [[Creating and Running a new Scenario]]
-  * [[Model Logging/Trace Results]]
-  * [[Network Revisions and Maintenance]]
-    * [[Non-Motorized Network]]
-    * [[Issues to Be Aware of When Editing the Network]]
+  * [Creating and Running a new Scenario]()
+  * [Model Logging/Trace Results]()
+  * [Network Revisions and Maintenance]()
 ### Model Development
   * [[Methodology for Developing TAZ Boundaries]]
     * [[Recognizing boundaries]]
