@@ -17,7 +17,7 @@
   * [Networks and Zones](Inputs#networks-and-zones)
   * [Population Synthesizer](Inputs#population-synthesizer)
   * [CVM and External Model](Inputs#cvm-and-external-model)
-  * [OR-RAMP Properties File](Inputs#)
+  * [OR-RAMP Properties File](Inputs#or-ramp-properties-file)
   * [UEC Files](Inputs#uec-files)
   * [Major UniversIty Model Parking Lots (Optional)]()
   * [Costs]()
