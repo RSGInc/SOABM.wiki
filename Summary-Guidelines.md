@@ -1,7 +1,5 @@
 # **SOUTHERN OREGON ACTIVITY-BASED TRAVEL DEMAND MODEL**
 
-## **USER GUIDE**
-
 ![](wiki_images/intro.JPG)
 
 
