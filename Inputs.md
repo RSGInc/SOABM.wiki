@@ -717,3 +717,120 @@ The utility expression files (UEC) listed in [Table]() 4.12 are required by CT-R
 
 Each UEC workbook (i.e. Excel file) consists of at least two worksheets. One must be the UEC DataSheet, which defines the input files used in the utility expressions, including zonal (vector) data and level-of-service "skims" (matrix data). The second, third, fourth, etc. page specifies one or more multinomial or nested logit models via a unique UEC UtilitySheet. The UtilitySheet consists of three sections, as follows:
 
+1. The first section specifies the nesting structure of the logit model -- if omitted, a multinomial structure is assumed;
+2. Next, variable names, or tokens, are defined for use in subsequent (moving down rows) utility equations; and,
+3. The final section defines the utility terms, typically a variable and a coefficient for each of the logit model's alternatives.
+ 
+The CT-RAMP Java code controls model flow, handles output files (e.g., trip tables, tour records), facilitates debugging, and allows for the UECs to access variables stored in memory (e.g., the results from upstream logit models).
+
+The basic steps required to use the UEC Java package are to instantiate the UEC object and to then solve the UEC object -- the solve method returns an array of utilities. An example UEC instantiation is as follows:
+
+```
+// create a UEC for an example mode choice model
+String controlExcelFile = "ExampleModeChoice.xls"
+int dataSheetIndex = 0;
+int utilitySheetIndex = 1;
+HashMap rbHashMap = ResourceUtil.changeResourceBundleIntoHashMap(resourceBundle);
+UtilityExpressionCalculator exampleUec = new UtilityExpressionCalculator(new File(controlExcelFile), utilitySheetIndex, dataSheetIndex, rbHashMap,ExampleModeChoiceDMU;
+```
+
+The UEC constructor call will read all of the data defined in the DataSheet into working memory and check the syntax on the UtilitySheet for consistency. Errors will cause the program to terminate; error details will be written to the log file. The last argument in the Utility Expression Calculator constructor is a reference to a decision-making unit (DMU) class. 
+
+The DMU is the interface between the utility expressions specified in the UtilitySheet and variables expected to be stored in memory (i.e. because they were created from upstream model results or require complex calculations outside the easy functionality of the UEC). So-called DMU variables are specified in the UtilitySheet with the @ symbol. For example, "@autos" may refer to an automobile ownership market segment. Each @ variable specified in the UtilitySheet must have a corresponding getter method in the DMU class. To carry this example through, an @autos reference in the UtilitySheet of the ExampleModeChoice.xls control file requires a public getAutos() method to be a part of the ExampleModeChoiceDMU class.
+The resource bundle Hash Map must identify variables that are defined in the UEC DataSheet with the % symbol. For example, if the DataSheet references the property "%Project.Directory%", the resource bundle must include a string defining the variable "Project.Directory". (This is a typical implementation of a Java properties or resource bundle file). The above code example demonstrates how a resource bundle file can be translated into a Hash Map for use in the Utility Expression Calculator object.
+
+To solve the UEC for a given decision making unit (which may be a zone pair, a traveler, or a group of travelers), the UEC solve method can be implemented as follows:
+
+```
+// use the UEC class to compute logit model utilities
+IndexValues indexValues = new IndexValues();
+indexValues.setOriginLocation(origin);
+indexValues.setDestinationLocation(destination);
+exampleModeChoiceDMU.setPersonDetails(person);
+double[] exampleModeChoiceUtilities = exampleUec.solve(indexValues, exampleModeChoiceDMU, availFlag);
+```
+In this example, the origin and destination of the traveler are being set in the Index Values object, which contains the index values used in the zone- and matrix-file indexing described in the UtilitySheet page. The person attributes are being set in the DMU object, which is an instance of the ExampleModeChoiceDMU class described above. The last argument is a boolean array (availFlag) which lets the solve method know which of the alternatives should be solved for; the availability flags can be used to speed up calculations but are not strictly necessary. The availability flag array is dimensioned by the number of alternatives and can be set to all true as a default.
+
+The UEC solve method returns an array of doubles dimensioned to the number of alternatives specified in the UtilitySheet. The array contains the sumproduct of each of the formulas and coefficients for each alternative, which is the utility for each alternative. This array can then be used with a logit model object to first compute alternative probabilities and then simulate choices.
+F
+or more a more thorough review of the UECs, refer to MTC’s excellent travel model [wiki](http://analytics.mtc.ca.gov/foswiki/Main/UtilityExpressionCalculator) 
+
+### Table 4.12 UEC Files
+
+| Module | File | Purpose  |
+|----------------------------------------|------------------------------------------------------------------|-------------------------------------------------------------------------------|
+| Accessibility | Acc_alts.csv                                                     | Accessibilities alternatives |
+| Accessibility | Accessibilities.xls                                              | Accessibilities model |
+| Accessibility | Accessibilities_DC.xls                                           | Accessibilities destination choice model |
+| At-work (4.5.1) | AtWorkSubtourFrequency.xls                                       | At work sub tour frequencies model |
+| AO (2.1, 3.2) | AutoOwnership.xls                                                | Auto ownership model |
+| Skimming (6.3) | AutoSkims.xls                                                    | Auto skims lookup UEC |
+| Best Transit Path (6.3) | BestTransitPathUtility.xls                                       | Best transit path utility model |
+| CDAP (4.1) | CoordinatedDailyActivityPattern.xls                              | CDAP model |
+| Tour TOD (4.2.2, 4.5.2, 4.3.4, 4.4.3) | DepartureTimeAndDurationAlternatives.csv                         | Departure time and duration alternatives |
+| DC (4.5.4, 4.3.3, 4.4.2) | DestinationChoiceAlternativeSample.xls                           | Destination choice alternatives sample model |
+| Skimming (6.3) | DriveTransitWalkSkims.xls                                        | Drive transit walk skims lookup UEC |
+| Non-mand freq (4.4.1) | IndividualNonMandatoryTourFrequencyAlternatives.csv              | Individual non mandatory tour frequency alternatives |
+| Non-mand freq (4.4.1) | IndividualNonMandatoryTourFrequencyExtensionProbabilities_p1.csv | Individual non mandatory tour frequency extension probabilities lookup   file |
+| JTF (4.3.1) | JointAlternatives.csv                                            | Joint tour alternatives |
+| JTF (4.3.1) | JointTourFrequency.xls                                           | Joint tour frequency model |
+| University tour DC (4.2) | MajorUniversityStudentTourDestinationChoice.xls | Major university student tour destination choice model |
+| Accessibility | MandatoryAccess.xls                                              | Mandatory accessibilities model |
+| MTF (4.2.1) | MandatoryTourFrequency.xls                                       | Mandatory tour frequency model |
+| Non-mand freq (4.4.1) | NonMandatoryIndividualTourFrequency.xls                          | Non mandatory individual tour frequency model |
+| Non-mandatory destination (4.4.2) | NonMandatoryTlcAlternatives.csv                                  | Non mandatory TLC alternatives |
+| Free parking (3.1) | ParkingProvision.xls                                             | Free parking model |
+| Parking location (6.2) | ParkLocationAlts.csv                                             | Parking location alternatives |
+| Parking location (6.2) | ParkLocationChoice.xls                                           | Parking location choice model |
+| Parking location (6.2) | ParkLocationSampleAlts.csv                                       | Parking location alternatives |
+| School escorting | SchoolEscorting.xls | School escorting model |
+| School escorting | SchoolEscortingAlts.csv | School escorting alternatives |
+| Stop location (5.3) | SlcAlternatives.csv                                              | Stop location choice alternatives |
+| Stop location (5.3) | SlcSoaDistanceUtility.xls                                        | Stop location choice sample of alternatives distance utility model |
+| Stop location (5.3) | SlcSoaSize.xls                                                   | Stop location choice sample of alternatives size terms |
+| Stop departure (5.4) | StopDepartArriveProportions.csv                                  | Stop departure and arrival proportions lookup file |
+| Stop frequency (5.4) | StopFrequency.xls                                                | Stop frequency model |
+| Stop location (5.3) | StopLocationChoice.xls                                           | Stop location choice model |
+| Stop purpose (5.2) | StopPurposeLookupProportions.csv                                 | Stop purpose lookup proportions lookup file |
+| TAZ distances | TazDistance.xls                                                  | TAZ distance lookup UEC |
+| DC (4.5.4, 4.3.3, 4.4.2) | TourDcSoaDistance.xls                                            | Tour destination choice sample of alternatives distance model |
+| DC (4.5.4, 4.3.3, 4.4.2) | TourDcSoaDistanceNoSchoolSize.xls  | Tour destination choice sample of alternatives distance  for school purposes |
+| Tour TOD (4.2.2, 4.5.2, 4.3.4, 4.4.3) | TourDepartureAndDuration.xls  | Tour departure and duration model |
+| DC (4.5.4, 4.3.3, 4.4.2) | TourDestinationChoice.xls  | Tour destination choice model |
+| Tour mode (4.2.4, 4.5.3, 4.3.5, 4.4.4) | TourModeChoice.xls  | Tour mode choice model |
+| Transponder | TransponderOwnership.xls  | Transponder ownership model |
+| Trip mode (6.1) | TripModeChoice.xls  | Trip mode choice model |
+| Skimming (6.3) | WalkTransitDriveSkims.xls  | Walk transit drive skim lookup UEC |
+| Skimming (6.3) | WalkTransitWalkSkims.xls | Walk transit walk skim lookup UEC |
+
+
+## Major University Model Parking Lots (Optional)
+
+If UniversityParkingLotChoiceModel.RunModel is set to true in the OR-RAMP properties, then the major university parking lot choice model will be run.  The model only works if the MAZ data has square footage of major university space and the person file indicates which students are major university students. Note that in case this feature of the model is used, the enrollment should be zero for any MAZs that make up the major university, since the attraction of students to the university is controlled by the major university indicator field in the synthetic population person file rather than enrollment at the university. Also required is an input csv file containing number of spaces by MAZ and space type along with terminal times from the center of the lot to the edge. Informal lots are on-street spaces in non-university zones, to allow parking in a nearby neighborhood.   
+
+The model will choose a parking lot MAZ for each worker and student who travel to any of the university zones (the MAZs with university square footage) for work or university tours by auto tour mode. It will insert the parking lot as the first and last on-campus stop on their tour, which will be identified by a “Parking” purpose in the trip output file for the lot location. The model will also output a parking demand file (property Results.universityParkingDataFile) and an unmet demand file containing demand for parking that cannot be accommodated by available parking supply (UniversityParkingLotChoiceModel.UnmetParkingDemand.file).
+
+### Table 4.13 Parking Lots for Major Universities 
+
+| Field     | Description     | Example     |
+|-----------------|--------------------------------------------|-----------------|
+| MAZ    | Park MAZ    | 813    |
+| informalLot    | Is informal lot    | 0 or 1    |
+| spaceType    | 0=faculty\staff, 1=students, 2=visitors    | 0, 1, or 2    |
+| Spaces    | Number of parking spaces    | 100    |
+| terminalTime    | Terminal time    | 1.5 minutes     |
+
+## Costs
+
+The various costs input into the model are summarized in Table 4.14 below. All costs are for year 2010; model users can use a CPI adjustment for translating costs from other years to 2010 values for consistency.
+
+### Table 4.14 Costs 
+
+| Cost (Year 2010)     | File      | Current Settings     |
+|-------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------|
+|    Value-of-time for assignment     | Assignment and skimming procedure file + General Procedure Settings + PrT Settings +   Impedance + Impedance function by demand segment    | 25 dollars per hour      144 seconds per dollar = 3600 / 25    |
+| Transit fare matrix    | VISUM Python script SOABM.py createTapFareMatrix()    |    100,   200 cents (GP, RV)    |
+| Parking costs    | VISUM master version file SOABM.ver MAZ attributes HPARKCOST, DPARKCOST, MPARKCOST    | 0 dollars    |
+| Link toll    | VISUM master version file SOABM.ver link attributes Toll_PrTSys(Dseg)    | 0 dollars    |
+| Auto operating cost    | Orramp.properties file for reference in the OR-RAMP UECs    | aoc.fuel =13.5   aoc.maintenance =6.3    |
+
