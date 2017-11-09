@@ -1,5 +1,3 @@
-## Quick Start Guide
-
 The SOABM is a collection of travel modeling components.  The core components of the system are:
   - OR-RAMP – ODOT’s version of the CT-RAMP family of ABMs for modeling resident travel.
   - VISUM + Python – Zone and network data management, as well as network skimming and assignment procedures.
