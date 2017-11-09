@@ -228,4 +228,221 @@ AddVal2 = Length * (T0_PrTSys(HOV2/HOV2Toll) < 99999 & T0_PrTSys(SOV) >= 99999)
 AddVal3 = Length * (T0_PrTSys(HOV3/HOV3Toll) < 99999 & T0_PrTSys(SOV) >= 99999)
 Note AddVal1,2,3 are used for internal calculations and should not be used by the user    |
 
+## Trip Lists
+
+OR-RAMP produces the following tour and trip microsimulation trip lists for both individual and joint travel.  The files output are listed below.  The modes are defined in Table 5.21 below.  
+
+* Individual tours - outputs/other/indivTourData_<iteration>.csv
+* Individual trips - outputs/other/indivTripData_<iteration>.csv
+* Joint tours – outputs/other/jointTourData_<iteration>.csv
+* Joint trips - outputs/other/jointTripData_<iteration>.csv
+
+### Figure 18 - INDIVTOUR Data Example
+![](wiki_images/figure18.jpg)
+
+### Table 5.17 Individual Tours File - INDIVTOURDATA_<ITERATION>.CSV
+
+| Field           | Description                                                                                    |
+|-----------------|------------------------------------------------------------------------------------------------|
+| hh_id           | Household ID                                                                                   |
+| person_id       | Person ID                                                                                      |
+| person_num      | Person number in HH                                                                            |
+| person_type     | Person type                                                                                    |
+| tour_id         | Tour ID                                                                                        |
+| tour_category   | Tour category:                                                                                 |
+|                 | INDIVIDUAL_NON_MANDATORY                                                                       |
+|                 | MANDATORY                                                                                      |
+|                 | AT_WORK                                                                                        |
+| tour_purpose    | Tour purpose:                                                                                  |
+|                 | Discretionary                                                                                  |
+|                 | Eating Out                                                                                     |
+|                 | Escort                                                                                         |
+|                 | Maintenance                                                                                    |
+|                 | School                                                                                         |
+|                 | Shop                                                                                           |
+|                 | University                                                                                     |
+|                 | Visiting                                                                                       |
+|                 | Work                                                                                           |
+|                 | Work-Based                                                                                     |
+| orig_maz        | Origin MAZ                                                                                     |
+| dest_maz        | Destination MAZ                                                                                |
+| start_period    | Tour start period (30min   periods starting at 4:30)                                           |
+| end_period      | Tour end period (30min periods   starting at 4:30)                                             |
+| tour_mode       | Tour mode (see Table 5.21)                                                                     |
+| tour_distance   | Tour distance                                                                                  |
+| tour_time       | Tour time                                                                                      |
+| atWork_freq     | At work stop frequency                                                                         |
+| num_ob_stops    | Number of outbound stops                                                                       |
+| num_ib_stops    | Number of inbound stops                                                                        |
+| escort_type_out | Escort type outbound (0 = no   escorting; 1 = ride-share, 2 = pure escort)                     |
+| escort_type_in  | Escort type inbound (0 = no   escorting; 1 = ride-share, 2 = pure escort)                      |
+| driver_num_out  | Escort driver number outbound   (person number of driver on outbound direction if escort tour) |
+| driver_num_in   | Escort driver number inbound   (person number of driver on inbound direction if escort tour)   |
+| out_btap        | Outbound boarding tap                                                                          |
+| out_atap        | Outbound alighting tap                                                                         |
+| in_btap         | Inbound boarding tap                                                                           |
+| in_atap         | Inbound alighting tap                                                                          |
+| out_set         | Outbound transit set                                                                           |
+| in_set          | Inbound transit set                                                                            |
+| Util_<1-14>     | Utility for each tour mode   (see Table 5.21)                                                  |
+| Prob_<1-14>     | Probabilities for each tour   mode (see Table 5.21)                                            |
+
+### Figure 19 - INDIVTRIP Data Example
+![](wiki_images/figure19.jpg)
+
+### Table 5.18 INDVIDUAL Trips File - INDIVTRIPDATA_<ITERATION>.CSV
+
+| Field                | Description                                                                                                                                      |
+|----------------------|--------------------------------------------------------------------------------------------------------------------------------------------------|
+| hh_id                | Household ID                                                                                                                                     |
+| person_id            | Person ID                                                                                                                                        |
+| person_num           | Person number in HH                                                                                                                              |
+| person_type          | Person type                                                                                                                                      |
+| tour_id              | Tour ID                                                                                                                                          |
+| Stop_id              | Trip ID                                                                                                                                          |
+| Inbound              | Inbound or outbound trip                                                                                                                         |
+| Tour_purpose         | Tour purpose:                                                                                                                                    |
+|                      | Discretionary                                                                                                                                    |
+|                      | Eating Out                                                                                                                                       |
+|                      | Escort                                                                                                                                           |
+|                      | Maintenance                                                                                                                                      |
+|                      | School                                                                                                                                           |
+|                      | Shop                                                                                                                                             |
+|                      | University                                                                                                                                       |
+|                      | Visiting                                                                                                                                         |
+|                      | Work                                                                                                                                             |
+|                      | Work-Based                                                                                                                                       |
+| orig_purpose         | Trip origin purpose:                                                                                                                             |
+|                      | Discretionary                                                                                                                                    |
+|                      | Eating Out                                                                                                                                       |
+|                      | Escort                                                                                                                                           |
+|                      | Home                                                                                                                                             |
+|                      | Maintenance                                                                                                                                      |
+|                      | School                                                                                                                                           |
+|                      | Shop                                                                                                                                             |
+|                      | University                                                                                                                                       |
+|                      | Visiting                                                                                                                                         |
+|                      | Work                                                                                                                                             |
+|                      | work related                                                                                                                                     |
+|                      | Work-Based                                                                                                                                       |
+| dest_purpose         | Trip destination purpose:                                                                                                                        |
+|                      | Discretionary                                                                                                                                    |
+|                      | Eating Out                                                                                                                                       |
+|                      | Escort                                                                                                                                           |
+|                      | Home                                                                                                                                             |
+|                      | Maintenance                                                                                                                                      |
+|                      | School                                                                                                                                           |
+|                      | Shop                                                                                                                                             |
+|                      | University                                                                                                                                       |
+|                      | Visiting                                                                                                                                         |
+|                      | Work                                                                                                                                             |
+|                      | work related                                                                                                                                     |
+|                      | Work-Based                                                                                                                                       |
+| orig_maz             | Origin MAZ                                                                                                                                       |
+| dest_maz             | Destination MAZ                                                                                                                                  |
+| universityParking    | University parking (1 for   true)                                                                                                                |
+| Parking_maz          | Parking MAZ                                                                                                                                      |
+| stop_period          | Trip period (30min periods   starting at 4:30)                                                                                                   |
+| trip_mode            | Trip mode (see Table 5.21)                                                                                                                       |
+| Trip_board_tap       | Trip boarding tap                                                                                                                                |
+| Trip_alight_tap      | Trip alighting tap                                                                                                                               |
+| Tour_mode            | Tour mode (see Table 5.21)                                                                                                                       |
+| Driver_pnum          | The person_num of the driver   if the trip origin or destination is escort; else 0 if neither end of the   trip is part of the escort model.     |
+| Orig_escort_stoptype | Origin escort trip stop type   (0 = no escorting; 1 = dropped-off, 2 = picked-up)                                                                |
+| orig_escortee_pnum   | The person_num of the child   being picked-up or dropped off at the origin end of the trip                                                       |
+| dest_escort_stoptype | Destination escort trip stop   type (0 = no escorting; 1 = dropped-off, 2 = picked-up)                                                           |
+| dest_escortee_pnum   | The person_num of the child   being picked-up or dropped off at the destination end of the trip                                                  |
+| Set                  | Transit set ID                                                                                                                                   |
+
+### Figure 20 - JOINTTOUR Data Example
+![](wiki_images/figure20.jpg)
+
+### Table 5.19 Joint Tours File - JOINTTOURDATA_<ITERATION>.CSV
+
+| Field             | Description                                          |
+|-------------------|------------------------------------------------------|
+| hh_id             | Hosehold ID                                          |
+| tour_id           | Tour ID                                              |
+| tour_category     | Tour category                                        |
+| tour_purpose      | Tour purpose                                         |
+| tour_composition  | Tour composition code                                |
+| tour_participants | Household person numbers                             |
+| orig_maz          | Origin MAZ                                           |
+| dest_maz          | Destination MAZ                                      |
+| start_period      | Tour start period (30min   periods starting at 4:30) |
+| end_period        | Tour end period (30min periods   starting at 4:30)   |
+| tour_mode         | Tour mode (see Table 5.21)                           |
+| tour_distance     | Tour distance                                        |
+| tour_time         | Tour time                                            |
+| num_ob_stops      | Number of outbound stops                             |
+| num_ib_stops      | Number of inbound stops                              |
+| out_btap          | Outbound boarding tap                                |
+| out_atap          | Outbound alighting tap                               |
+| in_btap           | Inbound boarding tap                                 |
+| in_atap           | Inbound alighting tap                                |
+| out_set           | Outbound transit set                                 |
+| in_set            | Inbound transit set                                  |
+| Util_<1-14>       | Utility for each mode                                |
+| Prob_<1-14>       | Probabilities for each mode                          |
+
+### Figure 21 - JOINTTRIP Data Example
+![](wiki_images/figure21.jpg)
+
+### Table 5.20 Joint Trips File - JOINTTRIPDATA_<ITERATION>.CSV
+
+|    Field    |    Description    |
+|-------------------------|------------------------------------------------------|
+|    hh_id    |    Household ID    |
+|    tour_id    |    Tour ID    |
+|    Stop_id    |    Trip ID    |
+|    Inbound    |    Inbound or outbound trip    |
+|    tour_purpose    |    Tour purpose    |
+|    orig_purpose    |    Trip origin purpose    |
+|    dest_purpose    |    Trip destination purpose    |
+|    orig_maz    |    Origin MAZ    |
+|    dest_maz    |    Destination MAZ    |
+|    Parking_maz    |    Parking MAZ    |
+|    universityParking    |    University parking (1 for   true)    |
+|    stop_period    |    Trip period (30min   periods starting at 4:30)    |
+|    trip_mode    |    Trip mode (see Table 5.21)    |
+|    Num_participants    |    Number of participants    |
+|    Trip_board_tap    |    Trip boarding tap    |
+|    Trip_alight_tap    |    Trip alighting tap    |
+|    Tour_mode    |    Tour mode (see Table 5.21)    |
+|    Set    |    Transit set ID    |
+
+### Table 5.21 Tour and Trip Modes Codes
+
+| Code | Mode | Description |
+|------|----------------|------------------------------------------------------------------------------------------------------|
+| 1 | DRIVEALONEFREE | Drive alone free (non-toll) |
+| 2 | DRIVEALONEPAY | Drive alone pay (toll   eligible) |
+| 3 | SHARED2GP | Shared-2 general purpose lanes   (non-toll, non-HOV) |
+| 4 | SHARED2HOV | Shared-2 HOV-eligible   (non-toll) |
+| 5 | SHARED2PAY | Shared-2 pay (HOV and toll   eligible) |
+| 6 | SHARED3GP | Shared 3+ general purpose   lanes (non-toll, non-HOV) |
+| 7 | SHARED3HOV | Shared 3+ HOV-eligible   (non-toll) |
+| 8 | SHARED3PAY | Shared 3+ pay (HOV and toll   eligible) |
+| 9 | WALK | Walk |
+| 10 | BIKE | Bike |
+| 11 | WALK_SET | Walk-transit tour, or   walk-transit-walk trip |
+| 12 | PNR_SET | Park and Ride transit tour, or   PNR-transit-walk if outbound trip, walk-transit-PNR if inbound trip |
+| 13 | KNR_SET | Kiss and Ride transit tour, or   KNR-transit-walk if outbound trip, walk-transit-KNR if inbound trip |
+| 14 | SCHBUS | School bus |
+
+## Demand Matrices
+
+The output demand matrices from a run are shown in [Figure](#figure-22--demand-matrices-in-omx-format) and listed in Table 5.22 below.  
+
+### Figure 22 - Demand Matrices in OMX Format
+![](wiki_images/figure22.jpg)
+
+### Table 5.22 Demand Matrices
+
+| File | Description | Matrices |
+|--------------------|-------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------|
+| ctrampTazTrips.omx | TAP level matrices by mode and   time-of-day | SOV_[TOD],   SOVToll_[TOD], HOV2_[TOD], HOV2Toll_[TOD],   HOV3_[TOD], HOV3Toll_[TOD] |
+| ctrampTapTrips.omx | TAP level matrices by mode and   time-of-day | Set1_[TOD],   Set2_[TOD], Set3_[TOD] |
+| cvmTrips.omx | CVM TAZ level matrices by mode   and time-of-day | CAR_[TOD],   SU_[TOD], MU_[TOD] |
+| externalOD.omx | External model TAZ level   matrices by mode and time-of-day | hbw_[TOD],   hbcoll_[TOD], hbsch_[TOD], hbo_[TOD], hbr_[TOD],   hbs_[TOD], nhbnw_[TOD], nhbw_[TOD], truck_[TOD] |
 
