@@ -22,7 +22,7 @@
   * [Major University Model Parking Lots (Optional)](Inputs#major-university-model-parking-lots-optional)
   * [Costs](Inputs#costs)
 ### [[Outputs]]
-  * [Network and Zone Data]()
+  * [Network and Zone Data](Outputs#network-and-zone-data)
   * [CVM and External Model]()
   * [Skims]()
   * [Trip Lists]()
