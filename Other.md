@@ -75,7 +75,7 @@ After editing the auto or non-motorized network, it is a good idea to check netw
 3. Run the procedure
 4. Click the ! to review the errors (i.e. OD pairs that are not connected)
 5. Close Calculate + Network Check
-6. Go To Graphics + Shortest Path Search ([Figure]())
+6. Go To Graphics + Shortest Path Search ([Figure](Other#figure-27--network-shortest-path-search-check))
 7. Try to find a shortest path for the transport system edited for an OD pair that is not connected.  Use distance for walk and bike and t0 for auto modes.
 8. Work from the origin zone or destination zone toward the other end of the trip to find the unconnected links, turns, or nodes.
 9. Repair the connection and repeat until all OD pairs are connected.
