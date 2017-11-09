@@ -4,18 +4,7 @@
 
 ![](wiki_images/intro.JPG)
 
-## **PREPARED FOR:**
-### **OREGON DEPARTMENT OF TRANSPORTATION**
 
-## **SUBMITTED BY:**
-### **RSG**
-
-## **IN COOPERATION WITH:**
-### **PARSONS BRINCKERHOFF**
-
-
-
-## ODOT Southern Oregon Activity Based Model (SOABM)
 
 The SOABM is a collection of travel modeling components.  The core components of the system are:
   - OR-RAMP – ODOT’s version of the CT-RAMP family of ABMs for modeling resident travel.
