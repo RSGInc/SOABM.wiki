@@ -14,7 +14,7 @@
   * [Step 8](Model-Steps#step-8--create-skims-and-assignments-using-congested-speeds)
   * [Step 9](Model-Steps#step-9--check-for-completion)
 ### [[Inputs]]
-  * [[Networks and Zones]]
+  * [Networks and Zones](Inputs#networks-and-zones)
   * [[Population Synthesizer]]
   * [[CVM and External Model]]
   * [[OR-RAMP Properties File]]
