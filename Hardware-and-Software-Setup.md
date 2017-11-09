@@ -15,7 +15,7 @@ The model is configured to run on Windows, and uses VISUM, Python, Java, R, and 
 Refer to the Population Synthesizer technical memo for detailed installation instruction.  When installing SQL Server Express, make sure to enable TCP/IP via Start + All Programs + SQL Server Configuration Manager, then SQL Server Network Configuration and then “Protocols” and then “TCP/IP” and set to enable.  This will ensure that the population synthesizer Java program can find the database.
 
 ### Template Model Setup
-The template model setup is maintained [here](https://github.com/RSGInc/SOABM) and contains seven subfolders, as shown in [Template Model Directory](#template-model-directory).  In addition, the template model directory contains the RunModel.bat file that is used to launch a full model run.  
+The template model setup is maintained [here](https://github.com/RSGInc/SOABM) and contains seven subfolders, as shown in [Template Model Directory](#template-model-directory).  In addition, the template model directory contains the RunModel.bat [file](https://github.com/RSGInc/SOABM/blob/master/template/RunModel.bat) that is used to launch a full model run.  
 
 ### Template Model Directory
 ![](wiki_images/figure3.jpg)
@@ -23,7 +23,7 @@ The template model setup is maintained [here](https://github.com/RSGInc/SOABM) a
 To setup a new scenario, check out the repository to your local machine using Git. Instructions for downloading and setting up the template scenario are included in the [quick start](Quick-Start-Guide) page.  
 
 If the amount of RAM or the number of processing threads for CT-RAMP needs to be updated (because the population increased or the run machine changed) then the following settings should be reviewed:
-* application\runHhMgr.cmd – near the bottom of the script, the START … -Xmx10000m setting specifies how much RAM is allocated to the household data manager
-* application\runMtxMgr.cmd – near the bottom of the script, the START … the -Xmx10g setting specifies how much RAM is allocated to the matrix data manager
-* application\runORRAMP.cmd – near the bottom of the script, the java … the –Xmx40g setting specifies how much RAM is allocated to the main process
-* config\jppf-clientLocal.properties – at the bottom of the file, the jppf.local.execution.threads = 10 setting specifies how many threads are allocated to CT-RAMP.
+* application\runHhMgr.cmd – near the bottom of the [script](https://github.com/RSGInc/SOABM/blob/master/template/application/runHhMgr.cmd), the START … -Xmx10000m setting specifies how much RAM is allocated to the household data manager
+* application\runMtxMgr.cmd – near the bottom of the [script](https://github.com/RSGInc/SOABM/blob/master/template/application/runMtxMgr.cmd), the START … the -Xmx10g setting specifies how much RAM is allocated to the matrix data manager
+* application\runORRAMP.cmd – near the bottom of the [script](https://github.com/RSGInc/SOABM/blob/master/template/application/runORRAMP.cmd), the java … the –Xmx40g setting specifies how much RAM is allocated to the main process
+* config\jppf-clientLocal.properties – at the bottom of the [file](https://github.com/RSGInc/SOABM/blob/master/template/config/jppf-clientLocal.properties), the jppf.local.execution.threads = 10 setting specifies how many threads are allocated to CT-RAMP.
