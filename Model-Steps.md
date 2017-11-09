@@ -234,4 +234,20 @@ As shown in [Figure](#or-ramp-travel-demand-model-software-components), the CT-R
 ### OR-RAMP Travel Demand Model Software Components
 ![](wiki_images/figure7.jpg)
 
+[Table]() 4.11 presents the properties in the OR-RAMP properties file.  The following are the key inputs to model:
+* MAZ data – inputs/maz_data_export.csv
+* Population synthesizer households – inputs/households.csv
+* Population synthesizer persons – inputs/persons_sorted_uni.csv
+* TAZ skims by mode and period – outputs/skims/taz_skim_<MODE>_<TOD>.omx
+* TAP skims by period and set ID – outputs/skims/tap_skim_<TOD>_set<SETID>.omx
+* MAZ to MAZ distance by non-motorized mode – outputs/skims/maz2maz_<walk|bike>.csv
+* TAP to MAZ distance by non-motorized mode – outputs/skims/tap2maz_<walk|bike>.csv
+* Drive TAZ to TAP impedances for transit auto access/egress – outputs/skims/drive_taz_tap.csv
+* Model parameters/coefficients – uec/*.*
+
+The key outputs of OR-RAMP are:
+* Individual tour file (one record per individual tour) - outputs/other/indivTourData_<iteration>.csv
+* Individual trip file (one record per individual trip) - outputs/other/indivTripData_<iteration>.csv
+* Joint tour file  (one record per joint tour, including all participants)- outputs/other/jointTourData_<iteration>.csv
+* Joint trip file (one record per joint trip, including all participants)- - outputs/other/jointTripData_<iteration>.csv
 
