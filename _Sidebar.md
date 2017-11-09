@@ -47,6 +47,6 @@
   * [[Procedure to create TAPs]]
 ### [[Source of Land-Use Inputs]]
 ### [[Network Revisions and Maintenance]]
-    * [[Non-Motorized Network]]
-    * [[Issues to Be Aware of When Editing the Network]]
+  * [[Non-Motorized Network]]
+  * [[Issues to Be Aware of When Editing the Network]]
 
