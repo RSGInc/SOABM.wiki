@@ -27,27 +27,30 @@
   * [Skims](Outputs#skims)
   * [Trip Lists](Outputs#trip-lists)
   * [Demand Matrices](Outputs#demand-matrices)
-  * [Assignments]()
+  * [Assignments](Outputs#assignments)
   * [Other CT-RAMP Outputs](Outputs#other-ct-ramp-outputs)
-### [[Creating and Running a new Scenario]]
-### [[Model Logging/Trace Results]]
-### [[Methodology for Developing TAZ Boundaries]]
-  * [[Recognizing boundaries]]
-    * [[Census Boundaries]]
-    * [[Physical Boundaries]]
-    * [[Jurisdiction/Political/Planning Boundaries]]
-    * [[Historical Zonal Boundary]]
-  * [[Transportation Network]]
-  * [[Homogenous Land-use]]
-  * [[Uniqueness]]
-  * [[Centroids]]
-  * [[Anticipating Developments]]
-### [[Methodology for Developing MAZ Boundaries]]
-  * [[Procedure to create MAZs]]
-### [[Methodology for Developing TAPS]]
-  * [[Procedure to create TAPs]]
-### [[Source of Land-Use Inputs]]
-### [[Network Revisions and Maintenance]]
-  * [[Non-Motorized Network]]
-  * [[Issues to Be Aware of When Editing the Network]]
+### [[Other]]
+  * [[Creating and Running a new Scenario]]
+  * [[Model Logging/Trace Results]]
+  * [[Network Revisions and Maintenance]]
+    * [[Non-Motorized Network]]
+    * [[Issues to Be Aware of When Editing the Network]]
+### Model Development
+  * [[Methodology for Developing TAZ Boundaries]]
+    * [[Recognizing boundaries]]
+      * [[Census Boundaries]]
+      * [[Physical Boundaries]]
+      * [[Jurisdiction/Political/Planning Boundaries]]
+      * [[Historical Zonal Boundary]]
+    * [[Transportation Network]]
+    * [[Homogenous Land-use]]
+    * [[Uniqueness]]
+    * [[Centroids]]
+    * [[Anticipating Developments]]
+  * [[Methodology for Developing MAZ Boundaries]]
+    * [[Procedure to create MAZs]]
+  * [[Methodology for Developing TAPS]]
+    * [[Procedure to create TAPs]]
+  * [[Source of Land-Use Inputs]]
+
 
