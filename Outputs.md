@@ -131,3 +131,102 @@ A number of initial output files are created before running OR-RAMP.  These outp
 |---------|-----------------------|
 | A    | Alternative number    |
 | MGRA    | MAZ    |
+
+## CVM and External Model
+
+The CVM and SWIM external model both output OMX trip matrices for import into VISUM for eventual assignment on the TAZ network.  The output matrices are listed below.
+
+### Table 5.9 CVM Outputs
+
+| File    | Description    | Input/Output    |
+|-------------------------|------------------------------------------------------------------------------------|-----------------|
+| outputs/cvmTrips.omx    | Trip matrices by type and time period   CAR, SU, MU   EV1, EA, AM, MD, PM, EV2     | Output    |
+
+### Table 5.10 Swim External Model Outputs
+
+| File    | Description    | Input/Output    |
+|---------------------------|---------------------------------------------------------------------------------------------------------------------------------|-----------------|
+| outputs/externalOD.omx    | Trips matrices by purpose and time period   hbw, hbcoll, hbsch, hbo, hbr, hbs, nhbnw, nhbw, truck   EV1, EA, AM, MD, PM, EV2    | Output    |
+
+## Skims
+
+SOABM produces multiple types of network LOS indicators, often called skim matrices.  The following skims are output.  
+
+### Table 5.11 TAP Skim Matrices - TAP_SKIM_[TOD] _SET[SETID].OMX
+
+| Skim    | Description    | Skim Number    |
+|--------------------|-----------------------------------|----------------|
+| IVT    | In-Vehicle Time    | 1    |
+| OWT    | Origin Wait Time    | 2    |
+| TWT    | Transfer Wait Time    | 3    |
+| WKT    | Walk Time    | 4    |
+| NTR    | Transfers (Boardings-1)    | 5    |
+| FAR    | Fare    | 6    |
+| IVTT(Bus)    | In-Vehicle Time Tsys Bus    | 7    |
+| IVTT(ComRail)    | In-Vehicle Time Tsys ComRail    | 8    |
+| IVTT(ExpBus)    | In-Vehicle Time Tsys ExpBus    | 9    |
+| IVTT(LightRail)    | In-Vehicle Time Tsys LightRail    | 10    |
+
+### Table 5.12 MAZ TO MAZ Distances (BIKE and WALK) - MAZ2MAZ_<BIKE|WALK>.CSV
+
+| Name    | Units/Description    |
+|--------------|------------------------------|
+| OMAZ    | Origin MAZ    |
+| DMAZ    | Destination MAZ    |
+| DISTMILES    | Network distance in miles    |
+
+### Table 5.13 TAP to MAZ Distances (BIKE and WALK) - TAP2MAZ_<BIKE|WALK>.CSV
+
+| Name    | Units/Description    |
+|--------------|------------------------------|
+| TAP    | TAP ID    |
+| MAZ    | MAZ ID    |
+| DISTMILES    | Network distance in miles    |
+
+### Table 5.14 TAZ to NEAR TAPS Impedances for DRIVE TRANSIT - DRIVE_TAZ_TAP.CSV
+
+| Field    | Description    |
+|-----------|-------------------|
+| FTAZ    | From TAZ    |
+| MODE    | Transit mode    |
+| PERIOD    | Time period    |
+| TTAP    | To TAP    |
+| TMAZ    | To TAP’s MAZ    |
+| TTAZ    | To TAP’s TAZ    |
+| DTIME    | Drive time    |
+| DDIST    | Drive distance    |
+| DTOLL    | Drive toll    |
+| WDIST    | Walk distance    |
+
+### Table 5.15 TAZ Skim Matrices - TAZ_SKIM_<DSEG> _<TOD>.OMX
+
+| Transport Systems    | Demand Segment    | Skims    | Skim Numbers    |
+|----------------------|-------------------|----------------------------|----------------------|
+| SOV    | SOV    | TTO,TTC,DIS    | 1,2,3    |
+| SOVToll    | SOVToll    | TTO,TTC,DIS,AD1,TOL    | 4,5,6,7,8    |
+| HOV2    | HOV2    | TTO,TTC,DIS,AD2    | 9,10,11,12    |
+| HOV2Toll    | HOV2Toll    | TTO,TTC,DIS,AD1,AD2,TOL    | 13,14,15,16,17,18    |
+| HOV3    | HOV3    | TTO,TTC,DIS,AD3    | 19,20,21,22    |
+| HOV3Toll    | HOV3Toll    | TTO,TTC,DIS,AD1,AD3,TOL    | 23,24,25,26,27,28    |
+| Truck    | Truck    | TTO,TTC,DIS    | 29,30,31    |
+| TruckToll    | TruckToll    | TTO,TTC,DIS,AD1,TOL    | 32,33,34,35,36    |
+
+### Table 5.16 TAZ Skim Definitions
+
+| Skim    | Description    | Intrazonal    |
+|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------|-------------------------|
+| TT0    | Free flow travel time    | 0.5 * mean nearest 3    |
+| TTC    | Congested travel time    | 0.5 * mean nearest 3    |
+| DIS    | Trip distance    | 0.5 * mean nearest 3    |
+| AD1    | Toll only distance*    | 0.5 * mean nearest 3    |
+| AD2    | HOV2 only distance*    | 0.5 * mean nearest 3    |
+| AD3    | HOV3 only distance*    | 0.5 * mean nearest 3    |
+| TOL    | Toll    | 0.5 * mean nearest 3    |
+| *Before skimming each demand segment
+AddVal1 = Length * (Toll_PrTSys(<DSEG>) > 0)
+AddVal2 = Length * (T0_PrTSys(HOV2|HOV2Toll) < 99999 & T0_PrTSys(SOV) >= 99999) 
+AddVal3 = Length * (T0_PrTSys(HOV3|HOV3Toll) < 99999 & T0_PrTSys(SOV) >= 99999)
+Note AddVal1,2,3 are used for internal calculations and should not be used by the user
+       |
+
+
