@@ -11,7 +11,7 @@
   * [Start Feedback Loop](Model-Steps#start-feedback-loop)
   * [Step 6 - OR_RAMP](Model-Steps#step-6--run-or-ramp-abm)
   * [Step 7 - Build Matrices](Model-Steps#step-7--build-trip-demand-matrices)
-  * [Step 8 - Assignment and Skimming](Model-Steps#step-8--create-skims-and-assignments-using-congested-speeds)
+  * [Step 8 - Assign and Skim](Model-Steps#step-8--create-skims-and-assignments-using-congested-speeds)
   * [Step 9 - Check for Completion](Model-Steps#step-9--check-for-completion)
 ### [[Inputs]]
   * [Networks and Zones](Inputs#networks-and-zones)
