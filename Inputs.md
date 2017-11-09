@@ -18,7 +18,7 @@ The primary input for a scenario is the SOABM.ver VISUM master version file.  Th
 12. Time Profiles – Transit line link run times and stop dwell times.  The transit line run and dwell times are updated after highway assignment using the VISUM procedure – Set Run and Dwell Times.  Even though Google transit schedules were loaded into the version file in order to calculate headways, they are not used in the model.
 13. Network –  Each version file has a master Network object that all network objects inherit from.  The SOABM Network has a link capacity time-of-day factor for calculating time period specific link capacities from the input link attribute one-hour capacity.  
 
-The highway network is shown in [Figure](#visum-highway-network) 9, with a detailed view of Medford in [Figure](#medford-highway-network) 10 and Grants Pass in [Figure](#grants-pass-highway-network) 11.  Table 4.1 lists the input link attributes.  For calibration, TomTom speed data was used.  The percent of links with TomTom speed data is summarized in [Figure](#tomtom-speed-links) 8 below.
+The highway network is shown in [Figure](Inputs#visum-highway-network), with a detailed view of Medford in [Figure](Inputs#medford-highway-network) and Grants Pass in [Figure](Inputs#grants-pass-highway-network). Table 4.1 lists the input link attributes.  For calibration, TomTom speed data was used.  The percent of links with TomTom speed data is summarized in [Figure](Inputs#tomtom-speed-links) below.
 
 ### TOMTOM Speed Links
 ![](wiki_images/figure8.jpg)
@@ -32,7 +32,7 @@ The highway network is shown in [Figure](#visum-highway-network) 9, with a detai
 ### GRANTS PASS Highway Network
 ![](wiki_images/figure11.jpg)
 
-The version file also contains the transit networks.  Each transit line route has a headway by time-of-day and each line route is currently coded roundtrip. Line routes could be coded by direction if desired. The VISUM stop model (shown in [Figure]() 12) is used as follows: 1) stop points – transit stop locations, 2) stop areas – TAPs, and 3) stops – groups of stop areas for virtual transferring.  Transit walk transferring is also allowed by the assignment and skimming procedures if desired.  Since Stop Areas are converted to VISUM zones for TAP skimming and assignment, a stop area to nearest network node connector is built on-the-fly (as described earlier).  The Grants Pass transit network is shown in [Figure]() 13, whereas the Medford transit network is shown in [Figure]() 14.
+The version file also contains the transit networks. Each transit line route has a headway by time-of-day and each line route is currently coded roundtrip. Line routes could be coded by direction if desired. The VISUM stop model (shown in [Figure](Inputs#visum-stop-model)) is used as follows: 1) stop points – transit stop locations, 2) stop areas – TAPs, and 3) stops – groups of stop areas for virtual transferring. Transit walk transferring is also allowed by the assignment and skimming procedures if desired.  Since Stop Areas are converted to VISUM zones for TAP skimming and assignment, a stop area to nearest network node connector is built on-the-fly (as described earlier).  The Grants Pass transit network is shown in [Figure](Inputs#grants-pass-transit-network), whereas the Medford transit network is shown in [Figure](Inputs#medford-transit-network).
 
 ### VISUM STOP Model
 ![](wiki_images/figure12.jpg)
