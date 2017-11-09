@@ -16,11 +16,11 @@ The SOABM is run via the RunModel.bat DOS batch file.  The model system has been
 
 The subsequent sections describe these steps in detail.
 
-## STEP 0 – Set Properties and Empty Outputs Folder
+## Step 0 – Set Properties and Empty Outputs Folder
 
 Before running any modeling procedures, software paths and scenario properties are set for the model run. These settings are automatically determined in the latest version of the script and are logged to the console.  This allows a model setup (i.e. scenario) to be easily copied from one scenario to another, and from one machine to another.  The outputs folder and the subfolders are emptied to ensure model steps do not run with old input files.
 
-## STEP 1 – Build Networks for Skimming
+## Step 1 – Build Networks for Skimming
  
 The first step in the model process is to build the TAZ, TAP, and MAZ networks for skimming based on the input master VISUM version – SOABM.ver.
 
@@ -74,7 +74,7 @@ The third network created is the MAZ network, which is used to calculate non-mot
 9) Writes the MAZ land use data output file to inputs\maz_data_export.csv.  This is the key land use input file to CT-RAMP and contains the fields in Table 5.1.
 10) Closes VISUM
 
-## STEP 2 – Create Skims Using TOMTOM Speeds
+## Step 2 – Create Skims Using TOMTOM Speeds
 
 The next step in the model is to create skims using the TomTom link speed data.  As shown in [Figure](#tomtom-data-integration) below, the VISUM master version file includes TomTom link speeds by time-of-day (TOD).
 
