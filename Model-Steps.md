@@ -286,3 +286,35 @@ where,
   * ct = CT-RAMP
   * cvm = commercial vehicle model
   * ext = external model
+
+## Step 8 – Create Skims and Assignments Using Congested Speeds
+
+The next step in the model is to assign the trip demand matrices to the network and to re-generate the TAZ and TAP skims as a function of congestion.  The resident, commercial, and external trips generated in previous step are already in VISUM at this point, so this step essentially loads the previously created VISUM skimming version files and run different skimming and assignment procedures that use congested travel times instead of travel times calculated from TomTom speeds.  The MAZ level network impedances remained unchanged because they are a function of shortest path network distances.  This step is split into two entry points in the SOABM.py Python script: _taz_skim_ and _tap_skim_.
+
+### TAZ Skims
+The TAZ skims are created by calling the taz_skim entry point in the SOABM.py Python script.  The taz_skim call of the script does the following by time-of-day:
+7) Starts VISUM via the Python win32 COM server
+8) Loads the outputs/networks/taz_skim_<TOD>_speed.ver version file created earlier
+9) Loads and run the TAZ skimming procedures stored in config/visum/taz_skim_<TOD>.par.  The procedures do the following:
+   1. Set time-of-day link number of lanes based on the generic number of lanes
+   2. Set time-of-day link capacity based on number of lanes (LANES_<TOD>, capacity per lane (LANECAP), and time-of-day (NETWORK\TOD_FACTOR_<TOD>)
+   3. Set link speed using FFSPEED set earlier as V0PrT
+   4. Runs equilibrium assignment with a relative gap of 10-4, 100 iterations, and warm starting
+   5. Calculates and output skims in OMX format, as defined in [Table]() 5.15.  
+   6. The settings are the same as the previous skimming procedures
+10) Save the version file, which includes the skims and assignment paths, to outputs\networks\taz_skim_<TOD> _speed.ver
+11) Creates the same TAZ to TAP drive access time information file as before
+12) Closes VISUM
+
+### TAP SKIMS
+The TAP skims are created by calling the tap_skim entry point in the SOABM.py Python script.  The tap_skim call of the script does the following by time-of-day and skim set:
+10) Starts VISUM via the Python win32 COM server
+11) Loads the outputs/networks/taz_skim_<TOD>_speed.ver version file and writes the link speeds to a CSV file for updating the transit run times - outputs/networks/taz_skim_<TOD>_speed_linkspeeds.csv.  The link speed used in the VCur_PrTSys(HOV3Toll) attribute (see [Table]() 5.2).
+12) Loads the outputs/networks/tap_skim_initial_speed_set<SETID>.ver version file created earlier and loads the link speeds written out earlier into the link V0PrT attribute in order to set the transit runtimes as a function of the highway congested link times.
+13) Loads and runs the config/visum/tap_skim_<TOD>.par procedure file to calculate the transit run and dwell times and skims using the same function as before.  This time it assigns trips as opposed to using a very small number of trips for one OD pair.
+14) Writes the skims to OMX files using the config/visum/tap_skim_<TOD>_set<SETID>.par file.  The skims are defined in [Table]() 5.11.
+15) Save the version file, which includes the skims, to outputs/networks/tap_skim_<TOD>_speed_set<SETID>.ver
+16) Revises skims across skim sets that have duplicate levels-of-service like before.
+17) Closes VISUM
+
+
