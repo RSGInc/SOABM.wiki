@@ -35,20 +35,8 @@
   * [Network Revisions and Maintenance](Other#network-revisions-and-maintenance)
 ### [[Model Development]]
   * [[Methodology for Developing TAZ Boundaries]]
-    * [[Recognizing boundaries]]
-      * [[Census Boundaries]]
-      * [[Physical Boundaries]]
-      * [[Jurisdiction/Political/Planning Boundaries]]
-      * [[Historical Zonal Boundary]]
-    * [[Transportation Network]]
-    * [[Homogenous Land-use]]
-    * [[Uniqueness]]
-    * [[Centroids]]
-    * [[Anticipating Developments]]
   * [[Methodology for Developing MAZ Boundaries]]
-    * [[Procedure to create MAZs]]
   * [[Methodology for Developing TAPS]]
-    * [[Procedure to create TAPs]]
   * [[Source of Land-Use Inputs]]
 
 
