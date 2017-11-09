@@ -1,5 +1,5 @@
-### [[Summary Guidelines]]
 ### [[Overview]]
+### [[Quick Start Guide]]
 ### [[Hardware and Software Setup]]
 ### [[Model Steps]]
   * [Step 0 - Setup](Model-Steps#step-0--set-properties-and-empty-outputs-folder)
