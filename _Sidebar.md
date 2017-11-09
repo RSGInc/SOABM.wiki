@@ -19,8 +19,8 @@
   * [CVM and External Model](Inputs#cvm-and-external-model)
   * [OR-RAMP Properties File](Inputs#or-ramp-properties-file)
   * [UEC Files](Inputs#uec-files)
-  * [Major UniversIty Model Parking Lots (Optional)]()
-  * [Costs]()
+  * [Major University Model Parking Lots (Optional)](Inputs#major-university-model-parking-lots-(optional))
+  * [Costs](Inputs#costs)
 ### [[OUTPUTS]]
   * [[Network and Zone Data]]
   * [CVM and External Model](CVM2)
