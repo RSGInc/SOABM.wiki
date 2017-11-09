@@ -13,7 +13,7 @@
   * [Step 7](Model-Steps#step-7--build-trip-demand-matrices)
   * [Step 8](Model-Steps#step-8--create-skims-and-assignments-using-congested-speeds)
   * [Step 9](Model-Steps#step-9--check-for-completion)
-### [[INPUTS]]
+### [[Inputs]]
   * [[Networks and Zones]]
   * [[Population Synthesizer]]
   * [[CVM and External Model]]
