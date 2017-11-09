@@ -223,6 +223,6 @@ SOABM produces multiple types of network LOS indicators, often called skim matri
 | AD3    | HOV3 only distance*    | 0.5 * mean nearest 3    |
 | TOL    | Toll    | 0.5 * mean nearest 3    |
 | *Before skimming each demand segment, AddVal1 = Length * (Toll_PrTSys(<DSEG>) > 0), AddVal2 = Length *
-(T0_PrTSys(HOV2|HOV2Toll) < 99999 & T0_PrTSys(SOV) >= 99999), AddVal3 = Length * (T0_PrTSys(HOV3|HOV3Toll) < 99999 & T0_PrTSys(SOV) >= 99999), Note AddVal1,2,3 are used for internal calculations and should not be used by the user    |
+(T0_PrTSys(HOV2/HOV2Toll) < 99999 & T0_PrTSys(SOV) >= 99999), AddVal3 = Length * (T0_PrTSys(HOV3/HOV3Toll) < 99999 & T0_PrTSys(SOV) >= 99999), Note AddVal1,2,3 are used for internal calculations and should not be used by the user    |
 
 
