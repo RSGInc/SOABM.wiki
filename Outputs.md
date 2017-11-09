@@ -480,3 +480,41 @@ Table 5.23 lists commonly used VISUM assignment attributes.
 | StopPoint\PassThroughStop | Stop point through with stop |
 | StopPoint\PassThroughNoStop | Stop point through without   stop |
 | StopPoint\PassBoard_TSys(TSys) | Stop point total boardings by   sub-mode |
+
+## Other CT-RAMP Outputs
+
+Other CT-RAMP outputs, including key fields, are described below:
+
+* Various accessibility measures by microzone - outputs/other/accessibilities.csv
+* Household auto ownership before and after usual work and school location choice - outputs/other/aoResults_pre.csv (before) and outputs/other/aoResults.csv (after)
+* Household level model results – outputs/other/householdData_<iteration>.csv
+  * transponder – transponder ownership model result
+  * cdap_pattern – CDAP model result
+  * out_escort_choice – outbound escort model result
+  * inb_escort_choice – inbound escort model result
+  * jtf_choice – joint tour frequency model result
+* Person level model results – outputs/other/personData_<iteration>.csv
+  * value_of_time – value of time
+  * activity_pattern – CDAP model result
+  * imf_choice – individual mandatory tour frequency model result
+  * inmf_choice – individual non-mandatory tour frequency model result
+  * fp_choice – free parking model result
+  * reimb_pct – parking reimbursement percent
+* Work and school location choice - outputs/other/wsLocResults_<iteration>.csv
+  * EmploymentCategory – employment category (1: employed FT, 2: employed PT, 3: not employed, 4: under age 16)
+  * StudentCategory – student category (1: student in grade or high school, 2: student in college or higher, 3: not a student)
+  * WorkSegment – work segment (-1: Not a worker, 0 : Management, 1 : White Collar, 2 : Blue Collar, 3 : Sales and.., 4 : Natural.., 5: Production,.., 99999: Works from home)
+  * SchoolSegment – school segment (-1: non-student, 0: pre-schooler, 1-8: grade school school district, 9-16: high school districts, 17-18: typical and non-typical university student, 88888: home-schooled)
+  * WorkLocation – work location zone
+  * WorkLocationDistance – work location distance
+  * WorkLocationLogsum – work location logsum
+  * SchoolLocation – school location zone
+  * SchoolLocationDistance – school location distance 
+  * SchoolLocationLogsum – school location logsum
+* Shadow price by microzone, market segment, and iteration – outputs/other/ShadowPricingOutput_school_[iteration].csv and outputs/other/ShadowPricingOutput_work_[iteration].csv
+
+
+
+
+
+
