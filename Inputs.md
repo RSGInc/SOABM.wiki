@@ -43,3 +43,137 @@ The version file also contains the transit networks. Each transit line route has
 ### MEDFORD Transit Network
 ![](wiki_images/figure14.jpg)
 
+### TABLE 4.1 LINK ATTRIBUTES
+
+| Field                | Description                                                                                                                      |
+|----------------------|----------------------------------------------------------------------------------------------------------------------------------|
+| FromNodeNo           | From node                                                                                                                        |
+| ToNodeNo             | To node                                                                                                                          |
+| TypeNo               | Link type (used for the VDF function lookup)                                                                                     |
+| TSysSet              | Allowed transport systems (i.e. modes): SOV, SOVToll HOV2, HOV2Toll HOV3, HOV3Toll Truck, TruckToll Bike Walk                    |
+| V0PrT                | VISUM’s built-in attribute for free flow speed                                                                                   |
+| Length               | Link length in miles                                                                                                             |
+| Toll_PrTSys(DSEG)    | Toll for each demand segment                                                                                                     |
+| Numlanes             | Number of lanes                                                                                                                  |
+| LaneCap              | Per lane capacity. VISUM’s CapPrT attribute is overwritten by   the skimming and assignment procedures.                          |
+| Speed                | Free flow speed                                                                                                                  |
+| <TOD>_Speed          | TomTom speed by time-of-day                                                                                                      |
+| Lanes_<TOD>          | Lanes by time-of-day, which is currently set by the TAZ skimming   and assignment procedures based on the Numlanes attribute.    |
+| Sidewalk             | (NOT CURRENTLY USED FOR   ASSIGNMENT OR SKIMMING)  0 = No sidewalk, 1 = Sidewalk present                                         |
+|    BikeFac           | (NOT CURRENTLY USED FOR   ASSIGNMENT OR SKIMMING)  Bike facility 1 = Class I Path 2 = Class II Lane 3 = Class III Route          |
+|  PlanNo              | Facility type 1=Interstate 3=Principal Arterial 4=Minor Arterial 5=Major Collector 6=Minor Collector 7=Local Road 30=Ramp        |
+
+### TABLE 4.2 MAZ (MAINZONE) ATTRIBUTES
+
+| Name    | Description    |
+|-------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| SEQMAZ    | MAZ number for CT-RAMP.    From 1 to N (number of MAZs)    |
+| NO    | VISUM zone number    |
+| TAZID    | TAZ number for CT-RAMP    |
+| DISTNAME    | District name    |
+| COUNTY    | County    |
+| HH    | Number of households    |
+| SF_HH    | Number of single family households    |
+| DUPLEX_HH    | Number of duplex households    |
+| MF_HH    | Number of multifamily households    |
+| MH_HH    | Number of mobile home households    |
+| EMP_CONSTR    | Construction    |
+| EMP_WHOLE    | Wholesale Trade    |
+| EMP_RETAIL    | Retail Trade    |
+| EMP_SPORT    | Sporting Goods, Hobby, Musical Instruments and Book stores    |
+| EMP_ACCFD    | Accommodation and Food Services    |
+| EMP_AGR    | Agriculture, Forestry, Fishing and Hunting    |
+| EMP_MIN    | Mining, Quarrying, and Oil and Gas Extraction    |
+| EMP_UTIL    | Utilities    |
+| EMP_FOOD    | Food Manufacturing    |
+| EMP_WOOD    | Wood Product Manufacturing    |
+| EMP_METAL    | Primary Metal Manufacturing    |
+| EMP_TRANS    | Transportation     |
+| EMP_POSTAL    | Postal Service    |
+| EMP_INFO    | Information    |
+| EMP_FINANC    | Finance and Insurance    |
+| EMP_REALES    | Real Estate and Rental and Leasing    |
+| EMP_PROF    | Professional, Scientific, and Technical Services     |
+| EMP_MGMT    | Management of Companies and Enterprises    |
+| EMP_ADMIN    | Administrative and Support and Waste Management    |
+| EMP_EDUC    | Educational Services    |
+| EMP_HEALTH    | Health Care and Social Assistance    |
+| EMP_ARTS    | Arts, Entertainment, and Recreation    |
+| EMP_OTHER    | Other Services (except Public Administration) Religious    |
+| EMP_PUBADM    | Public Administration    |
+| EMP_TOTAL    | Total employment    |
+| ENROLLK_8    | Grade School K-8 enrollment    |
+| ENROLL9_12    | Grade School 9-12 enrollment    |
+| ENROLLCOLL    | Major College enrollment    |
+| ENROLLCOOT    | Other College enrollment    |
+| ENROLLADSC    | Adult School enrollment    |
+| universitySqFtClass    | Major university square footage classrooms    |
+| universitySqFtOffice    | Major university square footage office     |
+| universitySqFtRec    | Major university square footage recreation    |
+| ECH_DIST    | Elementary school district    |
+| HCH_DIST    | High school district    |
+| HOTELRMTOT    | Total number of hotel rooms    |
+| PARKAREA    | Parking model code:   1 - Trips with destinations in   this MAZ may choose to park in a different MAZ, parking charges apply   (downtown)   2 - Trips with destinations in   parkarea 1 may choose to park in this MAZ, parking charges might apply (1/4 mile   buffer around downtown)   3 - Only trips with destinations   in this MAZ may park here, parking charges apply (outside downtown paid   parking, only show cost no capacity issue)   4 - Only trips with destinations in this MAZ may park here,   parking charges do not apply (outside downtown, free parking)    |
+| HSTALLSOTH    | Number of stalls allowing hourly parking for trips with   destinations in other MAZs    |
+| HSTALLSSAM    | Number of stalls allowing hourly parking for trips with   destinations in the same MAZ    |
+| HPARKCOST    | Average cost of parking for one hour in hourly stalls in this   MAZ, dollars    |
+| NUMFREEHRS    | Number of hours of free parking allowed before parking charges   begin in hourly stalls    |
+| DSTALLSOTH    | Stalls allowing daily parking for trips with destinations in   other MAZs    |
+| DSTALLSSAM    | Stalls allowing daily parking for trips with destinations in the   same MAZ    |
+| DPARKCOST    | Average cost of parking for one day in daily stalls, dollars    |
+| MSTALLSOTH    | Stalls allowing monthly parking for trips with destinations in   other MAZs    |
+| MSTALLSSAM    | Stalls allowing monthly parking for trips with destinations in   the same MAZ    |
+| MPARKCOST    | Average cost of parking for one day in monthly stalls, amortized   over 22 workdays, dollars    |
+| HHS    | Average household size in the MAZ    |
+| POP    | Total population    |
+| HHP    | Total household population (exclude GQ pop)    |
+| HH_GQ_CIV    | GQ civilian (half-way houses and other similar GQ not associated   with military housing, on-campus housing, or fraternities/sororities)    |
+| HH_GQ_MIL    | GQ military (includes military group quarters housing)    |
+| HH_GQ_UNIV    | GQ University students (on-campus or off-campus dormitories,   fraternities, and sororities)    |
+| WRK_EXT_PR    | Probability of working outside the region    |
+| SCHDIST_NA    | School district name    |
+| SCHDIST    | School district code    |
+| HH_1    | Number of 1 person household    |
+| HH_2    | Number of 2 persons household    |
+| HH_3    | Number of 3 persons household    |
+| HH_4    | Number of 4+ persons household    |
+| TERMTIME    | Terminal time    |
+| PARKACRES    | Park acres    |
+
+### TABLE 4.3 LINEROUTE ATTRIBUTES
+
+| Field    | Description    |
+|---------------|---------------------------------|
+| EA_Headway    | EA period headway in seconds    |
+| AM_Headway    | AM period headway in seconds    |
+| MD_Headway    | MD period headway in seconds    |
+| PM_Headway    | PM period headway in seconds    |
+| EV_Headway    | EV period headway in seconds    |
+
+### TABLE 4.4 TAZ (ZONE) ATTRIBUTES
+
+| Field    | Description    |
+|----------|--------------------------------|
+| No    | 1-7 external; 100+ internal    |
+
+### TABLE 4.5 TAP (STOPAREA) ATTRIBUTES
+
+| Field    | Description    |
+|-----------|---------------------------------------------|
+| No    | TAP number. From 1 to N (number of TAPs)    |
+| CanPnr    | 1 for park and ride available; 0 if not    |
+
+### TABLE 4.6 TIME-OF-DAY PERIODS AND LINK CAPACITIES
+
+| Time-of-Day    | Description    | Hourly   Factor    | VISUM   Network Object    |
+|----------------|----------------|--------------------|---------------------------|
+| EA    | 3:00-7:00    | 4    | Network\TOD_FACTOR_EA    |
+| AM    | 7:00-8:30    | 1.5    | Network\TOD_FACTOR_AM    |
+| MD    | 8:30-16:30    | 8    | Network\TOD_FACTOR_MD    |
+| PM    | 16:30-18:30    | 2    | Network\TOD_FACTOR_PM    |
+| EV    | 18:30-27:00    | 8.5    | Network\TOD_FACTOR_EV    |
+
+In addition to the version file, two additional network related files are included in the inputs folder:
+
+1. Fares.csv – OD fares in the form FROMFAREZONE, TOFAREZONE, FARE (cents)
+2. linkSpeeds.csv – link congested speeds lookup table in the form PLANNO (facility type), SPEED (free flow speed), TOD (time-of-day), TODSPEED (congested speed)
