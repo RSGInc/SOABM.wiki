@@ -4,7 +4,7 @@ All outputs are stored in the directory “outputs/” under the project folder.
 
 A number of initial output files are created before running OR-RAMP.  These output files are illustrated in the following tables.
 
-### Table 5.1 MAZ Data File Export From VISUM – INPUTS\MAZ_DATA_EXPORT.CSV
+### MAZ Data File Export From VISUM – INPUTS\MAZ_DATA_EXPORT.CSV
 
 | Name                 | Description                                                                                                                                             |
 |----------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -78,7 +78,7 @@ A number of initial output files are created before running OR-RAMP.  These outp
 | TERMTIME             | Terminal time                                                                                                                                           |
 | PARKACRES            | Park acres                                                                                                                                              |
 
-### Table 5.2 TAZ Assignment Speeds for Transit Assignment - TAZ_SKIM_[TOD] _SPEED_LINKSPEEDS.CSV
+### TAZ Assignment Speeds for Transit Assignment - TAZ_SKIM_[TOD] _SPEED_LINKSPEEDS.CSV
 
 | Name    | Units/Description    |
 |-------------|-----------------------------------------|
@@ -86,7 +86,7 @@ A number of initial output files are created before running OR-RAMP.  These outp
 | TONODE    | Link to node no    |
 | V0PRT    | Free flow speed for transit runtimes    |
 
-### Table 5.3 TAPS Input File for OR-RAMP - TAP_DATA.CSV
+### TAPS Input File for OR-RAMP - TAP_DATA.CSV
 
 | Field    | Description    |
 |-------------|----------------------------------------------|
@@ -95,14 +95,14 @@ A number of initial output files are created before running OR-RAMP.  These outp
 | LOTID    | Parking lot ID, which is currently set to the TAP ID y tazsToTapsForDriveAccess() in SOABM.py    |
 | CAPACITY    | Parking lot capacity, which is currently set to 1 by tazsToTapsForDriveAccess() in SOABM.py    |
 
-### Table 5.4 TAP Lines CSV File for OR-RAMP - TAPLINES.CSV
+### TAP Lines CSV File for OR-RAMP - TAPLINES.CSV
 
 | Name    | Units/Description    |
 |----------|-----------------------------------------|
 | TAP    | TAP number    |
 | LINES    | Space delimited list of lines served    |
 
-### Table 5.5 Park Locations Alternatives for OR-RAMP - PARKLOCATIONALTS.CSV
+### Park Locations Alternatives for OR-RAMP - PARKLOCATIONALTS.CSV
 
 | Name    | Units/Description    |
 |-------------|-----------------------------------------------------|
@@ -110,7 +110,7 @@ A number of initial output files are created before running OR-RAMP.  These outp
 | MGRA    | MAZ    |
 | PARKAREA    | Park area type, which is set to 4 for all zones    |
 
-### Table 5.6 Destination Choice Alternatives for OR-RAMP - DESTINATIONCHOICEALTERNATIVES.CSV
+### Destination Choice Alternatives for OR-RAMP - DESTINATIONCHOICEALTERNATIVES.CSV
 
 | Name    | Units/Description    |
 |---------|-----------------------|
@@ -118,14 +118,14 @@ A number of initial output files are created before running OR-RAMP.  These outp
 | MGRA    | MAZ    |
 | DEST    | TAZ    |
 
-### Table 5.7 Sample of Alternatives TAZ Distances Alternatives for OR-RAMP - SOATAZDISTALTERNATIVES.CSV
+### Sample of Alternatives TAZ Distances Alternatives for OR-RAMP - SOATAZDISTALTERNATIVES.CSV
 
 | Name    | Units/Description    |
 |---------|-----------------------|
 | A    | Alternative number    |
 | DEST    | TAZ    |
 
-### Table 5.8 Park Location Sampling Alternatives for OR-RAMP - PARKLOCATIONSAMPLEALTS.CSV
+### Park Location Sampling Alternatives for OR-RAMP - PARKLOCATIONSAMPLEALTS.CSV
 
 | Name    | Units/Description    |
 |---------|-----------------------|
@@ -136,13 +136,13 @@ A number of initial output files are created before running OR-RAMP.  These outp
 
 The CVM and SWIM external model both output OMX trip matrices for import into VISUM for eventual assignment on the TAZ network.  The output matrices are listed below.
 
-### Table 5.9 CVM Outputs
+### CVM Outputs
 
 | File    | Description    | Input/Output    |
 |-------------------------|------------------------------------------------------------------------------------|-----------------|
 | outputs/cvmTrips.omx    | Trip matrices by type and time period   CAR, SU, MU   EV1, EA, AM, MD, PM, EV2     | Output    |
 
-### Table 5.10 Swim External Model Outputs
+### Swim External Model Outputs
 
 | File    | Description    | Input/Output    |
 |---------------------------|---------------------------------------------------------------------------------------------------------------------------------|-----------------|
@@ -152,7 +152,7 @@ The CVM and SWIM external model both output OMX trip matrices for import into VI
 
 SOABM produces multiple types of network LOS indicators, often called skim matrices.  The following skims are output.  
 
-### Table 5.11 TAP Skim Matrices - TAP_SKIM_[TOD] _SET[SETID].OMX
+### TAP Skim Matrices - TAP_SKIM_[TOD] _SET[SETID].OMX
 
 | Skim    | Description    | Skim Number    |
 |--------------------|-----------------------------------|----------------|
@@ -167,7 +167,7 @@ SOABM produces multiple types of network LOS indicators, often called skim matri
 | IVTT(ExpBus)    | In-Vehicle Time Tsys ExpBus    | 9    |
 | IVTT(LightRail)    | In-Vehicle Time Tsys LightRail    | 10    |
 
-### Table 5.12 MAZ TO MAZ Distances (BIKE and WALK) - MAZ2MAZ_<BIKE|WALK>.CSV
+### MAZ TO MAZ Distances (BIKE and WALK) - MAZ2MAZ_<BIKE|WALK>.CSV
 
 | Name    | Units/Description    |
 |--------------|------------------------------|
@@ -175,7 +175,7 @@ SOABM produces multiple types of network LOS indicators, often called skim matri
 | DMAZ    | Destination MAZ    |
 | DISTMILES    | Network distance in miles    |
 
-### Table 5.13 TAP to MAZ Distances (BIKE and WALK) - TAP2MAZ_<BIKE|WALK>.CSV
+### TAP to MAZ Distances (BIKE and WALK) - TAP2MAZ_<BIKE|WALK>.CSV
 
 | Name    | Units/Description    |
 |--------------|------------------------------|
@@ -183,7 +183,7 @@ SOABM produces multiple types of network LOS indicators, often called skim matri
 | MAZ    | MAZ ID    |
 | DISTMILES    | Network distance in miles    |
 
-### Table 5.14 TAZ to NEAR TAPS Impedances for DRIVE TRANSIT - DRIVE_TAZ_TAP.CSV
+### TAZ to NEAR TAPS Impedances for DRIVE TRANSIT - DRIVE_TAZ_TAP.CSV
 
 | Field    | Description    |
 |-----------|-------------------|
@@ -198,7 +198,7 @@ SOABM produces multiple types of network LOS indicators, often called skim matri
 | DTOLL    | Drive toll    |
 | WDIST    | Walk distance    |
 
-### Table 5.15 TAZ Skim Matrices - TAZ_SKIM_<DSEG> _<TOD>.OMX
+### TAZ Skim Matrices - TAZ_SKIM_<DSEG> _<TOD>.OMX
 
 | Transport Systems    | Demand Segment    | Skims    | Skim Numbers    |
 |----------------------|-------------------|----------------------------|----------------------|
@@ -211,7 +211,7 @@ SOABM produces multiple types of network LOS indicators, often called skim matri
 | Truck    | Truck    | TTO,TTC,DIS    | 29,30,31    |
 | TruckToll    | TruckToll    | TTO,TTC,DIS,AD1,TOL    | 32,33,34,35,36    |
 
-### Table 5.16 TAZ Skim Definitions
+### TAZ Skim Definitions
 
 | Skim    | Description    | Intrazonal    |
 |-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------|-------------------------|
@@ -240,7 +240,7 @@ OR-RAMP produces the following tour and trip microsimulation trip lists for both
 ### Figure 18 - INDIVTOUR Data Example
 ![](wiki_images/figure18.jpg)
 
-### Table 5.17 Individual Tours File - INDIVTOURDATA_<ITERATION>.CSV
+### Individual Tours File - INDIVTOURDATA_<ITERATION>.CSV
 
 | Field           | Description                                                                                    |
 |-----------------|------------------------------------------------------------------------------------------------|
@@ -290,7 +290,7 @@ OR-RAMP produces the following tour and trip microsimulation trip lists for both
 ### Figure 19 - INDIVTRIP Data Example
 ![](wiki_images/figure19.jpg)
 
-### Table 5.18 INDVIDUAL Trips File - INDIVTRIPDATA_<ITERATION>.CSV
+### INDVIDUAL Trips File - INDIVTRIPDATA_<ITERATION>.CSV
 
 | Field                | Description                                                                                                                                      |
 |----------------------|--------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -357,7 +357,7 @@ OR-RAMP produces the following tour and trip microsimulation trip lists for both
 ### Figure 20 - JOINTTOUR Data Example
 ![](wiki_images/figure20.jpg)
 
-### Table 5.19 Joint Tours File - JOINTTOURDATA_<ITERATION>.CSV
+### Joint Tours File - JOINTTOURDATA_<ITERATION>.CSV
 
 | Field             | Description                                          |
 |-------------------|------------------------------------------------------|
@@ -388,7 +388,7 @@ OR-RAMP produces the following tour and trip microsimulation trip lists for both
 ### Figure 21 - JOINTTRIP Data Example
 ![](wiki_images/figure21.jpg)
 
-### Table 5.20 Joint Trips File - JOINTTRIPDATA_<ITERATION>.CSV
+### Joint Trips File - JOINTTRIPDATA_<ITERATION>.CSV
 
 |    Field    |    Description    |
 |-------------------------|------------------------------------------------------|
@@ -411,7 +411,7 @@ OR-RAMP produces the following tour and trip microsimulation trip lists for both
 |    Tour_mode    |    Tour mode (see Table 5.21)    |
 |    Set    |    Transit set ID    |
 
-### Table 5.21 Tour and Trip Modes Codes
+### Tour and Trip Modes Codes
 
 | Code | Mode | Description |
 |------|----------------|------------------------------------------------------------------------------------------------------|
@@ -437,7 +437,7 @@ The output demand matrices from a run are shown in [Figure](Outputs#figure-22---
 ### Figure 22 - Demand Matrices in OMX Format
 ![](wiki_images/figure22.jpg)
 
-### Table 5.22 Demand Matrices
+### Demand Matrices
 
 | File | Description | Matrices |
 |--------------------|-------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------|
@@ -460,7 +460,7 @@ Table 5.23 lists commonly used VISUM assignment attributes.
 ### Figure 24 - TAP Assignment Results
 ![](wiki_images/figure24.jpg)
 
-### Table 5.23 Common Assignment Outputs - TAZ_SKIM_[TOD]_SPEED.VER, TAP_SKIM_[TOD]_SPEED_SET[SETID].VER
+### Common Assignment Outputs - TAZ_SKIM_[TOD]_SPEED.VER, TAP_SKIM_[TOD]_SPEED_SET[SETID].VER
 
 | Field | Description |
 |-------------------------------------|-----------------------------------------------|
