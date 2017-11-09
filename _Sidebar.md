@@ -30,7 +30,7 @@
   * [Assignments](Outputs#assignments)
   * [Other CT-RAMP Outputs](Outputs#other-ct-ramp-outputs)
 ### [[Other]]
-  * [Creating and Running a new Scenario]()
+  * [Creating and Running a new Scenario](Other#creating-and-running-a-new-scenario)
   * [Model Logging/Trace Results]()
   * [Network Revisions and Maintenance]()
 ### Model Development
