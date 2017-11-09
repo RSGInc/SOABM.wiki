@@ -432,7 +432,7 @@ OR-RAMP produces the following tour and trip microsimulation trip lists for both
 
 ## Demand Matrices
 
-The output demand matrices from a run are shown in [Figure](#figure-22--demand-matrices-in-omx-format) and listed in Table 5.22 below.  
+The output demand matrices from a run are shown in [Figure](Outputs#figure-22---demand-matrices-in-omx-format) and listed in Table 5.22 below.  
 
 ### Figure 22 - Demand Matrices in OMX Format
 ![](wiki_images/figure22.jpg)
