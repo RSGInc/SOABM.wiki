@@ -26,7 +26,4 @@ If the amount of RAM or the number of processing threads for CT-RAMP needs to be
 * application\runHhMgr.cmd – near the bottom of the script, the START … -Xmx10000m setting specifies how much RAM is allocated to the household data manager
 * application\runMtxMgr.cmd – near the bottom of the script, the START … the -Xmx10g setting specifies how much RAM is allocated to the matrix data manager
 * application\runORRAMP.cmd – near the bottom of the script, the java … the –Xmx40g setting specifies how much RAM is allocated to the main process
-* config\jppf-clientLocal.properties – at the bottom of the file, the jppf.local.execution.threads = 10 setting specifies how many threads are allocated to CT-RAMP
-
-### Runnign the Model
-To run the model, open a DOS command window in the scenario folder and run RunModel.bat.  The DOS bat file now determines the machine IP address and knows the location of the included Java, Python, and R installs in order to automatically configure the model setup.
+* config\jppf-clientLocal.properties – at the bottom of the file, the jppf.local.execution.threads = 10 setting specifies how many threads are allocated to CT-RAMP.
