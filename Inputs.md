@@ -43,7 +43,7 @@ The version file also contains the transit networks. Each transit line route has
 ### MEDFORD Transit Network
 ![](wiki_images/figure14.jpg)
 
-### Table 4.1 Link Attributes
+### Link Attributes
 
 | Field             | Description                                                                                                                                                                                                    |
 |-------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
