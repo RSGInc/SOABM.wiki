@@ -11,10 +11,10 @@
   * [START Feedback Loop](#start-feedback-loop)
   * [Step 6](#step-6--run-or-ramp-abm)
   * [Step 7](#step-7--build-trip-demand-matrices)
-  * [Step 8](#step-2--create-skims-using-tomtom-speeds)
+  * [Step 8](#step-8--create-skims-and-assignments-using-congested-speeds)
     * [TAZ Skims](TAZ%20Skims2)
     * [TAP Skims](TAP%20Skims2)
-  * [Step 9](#step-2--create-skims-using-tomtom-speeds)
+  * [Step 9](#step-9--check-for-completion)
 * [[INPUTS]]
   * [[Networks and Zones]]
   * [[Population Synthesizer]]
