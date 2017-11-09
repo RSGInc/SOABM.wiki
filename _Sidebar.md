@@ -15,12 +15,12 @@
   * [Step 9](Model-Steps#step-9--check-for-completion)
 ### [[Inputs]]
   * [Networks and Zones](Inputs#networks-and-zones)
-  * [Population Synthesizer]()
-  * [CVM and External Model]()
-  * [OR-RAMP Properties File]()
+  * [Population Synthesizer](Inputs#)
+  * [CVM and External Model](Inputs#)
+  * [OR-RAMP Properties File](Inputs#)
   * [UEC Files](Inputs#uec-files)
-  * [[Major UniversIty Model Parking Lots (Optional)]]
-  * [[Costs]]
+  * [Major UniversIty Model Parking Lots (Optional)]()
+  * [Costs]()
 ### [[OUTPUTS]]
   * [[Network and Zone Data]]
   * [CVM and External Model](CVM2)
