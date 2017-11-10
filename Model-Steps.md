@@ -1,6 +1,6 @@
 ## Model Flow
 
-The SOABM is run via the RunModel.bat DOS batch [file](https://github.com/RSGInc/SOABM/blob/master/template/RunModel.bat).  The model system has been developed as a ‘turnkey’ system; the user has only to code the model inputs and run the model through the batch file. It will run all model components, iterate the system, and write all outputs. The batch file performs the following sequential steps:
+The SOABM is run via the [RunModel.bat DOS batch file](https://github.com/RSGInc/SOABM/blob/master/template/RunModel.bat).  The model system has been developed as a ‘turnkey’ system; the user has only to code the model inputs and run the model through the batch file. It will run all model components, iterate the system, and write all outputs. The batch file performs the following sequential steps:
 
 0. Set properties and empty outputs folder
 1. Build networks for skimming in VISUM + Python for TAZs, then MAZs, and then TAPs
