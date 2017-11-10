@@ -167,7 +167,7 @@ SOABM produces multiple types of network LOS indicators, often called skim matri
 | IVTT(ExpBus)    | In-Vehicle Time Tsys ExpBus    | 9    |
 | IVTT(LightRail)    | In-Vehicle Time Tsys LightRail    | 10    |
 
-### MAZ TO MAZ Distances (BIKE and WALK) - MAZ2MAZ_<BIKE|WALK>.CSV
+### MAZ TO MAZ Distances (BIKE and WALK) - MAZ2MAZ_[BIKE|WALK].CSV
 
 | Name    | Units/Description    |
 |--------------|------------------------------|
@@ -175,7 +175,7 @@ SOABM produces multiple types of network LOS indicators, often called skim matri
 | DMAZ    | Destination MAZ    |
 | DISTMILES    | Network distance in miles    |
 
-### TAP to MAZ Distances (BIKE and WALK) - TAP2MAZ_<BIKE|WALK>.CSV
+### TAP to MAZ Distances (BIKE and WALK) - TAP2MAZ_[BIKE|WALK].CSV
 
 | Name    | Units/Description    |
 |--------------|------------------------------|
@@ -198,7 +198,7 @@ SOABM produces multiple types of network LOS indicators, often called skim matri
 | DTOLL    | Drive toll    |
 | WDIST    | Walk distance    |
 
-### TAZ Skim Matrices - TAZ_SKIM_<DSEG> _<TOD>.OMX
+### TAZ Skim Matrices - TAZ_SKIM_[DSEG] _[TOD].OMX
 
 | Transport Systems    | Demand Segment    | Skims    | Skim Numbers    |
 |----------------------|-------------------|----------------------------|----------------------|
@@ -232,15 +232,15 @@ Note AddVal1,2,3 are used for internal calculations and should not be used by th
 
 OR-RAMP produces the following tour and trip microsimulation trip lists for both individual and joint travel.  The files output are listed below.  The modes are defined in Table 5.21 below.  
 
-* Individual tours - outputs/other/indivTourData_<iteration>.csv
-* Individual trips - outputs/other/indivTripData_<iteration>.csv
-* Joint tours – outputs/other/jointTourData_<iteration>.csv
-* Joint trips - outputs/other/jointTripData_<iteration>.csv
+* Individual tours - outputs/other/indivTourData_[iteration].csv
+* Individual trips - outputs/other/indivTripData_[iteration].csv
+* Joint tours – outputs/other/jointTourData_[iteration].csv
+* Joint trips - outputs/other/jointTripData_[iteration].csv
 
 ### Figure 18 - INDIVTOUR Data Example
 ![](wiki_images/figure18.jpg)
 
-### Individual Tours File - INDIVTOURDATA_<ITERATION>.CSV
+### Individual Tours File - INDIVTOURDATA_[ITERATION].CSV
 
 | Field           | Description                                                                                    |
 |-----------------|------------------------------------------------------------------------------------------------|
@@ -284,13 +284,13 @@ OR-RAMP produces the following tour and trip microsimulation trip lists for both
 | in_atap         | Inbound alighting tap                                                                          |
 | out_set         | Outbound transit set                                                                           |
 | in_set          | Inbound transit set                                                                            |
-| Util_<1-14>     | Utility for each tour mode   (see Table 5.21)                                                  |
-| Prob_<1-14>     | Probabilities for each tour   mode (see Table 5.21)                                            |
+| Util_[1-14]     | Utility for each tour mode   (see Table 5.21)                                                  |
+| Prob_[1-14]     | Probabilities for each tour   mode (see Table 5.21)                                            |
 
 ### Figure 19 - INDIVTRIP Data Example
 ![](wiki_images/figure19.jpg)
 
-### INDVIDUAL Trips File - INDIVTRIPDATA_<ITERATION>.CSV
+### INDVIDUAL Trips File - INDIVTRIPDATA_[ITERATION].CSV
 
 | Field                | Description                                                                                                                                      |
 |----------------------|--------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -357,7 +357,7 @@ OR-RAMP produces the following tour and trip microsimulation trip lists for both
 ### Figure 20 - JOINTTOUR Data Example
 ![](wiki_images/figure20.jpg)
 
-### Joint Tours File - JOINTTOURDATA_<ITERATION>.CSV
+### Joint Tours File - JOINTTOURDATA_[ITERATION].CSV
 
 | Field             | Description                                          |
 |-------------------|------------------------------------------------------|
@@ -382,13 +382,13 @@ OR-RAMP produces the following tour and trip microsimulation trip lists for both
 | in_atap           | Inbound alighting tap                                |
 | out_set           | Outbound transit set                                 |
 | in_set            | Inbound transit set                                  |
-| Util_<1-14>       | Utility for each mode                                |
-| Prob_<1-14>       | Probabilities for each mode                          |
+| Util_[1-14]       | Utility for each mode                                |
+| Prob_[1-14]       | Probabilities for each mode                          |
 
 ### Figure 21 - JOINTTRIP Data Example
 ![](wiki_images/figure21.jpg)
 
-### Joint Trips File - JOINTTRIPDATA_<ITERATION>.CSV
+### Joint Trips File - JOINTTRIPDATA_[ITERATION].CSV
 
 |    Field    |    Description    |
 |-------------------------|------------------------------------------------------|
@@ -450,8 +450,8 @@ The output demand matrices from a run are shown in [Figure](Outputs#figure-22---
 
 The TAZ and TAP level assignment results are stored in VISUM version files.  The version files store the assignment paths so select-link, select-line, and other on-the-fly analyses can be performed.  The assigned version files are:
 
-* TAZ - taz_skim_<tod>_speed.ver (see Figure 23)
-* TAP - tap_skim_<tod>_speed_set<setid>.ver (see Figure 24)
+* TAZ - taz_skim_[tod]_speed.ver (see Figure 23)
+* TAP - tap_skim_[tod]_speed_set[setid].ver (see Figure 24)
 Table 5.23 lists commonly used VISUM assignment attributes.
 
 ### Figure 23 - TAZ Assignment Results
@@ -487,20 +487,20 @@ Other CT-RAMP outputs, including key fields, are described below:
 
 * Various accessibility measures by microzone - outputs/other/accessibilities.csv
 * Household auto ownership before and after usual work and school location choice - outputs/other/aoResults_pre.csv (before) and outputs/other/aoResults.csv (after)
-* Household level model results – outputs/other/householdData_<iteration>.csv
+* Household level model results – outputs/other/householdData_[iteration].csv
   * transponder – transponder ownership model result
   * cdap_pattern – CDAP model result
   * out_escort_choice – outbound escort model result
   * inb_escort_choice – inbound escort model result
   * jtf_choice – joint tour frequency model result
-* Person level model results – outputs/other/personData_<iteration>.csv
+* Person level model results – outputs/other/personData_[iteration].csv
   * value_of_time – value of time
   * activity_pattern – CDAP model result
   * imf_choice – individual mandatory tour frequency model result
   * inmf_choice – individual non-mandatory tour frequency model result
   * fp_choice – free parking model result
   * reimb_pct – parking reimbursement percent
-* Work and school location choice - outputs/other/wsLocResults_<iteration>.csv
+* Work and school location choice - outputs/other/wsLocResults_[iteration].csv
   * EmploymentCategory – employment category (1: employed FT, 2: employed PT, 3: not employed, 4: under age 16)
   * StudentCategory – student category (1: student in grade or high school, 2: student in college or higher, 3: not a student)
   * WorkSegment – work segment (-1: Not a worker, 0 : Management, 1 : White Collar, 2 : Blue Collar, 3 : Sales and.., 4 : Natural.., 5: Production,.., 99999: Works from home)
