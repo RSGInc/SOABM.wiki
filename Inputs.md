@@ -2,7 +2,7 @@ All inputs to the model are stored in the inputs sub-directory under the project
 
 ## Networks and Zones
 
-The primary input for a scenario is the SOABM.ver VISUM master version file. This file contains the multiple zone systems, all zonal attributes, the highway network, and the transit network. The version file uses the following VISUM network objects:
+The [primary input for a scenario](https://github.com/RSGInc/SOABM/tree/master/template/inputs) is the SOABM.ver VISUM master version file. This file contains the multiple zone systems, all zonal attributes, the highway network, and the transit network. The version file uses the following VISUM network objects:
 
 1. Nodes – network nodes, with no required attributes.
 2. Links – network links, with the attributes required in [MAZ Data File](Outputs#maz-data-file-export-from-visum--inputsmaz_data_exportcsv). VISUM’s CapPrT attribute is set during the skimming and assignment procedures based on the user-defined attributes for per lane capacity, number of lanes, and network time-of-day hourly factors. 
