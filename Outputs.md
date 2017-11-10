@@ -237,7 +237,7 @@ OR-RAMP produces the following tour and trip microsimulation trip lists for both
 * Joint tours – outputs/other/jointTourData_[iteration].csv
 * Joint trips - outputs/other/jointTripData_[iteration].csv
 
-### Figure 18 - INDIVTOUR Data Example
+### INDIVTOUR Data Example
 ![](wiki_images/figure18.jpg)
 
 ### Individual Tours File - INDIVTOURDATA_[ITERATION].CSV
@@ -287,7 +287,7 @@ OR-RAMP produces the following tour and trip microsimulation trip lists for both
 | Util_[1-14]     | Utility for each tour mode   (see Table 5.21)                                                  |
 | Prob_[1-14]     | Probabilities for each tour   mode (see Table 5.21)                                            |
 
-### Figure 19 - INDIVTRIP Data Example
+### INDIVTRIP Data Example
 ![](wiki_images/figure19.jpg)
 
 ### INDVIDUAL Trips File - INDIVTRIPDATA_[ITERATION].CSV
@@ -354,7 +354,7 @@ OR-RAMP produces the following tour and trip microsimulation trip lists for both
 | dest_escortee_pnum   | The person_num of the child   being picked-up or dropped off at the destination end of the trip                                                  |
 | Set                  | Transit set ID                                                                                                                                   |
 
-### Figure 20 - JOINTTOUR Data Example
+### JOINTTOUR Data Example
 ![](wiki_images/figure20.jpg)
 
 ### Joint Tours File - JOINTTOURDATA_[ITERATION].CSV
@@ -385,7 +385,7 @@ OR-RAMP produces the following tour and trip microsimulation trip lists for both
 | Util_[1-14]       | Utility for each mode                                |
 | Prob_[1-14]       | Probabilities for each mode                          |
 
-### Figure 21 - JOINTTRIP Data Example
+### JOINTTRIP Data Example
 ![](wiki_images/figure21.jpg)
 
 ### Joint Trips File - JOINTTRIPDATA_[ITERATION].CSV
