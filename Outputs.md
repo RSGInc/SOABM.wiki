@@ -343,10 +343,10 @@ OR-RAMP produces the following tour and trip microsimulation trip lists for both
 | universityParking    | University parking (1 for   true)                                                                                                                |
 | Parking_maz          | Parking MAZ                                                                                                                                      |
 | stop_period          | Trip period (30min periods   starting at 4:30)                                                                                                   |
-| trip_mode            | Trip mode (see Table 5.21)                                                                                                                       |
+| trip_mode            | Trip mode (see [Table](Outputs#tour-and-trip-modes-codes))                                                                                                                       |
 | Trip_board_tap       | Trip boarding tap                                                                                                                                |
 | Trip_alight_tap      | Trip alighting tap                                                                                                                               |
-| Tour_mode            | Tour mode (see Table 5.21)                                                                                                                       |
+| Tour_mode            | Tour mode (see [Table](Outputs#tour-and-trip-modes-codes))                                                                                                                       |
 | Driver_pnum          | The person_num of the driver   if the trip origin or destination is escort; else 0 if neither end of the   trip is part of the escort model.     |
 | Orig_escort_stoptype | Origin escort trip stop type   (0 = no escorting; 1 = dropped-off, 2 = picked-up)                                                                |
 | orig_escortee_pnum   | The person_num of the child   being picked-up or dropped off at the origin end of the trip                                                       |
@@ -371,7 +371,7 @@ OR-RAMP produces the following tour and trip microsimulation trip lists for both
 | dest_maz          | Destination MAZ                                      |
 | start_period      | Tour start period (30min   periods starting at 4:30) |
 | end_period        | Tour end period (30min periods   starting at 4:30)   |
-| tour_mode         | Tour mode (see Table 5.21)                           |
+| tour_mode         | Tour mode (see [Table](Outputs#tour-and-trip-modes-codes))                           |
 | tour_distance     | Tour distance                                        |
 | tour_time         | Tour time                                            |
 | num_ob_stops      | Number of outbound stops                             |
@@ -404,11 +404,11 @@ OR-RAMP produces the following tour and trip microsimulation trip lists for both
 |    Parking_maz    |    Parking MAZ    |
 |    universityParking    |    University parking (1 for   true)    |
 |    stop_period    |    Trip period (30min   periods starting at 4:30)    |
-|    trip_mode    |    Trip mode (see Table 5.21)    |
+|    trip_mode    |    Trip mode (see [Table](Outputs#tour-and-trip-modes-codes))    |
 |    Num_participants    |    Number of participants    |
 |    Trip_board_tap    |    Trip boarding tap    |
 |    Trip_alight_tap    |    Trip alighting tap    |
-|    Tour_mode    |    Tour mode (see Table 5.21)    |
+|    Tour_mode    |    Tour mode (see [Table](Outputs#tour-and-trip-modes-codes))    |
 |    Set    |    Transit set ID    |
 
 ### Tour and Trip Modes Codes
