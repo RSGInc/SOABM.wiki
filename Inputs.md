@@ -2,10 +2,10 @@ All inputs to the model are stored in the inputs sub-directory under the project
 
 ## Networks and Zones
 
-The primary input for a scenario is the SOABM.ver VISUM master version file.  This file contains the multiple zone systems, all zonal attributes, the highway network, and the transit network.  The version file uses the following VISUM network objects:
+The primary input for a scenario is the SOABM.ver VISUM master version file. This file contains the multiple zone systems, all zonal attributes, the highway network, and the transit network. The version file uses the following VISUM network objects:
 
 1. Nodes – network nodes, with no required attributes.
-2. Links – network links, with the attributes required in [Table]() 5.1.  VISUM’s CapPrT attribute is set during the skimming and assignment procedures based on the user-defined attributes for per lane capacity, number of lanes, and network time-of-day hourly factors. 
+2. Links – network links, with the attributes required in [MAZ Data File](Outputs#maz-data-file-export-from-visum--inputsmaz_data_exportcsv). VISUM’s CapPrT attribute is set during the skimming and assignment procedures based on the user-defined attributes for per lane capacity, number of lanes, and network time-of-day hourly factors. 
 3. Turns – network turns, with no required attributes except for TSysSet=empty for prohibited turns.
 4. Zones – TAZS, with the attributes required in [Table]() 4.4.  TAZs in SOABM are only for use auto skims and assignment and therefore do not contain land use data.  External TAZs are numbered 1-99 and internal TAZs are 100+.
 5. Connectors – TAZ connectors, with TSySet and t0 (initial travel time) set.  Only TAZ (auto) connectors are coded in the input file.  The VISUM Python procedures code the MAZ and TAP connectors.  Make sure to code nodes along walk and bike paths so MAZ connectors can be built.
@@ -77,13 +77,13 @@ The version file also contains the transit networks. Each transit line route has
 |                   | 2 = Striped Median                                                                                                                                                                                             |
 |                   | 3 = TWLTL                                                                                                                                                                                                      |
 |                   | Note that all roadways with a physically coded median (i.e separate nodes   and one-way vehicle links for each direction) are coded as MEDIAN = 0.                                                             |
-| <TOD>_Speed       | TomTom speed by time-of-day,   which is calculated based on the linkSpeeds.csv input table                                                                                                                     |
-| Lanes_<TOD>       | Lanes by time-of-day, which is   set equal to NUMLANES by the time-of-day TAZ skimming and assignment   procedures.  This attribute is an   intermediate attribute and does not need to be edited by the user. |
+| [TOD]_Speed       | TomTom speed by time-of-day,   which is calculated based on the linkSpeeds.csv input table                                                                                                                     |
+| Lanes_[TOD]       | Lanes by time-of-day, which is   set equal to NUMLANES by the time-of-day TAZ skimming and assignment   procedures.  This attribute is an   intermediate attribute and does not need to be edited by the user. |
 | FFSPEED           | Used to store and get V0PrT   since V0PrT is overwritten by the initial TomTom speed skimming procedures.                                                                                                      |
-| Speed<Day>        | TomTom historic speed data                                                                                                                                                                                     |
+| Speed[Day]        | TomTom historic speed data                                                                                                                                                                                     |
 | AddVal1,2,3       | Used for internal calculations            
 
-### Table 4.2 MAZ (Mainzone) Attributes
+### MAZ (Mainzone) Attributes
 
 | Name                 | Description                                                                                                                                             |
 |----------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -153,7 +153,7 @@ The version file also contains the transit networks. Each transit line route has
 | PARKACRES            | Park acres                                                                                                                                              |
 | AreaMi2              | VISUM’s zone polygon area   attribute, which is used for density calculations                                                                           |
 
-### Table 4.3 Lineroute Attributes
+### Lineroute Attributes
 
 | Field    | Description    |
 |---------------|---------------------------------|
@@ -163,20 +163,20 @@ The version file also contains the transit networks. Each transit line route has
 | PM_Headway    | PM period headway in seconds    |
 | EV_Headway    | EV period headway in seconds    |
 
-### Table 4.4 TAZ (ZONE) Attributes
+### TAZ (ZONE) Attributes
 
 | Field    | Description    |
 |----------|--------------------------------|
 | No    | 1-7 external; 100+ internal    |
 
-### Table 4.5 TAP (STOPAREA) Attributes
+### TAP (STOPAREA) Attributes
 
 | Field    | Description    |
 |-----------|---------------------------------------------|
 | No    | TAP number. From 1 to N (number of TAPs)    |
 | CanPnr    | 1 for park and ride available; 0 if not    |
 
-### Table 4.6 Time-of-Day Periods and Link Capacities
+### Time-of-Day Periods and Link Capacities
 
 | Time-of-Day    | Description    | Hourly   Factor    | VISUM   Network Object    |
 |----------------|----------------|--------------------|---------------------------|
@@ -198,7 +198,7 @@ The primary input for a scenario is the SOABM.ver VISUM master version file. Thi
 ### POPSYN Households File Example
 ![](wiki_images/figure15.jpg)
 
-### Table 4.7 POPSYN Households
+### POPSYN Households
 
 | Field     | Description     | Key     |
 |----------------|------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -223,7 +223,7 @@ The primary input for a scenario is the SOABM.ver VISUM master version file. Thi
 ### POPSYN Persons File Example
 ![](wiki_images/figure16.jpg)
 
-### Table 4.8 POPSYN Persons
+### POPSYN Persons
 
 | Field     | Description     |     Key     |
 |----------------|-------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -252,7 +252,7 @@ The primary input for a scenario is the SOABM.ver VISUM master version file. Thi
 
 The CVM and SWIM external model require a number of additional unique inputs, as described in the tables below.
 
-### Table 4.9 CVM Specific Inputs 
+### CVM Specific Inputs 
 
 | File    | Description    |
 |-------------------------------|--------------------------------------------------------|
@@ -267,7 +267,7 @@ The CVM and SWIM external model require a number of additional unique inputs, as
 | workFriction.csv    | Work distribution friction factors    |
 | workProd_IntraTrips.csv    | Work trip production rates    |
 
-### Table 4.10 Swim External Model Specific Inputs
+### Swim External Model Specific Inputs
 
 | File    | Description    |
 |-----------------------------------|-------------------------------------------------------------------------|
@@ -755,7 +755,7 @@ The UEC solve method returns an array of doubles dimensioned to the number of al
 F
 or more a more thorough review of the UECs, refer to MTC’s excellent travel model [wiki](http://analytics.mtc.ca.gov/foswiki/Main/UtilityExpressionCalculator) 
 
-### Table 4.12 UEC Files
+### UEC Files
 
 | Module | File | Purpose  |
 |----------------------------------------|------------------------------------------------------------------|-------------------------------------------------------------------------------|
@@ -810,7 +810,7 @@ If UniversityParkingLotChoiceModel.RunModel is set to true in the OR-RAMP proper
 
 The model will choose a parking lot MAZ for each worker and student who travel to any of the university zones (the MAZs with university square footage) for work or university tours by auto tour mode. It will insert the parking lot as the first and last on-campus stop on their tour, which will be identified by a “Parking” purpose in the trip output file for the lot location. The model will also output a parking demand file (property Results.universityParkingDataFile) and an unmet demand file containing demand for parking that cannot be accommodated by available parking supply (UniversityParkingLotChoiceModel.UnmetParkingDemand.file).
 
-### Table 4.13 Parking Lots for Major Universities 
+### Parking Lots for Major Universities 
 
 | Field     | Description     | Example     |
 |-----------------|--------------------------------------------|-----------------|
@@ -824,7 +824,7 @@ The model will choose a parking lot MAZ for each worker and student who travel t
 
 The various costs input into the model are summarized in Table 4.14 below. All costs are for year 2010; model users can use a CPI adjustment for translating costs from other years to 2010 values for consistency.
 
-### Table 4.14 Costs 
+### Costs 
 
 | Cost (Year 2010)     | File      | Current Settings     |
 |-------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------|
