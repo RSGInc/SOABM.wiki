@@ -74,7 +74,7 @@ The third network created is the MAZ network, which is used to calculate non-mot
 9) Writes the MAZ land use data output file to inputs\maz_data_export.csv.  This is the key land use input file to CT-RAMP and contains the fields in [MAZ Data File Export](Outputs#maz-data-file-export-from-visum--inputsmaz_data_exportcsv).
 10) Closes VISUM
 
-## Step 2 – Create Skims Using TOMTOM Speeds
+## Step 2 – Create Skims Using TomTom Speeds
 
 The next step in the model is to create skims using the TomTom link speed data.  As shown in [TomTom Data Integration](#tomtom-data-integration) below, the VISUM master version file includes TomTom link speeds by time-of-day (TOD).
 
