@@ -33,7 +33,7 @@ git clone https://username:password@github.com/rsginc/SOABMTest
 On initial checkout/download, the user will need to:
   
   - Create a scenario folder with a scenario specific name such as NoBuild2040 
-  - Expand dependencies.zip, which includes versions of Java, Python, and R.  The downloaded file should be hundreds of MBs.  If not, git lfs is probably not working correctly on your machine.  The dependencies folder must be next to the scenario folder since it will be used by multiple scenarios.
+  - Expand [dependencies.zip](https://github.com/RSGInc/SOABM/blob/master/dependencies.zip), which includes versions of Java, Python, and R.  The downloaded file should be hundreds of MBs.  If not, git lfs is probably not working correctly on your machine.  The dependencies folder must be next to the scenario folder since it will be used by multiple scenarios.
   - Copy the Template folder contents to the scenario folder.
   - Copy the inputs from the SOABMTest repository to the inputs folder in the new scenario folder.  Or use your own inputs.
 
@@ -62,7 +62,7 @@ root/scenario_name/
   uec/ – ORRAMP utility expression calculator (UEC) model parameter files
 ```
 
-Every scenario is contained within its own folder.  The dependencies folder must be next to the 
+Every scenario is contained within its own folder. The dependencies folder must be next to the 
 scenario folder since it is referenced in the RunModel.bat via `..\dependencies`.
 
 ## Running the Model
