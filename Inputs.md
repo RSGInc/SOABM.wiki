@@ -32,15 +32,15 @@ The highway network is shown in [VISUM Highway Network](Inputs#visum-highway-net
 ### Grants Pass Highway Network
 ![](wiki_images/figure11.jpg)
 
-The version file also contains the transit networks. Each transit line route has a headway by time-of-day and each line route is currently coded roundtrip. Line routes could be coded by direction if desired. The VISUM stop model (shown in [VISUM STOP Model](Inputs#visum-stop-model)) is used as follows: 1) stop points – transit stop locations, 2) stop areas – TAPs, and 3) stops – groups of stop areas for virtual transferring. Transit walk transferring is also allowed by the assignment and skimming procedures if desired. Since Stop Areas are converted to VISUM zones for TAP skimming and assignment, a stop area to nearest network node connector is built on-the-fly (as described earlier). The Grants Pass transit network is shown in [GRANTS PASS Transit Network](Inputs#grants-pass-transit-network), whereas the Medford transit network is shown in [MEDFORD Transit Network](Inputs#medford-transit-network).
+The version file also contains the transit networks. Each transit line route has a headway by time-of-day and each line route is currently coded roundtrip. Line routes could be coded by direction if desired. The VISUM stop model (shown in [VISUM Stop Model](Inputs#visum-stop-model)) is used as follows: 1) stop points – transit stop locations, 2) stop areas – TAPs, and 3) stops – groups of stop areas for virtual transferring. Transit walk transferring is also allowed by the assignment and skimming procedures if desired. Since Stop Areas are converted to VISUM zones for TAP skimming and assignment, a stop area to nearest network node connector is built on-the-fly (as described earlier). The Grants Pass transit network is shown in [Grants Pass Transit Network](Inputs#grants-pass-transit-network), whereas the Medford transit network is shown in [Medford Transit Network](Inputs#medford-transit-network).
 
-### VISUM STOP Model
+### VISUM Stop Model
 ![](wiki_images/figure12.jpg)
 
-### GRANTS PASS Transit Network
+### Grants Pass Transit Network
 ![](wiki_images/figure13.jpg)
 
-### MEDFORD Transit Network
+### Medford Transit Network
 ![](wiki_images/figure14.jpg)
 
 ### Link Attributes
@@ -193,12 +193,12 @@ In addition to the version file, two additional network related files are includ
 
 ## Population Synthesizer
 
-The primary input for a scenario is the SOABM.ver VISUM master version file. This file contains the multiple zone systems, all zonal attributes, the highway network, and the transit network. The population synthesizer outputs the synthetic household and person files that are required for running the SOABM. These tables are below. The definitions for other PUMS variables can be found in the [2007-2011 ACS PUMS data dictionary](https://usa.ipums.org/usa/resources/codebooks/DataDict0711.pdf)
+The primary input for a scenario is the SOABM.ver VISUM master version file. This file contains the multiple zone systems, all zonal attributes, the highway network, and the transit network. The population synthesizer outputs the synthetic household and person files that are required for running the SOABM. These [tables]() are below. The definitions for other PUMS variables can be found in the [2007-2011 ACS PUMS data dictionary](https://usa.ipums.org/usa/resources/codebooks/DataDict0711.pdf)
 
-### POPSYN Households File Example
+### PopSyn Households File Example
 ![](wiki_images/figure15.jpg)
 
-### POPSYN Households
+### PopSyn Households
 
 | Field     | Description     | Key     |
 |----------------|------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -220,10 +220,10 @@ The primary input for a scenario is the SOABM.ver VISUM master version file. Thi
 | hhid    | Unique household ID    |         |
 | *    | Other PUMS HH fields    |         |
 
-### POPSYN Persons File Example
+### PopSyn Persons File Example
 ![](wiki_images/figure16.jpg)
 
-### POPSYN Persons
+### PopSyn Persons
 
 | Field     | Description     |     Key     |
 |----------------|-------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -250,7 +250,7 @@ The primary input for a scenario is the SOABM.ver VISUM master version file. Thi
 
 ## CVM and External Model
 
-The CVM and SWIM external model require a number of additional unique inputs, as described in the tables below.
+The CVM and SWIM external model require a number of additional unique inputs, as described in the [tables] below.
 
 ### CVM Specific Inputs 
 
