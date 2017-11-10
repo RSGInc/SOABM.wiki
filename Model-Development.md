@@ -67,7 +67,7 @@ Creation of MAZ is a partially automated and a partially manual process. For cre
    * SLIVERNESS= [Shape_Area]/[Shape_Length]
    * ROUNDNESS= ([Shape_Area]x4x3.14)/([Shape_Length]^2)
 
-4. Identify the sliver polygons. The thresholds (S and R) for identifying the sliver polygons should be arrived at based on experimentation by the analyst (an example set of thresholds is shown in [Thresholds Used for Creating MAZ System for MORPC]() for the Mid-Ohio Regional Planning Commission (MORPC) model). For each pass of elimination the analyst should judge if the selection rule identifies sliver polygon to a reasonable degree.
+4. Identify the sliver polygons. The thresholds (S and R) for identifying the sliver polygons should be arrived at based on experimentation by the analyst (an example set of thresholds is shown in [Thresholds Used for Creating MAZ System for MORPC](Model-Development#thresholds-used-for-creating-maz-system-for-morpc) for the Mid-Ohio Regional Planning Commission (MORPC) model). For each pass of elimination the analyst should judge if the selection rule identifies sliver polygon to a reasonable degree.
 
    * SLIVERNESS<=S AND ROUNDNESS <=R
 
@@ -110,7 +110,7 @@ TAPs represents transit access points in the region – a TAP can be a single tr
 
 ## Procedure to Create TAPS
 
-The procedure selects stops to become TAPs through a series of sampling and buffering routines by mode. This procedure has been previously used to automate the TAP creation for MTC and Oregon Statewide network. For the SOABM model, all stops were used as TAPs since there were less than 500, which avoids runtime and data management issues.  The procedure can be described in the following steps:  
+The procedure selects stops to become TAPs through a series of sampling and buffering routines by mode. This procedure has been previously used to automate the TAP creation for MTC and Oregon Statewide network. For the SOABM model, all stops were used as TAPs since there were less than 500, which avoids runtime and data management issues. The procedure can be described in the following steps:  
 
 1. Calculate or retrieve the following stop attributes:
    1. Number
@@ -127,11 +127,11 @@ The procedure selects stops to become TAPs through a series of sampling and buff
 
 ![](wiki_images/eq.JPG)
 
-[Table]() 10.1 shows the buffer thresholds used when processing the Oregon statewide network. These thresholds should be customized by the analyst to better represent TAP coverage in the region. 
+[Thresholds Used for Creating MAZ System for MORPC]() shows the buffer thresholds used when processing the Oregon statewide network. These thresholds should be customized by the analyst to better represent TAP coverage in the region. 
 
 This buffer is used to identify candidate stops to become TAPs.  Essentially it is used to sample stops along routes and is sensitive to stop density to ensure more TAPs are created in more stop dense areas.
 
-### Table 10.1 Thresholds Used for Creating MAZ System for MORPC
+### Thresholds Used for Creating MAZ System for MORPC
 
 |    Stops In Buffer    |    Base Buffer (miles)    |    Buffer range (from / to (miles))    |
 |-----------------------|---------------------------|----------------------------------------|
@@ -157,9 +157,9 @@ Zonal data is specified for a number of purposes, including:
 * Describe the cost of parking considered by mode choice
 * Used as size (attractiveness) terms in destination choice models
 
-The OR-RAMP model requires zonal data specified at the MAZ level. [Table]() 11.1 shows the fields in the MAZ data file and the source of each field. Most of the data in the file is assembled using outputs from the socio-economic forecast and Census data.
+The OR-RAMP model requires zonal data specified at the MAZ level. [MAZ Inputs and their Source]() 11.1 shows the fields in the MAZ data file and the source of each field. Most of the data in the file is assembled using outputs from the socio-economic forecast and Census data.
 
-### Table 11.1 MAZ Inputs and their Source
+### MAZ Inputs and their Source
 
 | Column             | Description                                                                                                                                                  | Source                                                                                                                                                                                                                                                                                                                   |
 |--------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -235,4 +235,3 @@ The OR-RAMP model requires zonal data specified at the MAZ level. [Table]() 11.1
 | TotIntBin          | Intersection   count bin                                                                                                                                     |                                                                                                                                                                                                                                                                                                                          |
 | EmpDenBin          | Employment   density bin                                                                                                                                     |                                                                                                                                                                                                                                                                                                                          |
 | DuDenBin           | Dwelling   unit density bin                                                                                                                                  |                                                                                                                                                                                                                                                                                                                          |
-
