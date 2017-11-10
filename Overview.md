@@ -25,5 +25,3 @@ The new model has three zone systems – microzones (MAZs) for modeling non-moto
 
 ### Transit Virtual Path Building
 ![](wiki_images/figure2.jpg)
-
-This document describes how to setup and run the model, key inputs, and key outputs.  For more information about the model components, including their design and validation/calibration, refer to other technical memos developed as part of this effort. 
