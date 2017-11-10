@@ -1,4 +1,4 @@
-### [Overview](home)
+### [[Overview]]
 ### [[Quick Start Guide]]
 ### [[Hardware and Software Setup]]
 ### [[Model Steps]]
