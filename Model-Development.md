@@ -157,7 +157,7 @@ Zonal data is specified for a number of purposes, including:
 * Describe the cost of parking considered by mode choice
 * Used as size (attractiveness) terms in destination choice models
 
-The OR-RAMP model requires zonal data specified at the MAZ level. [MAZ Inputs and their Source]() 11.1 shows the fields in the MAZ data file and the source of each field. Most of the data in the file is assembled using outputs from the socio-economic forecast and Census data.
+The OR-RAMP model requires zonal data specified at the MAZ level. [MAZ Inputs and their Source](Model-Development#maz-inputs-and-their-source) shows the fields in the MAZ data file and the source of each field. Most of the data in the file is assembled using outputs from the socio-economic forecast and Census data.
 
 ### MAZ Inputs and their Source
 
