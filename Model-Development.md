@@ -67,11 +67,11 @@ Creation of MAZ is a partially automated and a partially manual process. For cre
    * SLIVERNESS= [Shape_Area]/[Shape_Length]
    * ROUNDNESS= ([Shape_Area]x4x3.14)/([Shape_Length]^2)
 
-4. Identify the sliver polygons. The thresholds (S and R) for identifying the sliver polygons should be arrived at based on experimentation by the analyst (an example set of thresholds is shown in [Table]() 9.1 for the Mid-Ohio Regional Planning Commission (MORPC) model). For each pass of elimination the analyst should judge if the selection rule identifies sliver polygon to a reasonable degree.
+4. Identify the sliver polygons. The thresholds (S and R) for identifying the sliver polygons should be arrived at based on experimentation by the analyst (an example set of thresholds is shown in [Thresholds Used for Creating MAZ System for MORPC]() for the Mid-Ohio Regional Planning Commission (MORPC) model). For each pass of elimination the analyst should judge if the selection rule identifies sliver polygon to a reasonable degree.
 
    * SLIVERNESS<=S AND ROUNDNESS <=R
 
-### Table 9.1 Thresholds Used for Creating MAZ System for MORPC
+### Thresholds Used for Creating MAZ System for MORPC
 
 |    Iteration    |    S    |    R    |
 |-----------------|------------------|---------------|
