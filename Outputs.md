@@ -167,7 +167,7 @@ SOABM produces multiple types of network LOS indicators, often called skim matri
 | IVTT(ExpBus)    | In-Vehicle Time Tsys ExpBus    | 9    |
 | IVTT(LightRail)    | In-Vehicle Time Tsys LightRail    | 10    |
 
-### MAZ TO MAZ Distances (BIKE and WALK) - MAZ2MAZ_[BIKE|WALK].CSV
+### MAZ TO MAZ Distances (Bike and Walk) - MAZ2MAZ_[BIKE|WALK].CSV
 
 | Name    | Units/Description    |
 |--------------|------------------------------|
@@ -175,7 +175,7 @@ SOABM produces multiple types of network LOS indicators, often called skim matri
 | DMAZ    | Destination MAZ    |
 | DISTMILES    | Network distance in miles    |
 
-### TAP to MAZ Distances (BIKE and WALK) - TAP2MAZ_[BIKE|WALK].CSV
+### TAP to MAZ Distances (Bike and Walk) - TAP2MAZ_[BIKE|WALK].CSV
 
 | Name    | Units/Description    |
 |--------------|------------------------------|
@@ -183,7 +183,7 @@ SOABM produces multiple types of network LOS indicators, often called skim matri
 | MAZ    | MAZ ID    |
 | DISTMILES    | Network distance in miles    |
 
-### TAZ to NEAR TAPS Impedances for DRIVE TRANSIT - DRIVE_TAZ_TAP.CSV
+### TAZ to NEAR TAPS Impedances for Drive Transit - DRIVE_TAZ_TAP.CSV
 
 | Field    | Description    |
 |-----------|-------------------|
@@ -237,7 +237,7 @@ OR-RAMP produces the following tour and trip microsimulation trip lists for both
 * Joint tours – outputs/other/jointTourData_[iteration].csv
 * Joint trips - outputs/other/jointTripData_[iteration].csv
 
-### INDIVTOUR Data Example
+### IndivTour Data Example
 ![](wiki_images/figure18.jpg)
 
 ### Individual Tours File - INDIVTOURDATA_[ITERATION].CSV
@@ -287,10 +287,10 @@ OR-RAMP produces the following tour and trip microsimulation trip lists for both
 | Util_[1-14]     | Utility for each tour mode   (see [Tour and Trip Modes COdes](Outputs#tour-and-trip-modes-codes))                                                  |
 | Prob_[1-14]     | Probabilities for each tour   mode (see [Tour and Trip Modes COdes](Outputs#tour-and-trip-modes-codes))                                            |
 
-### INDIVTRIP Data Example
+### IndivTrip Data Example
 ![](wiki_images/figure19.jpg)
 
-### INDVIDUAL Trips File - INDIVTRIPDATA_[ITERATION].CSV
+### Individual Trips File - INDIVTRIPDATA_[ITERATION].CSV
 
 | Field                | Description                                                                                                                                      |
 |----------------------|--------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -354,7 +354,7 @@ OR-RAMP produces the following tour and trip microsimulation trip lists for both
 | dest_escortee_pnum   | The person_num of the child   being picked-up or dropped off at the destination end of the trip                                                  |
 | Set                  | Transit set ID                                                                                                                                   |
 
-### JOINTTOUR Data Example
+### JointTour Data Example
 ![](wiki_images/figure20.jpg)
 
 ### Joint Tours File - JOINTTOURDATA_[ITERATION].CSV
@@ -385,7 +385,7 @@ OR-RAMP produces the following tour and trip microsimulation trip lists for both
 | Util_[1-14]       | Utility for each mode                                |
 | Prob_[1-14]       | Probabilities for each mode                          |
 
-### JOINTTRIP Data Example
+### JointTrip Data Example
 ![](wiki_images/figure21.jpg)
 
 ### Joint Trips File - JOINTTRIPDATA_[ITERATION].CSV
@@ -501,10 +501,31 @@ Other CT-RAMP outputs, including key fields, are described below:
   * fp_choice – free parking model result
   * reimb_pct – parking reimbursement percent
 * Work and school location choice - outputs/other/wsLocResults_[iteration].csv
-  * EmploymentCategory – employment category (1: employed FT, 2: employed PT, 3: not employed, 4: under age 16)
-  * StudentCategory – student category (1: student in grade or high school, 2: student in college or higher, 3: not a student)
-  * WorkSegment – work segment (-1: Not a worker, 0 : Management, 1 : White Collar, 2 : Blue Collar, 3 : Sales and.., 4 : Natural.., 5: Production,.., 99999: Works from home)
-  * SchoolSegment – school segment (-1: non-student, 0: pre-schooler, 1-8: grade school school district, 9-16: high school districts, 17-18: typical and non-typical university student, 88888: home-schooled)
+  * EmploymentCategory – employment category
+    * 1: employed FT
+    * 2: employed PT
+    * 3: not employed
+    * 4: under age 16
+  * StudentCategory – student category
+    * 1: student in grade or high school
+    * 2: student in college or higher
+    * 3: not a student
+  * WorkSegment – work segment 
+    * -1: Not a worker
+    * 0 : Management
+    * 1 : White Collar
+    * 2 : Blue Collar
+    * 3 : Sales
+    * 4 : Natural
+    * 5: Production
+    * 99999: Works from home
+  * SchoolSegment – school segment
+    * -1: non-student
+    * 0: pre-schooler
+    * 1-8: grade school school district
+    * 9-16: high school districts
+    * 17-18: typical and non-typical university student
+    * 88888: home-schooled
   * WorkLocation – work location zone
   * WorkLocationDistance – work location distance
   * WorkLocationLogsum – work location logsum
