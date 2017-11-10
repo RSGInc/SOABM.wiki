@@ -193,7 +193,7 @@ In addition to the version file, two additional network related files are includ
 
 ## Population Synthesizer
 
-The primary input for a scenario is the SOABM.ver VISUM master version file. This file contains the multiple zone systems, all zonal attributes, the highway network, and the transit network. The population synthesizer outputs the synthetic household and person files that are required for running the SOABM. These [tables]() are below. The definitions for other PUMS variables can be found in the [2007-2011 ACS PUMS data dictionary](https://usa.ipums.org/usa/resources/codebooks/DataDict0711.pdf)
+The primary input for a scenario is the SOABM.ver VISUM master version file. This file contains the multiple zone systems, all zonal attributes, the highway network, and the transit network. The population synthesizer outputs the synthetic household and person files that are required for running the SOABM. These [tables](Inputs#popsyn-households) are below. The definitions for other PUMS variables can be found in the [2007-2011 ACS PUMS data dictionary](https://usa.ipums.org/usa/resources/codebooks/DataDict0711.pdf)
 
 ### PopSyn Households File Example
 ![](wiki_images/figure15.jpg)
@@ -250,7 +250,7 @@ The primary input for a scenario is the SOABM.ver VISUM master version file. Thi
 
 ## CVM and External Model
 
-The CVM and SWIM external model require a number of additional unique inputs, as described in the [tables] below.
+The CVM and SWIM external model require a number of additional unique inputs, as described in the [tables](Inputs#cvm-specific-inputs) below.
 
 ### CVM Specific Inputs 
 
