@@ -266,9 +266,9 @@ OR-RAMP produces the following tour and trip microsimulation trip lists for both
 |                 | Work-Based                                                                                     |
 | orig_maz        | Origin MAZ                                                                                     |
 | dest_maz        | Destination MAZ                                                                                |
-| start_period    | Tour start period (30min   periods starting at 4:30)                                           |
-| end_period      | Tour end period (30min periods   starting at 4:30)                                             |
-| tour_mode       | Tour mode (see Table 5.21)                                                                     |
+| start_period    | Tour start period (30min  periods starting at 4:30)                                           |
+| end_period      | Tour end period (30min periods  starting at 4:30)                                             |
+| tour_mode       | Tour mode (see [Tour and Trip Modes COdes](Outputs#tour-and-trip-modes-codes))                                                                     |
 | tour_distance   | Tour distance                                                                                  |
 | tour_time       | Tour time                                                                                      |
 | atWork_freq     | At work stop frequency                                                                         |
@@ -284,8 +284,8 @@ OR-RAMP produces the following tour and trip microsimulation trip lists for both
 | in_atap         | Inbound alighting tap                                                                          |
 | out_set         | Outbound transit set                                                                           |
 | in_set          | Inbound transit set                                                                            |
-| Util_[1-14]     | Utility for each tour mode   (see Table 5.21)                                                  |
-| Prob_[1-14]     | Probabilities for each tour   mode (see Table 5.21)                                            |
+| Util_[1-14]     | Utility for each tour mode   (see [Tour and Trip Modes COdes](Outputs#tour-and-trip-modes-codes))                                                  |
+| Prob_[1-14]     | Probabilities for each tour   mode (see [Tour and Trip Modes COdes](Outputs#tour-and-trip-modes-codes))                                            |
 
 ### INDIVTRIP Data Example
 ![](wiki_images/figure19.jpg)
@@ -512,9 +512,3 @@ Other CT-RAMP outputs, including key fields, are described below:
   * SchoolLocationDistance – school location distance 
   * SchoolLocationLogsum – school location logsum
 * Shadow price by microzone, market segment, and iteration – outputs/other/ShadowPricingOutput_school_[iteration].csv and outputs/other/ShadowPricingOutput_work_[iteration].csv
-
-
-
-
-
-
