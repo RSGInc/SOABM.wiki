@@ -127,7 +127,7 @@ The procedure selects stops to become TAPs through a series of sampling and buff
 
 ![](wiki_images/eq.JPG)
 
-[Thresholds Used for Creating MAZ System for MORPC]() shows the buffer thresholds used when processing the Oregon statewide network. These thresholds should be customized by the analyst to better represent TAP coverage in the region. 
+[Thresholds Used for Creating MAZ System for MORPC](Model-Development#thresholds-used-for-creating-maz-system-for-morpc-1) shows the buffer thresholds used when processing the Oregon statewide network. These thresholds should be customized by the analyst to better represent TAP coverage in the region. 
 
 This buffer is used to identify candidate stops to become TAPs.  Essentially it is used to sample stops along routes and is sensitive to stop density to ensure more TAPs are created in more stop dense areas.
 
