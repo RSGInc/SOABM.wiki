@@ -95,7 +95,7 @@ The first set of skims created are the TAZ (auto) skims. The TAZ skims are creat
    4. Set the time-of-day link speed [TOD]_SPEED using the linkSpeeds.csv input [file](https://github.com/RSGInc/SOABMTest/tree/master/inputs), which looks up a time-of-day speed based on link PLANNO (facility type), SPEED (free flow speed), and TOD (time-of-day).
    5. Calculates and output skims in OMX format, as defined in [TAZ Skim Matrices](Outputs#taz-skim-matrices---taz_skim_dseg-_todomx).  
    6. The procedures define the link generalized cost by demand segment and volume-delay functions under Calculate + Procedures + General Procedure Settings + PrT Settings + Impedance & Volume-delay functions as:
-GenCost = 1 * Tcur_PrTSys(<DSEG>) + (3600/<VOT>) * Toll_PrTSys(<DSEG>)
+GenCost = 1 * Tcur_PrTSys([DSEG]) + (3600/[VOT]) * Toll_PrTSys([DSEG])
 VOT = Value-of-time, currently $25/hour; The value is coded as 144 since 3600/25 = 144.
 VDF = BPR(0.2, 10); connectors have fixed travel times
 
@@ -109,14 +109,14 @@ The second set of “skims” created are the MAZ (non-motorized) skims. The MAZ
 
 1) Starts VISUM via the Python win32 COM server
 2) Loads the outputs/networks/maz_skim_initial.ver version file
-3) Creates the MAZ to TAP output files – outputs/skims/tap2maz_<walk|bike>.csv (see [TAP to MAZ DIstances](Outputs#tap-to-maz-distances-bike-and-walk---tap2maz_bikewalkcsv)).  The procedure loops by TAP node and runs the VISUM Isochrone procedure to code the travel distance from the TAP node to all network elements (including MAZ centroids). The setting by mode are:
+3) Creates the MAZ to TAP output files – outputs/skims/tap2maz_[walk|bike].csv (see [TAP to MAZ DIstances](Outputs#tap-to-maz-distances-bike-and-walk---tap2maz_bikewalkcsv)).  The procedure loops by TAP node and runs the VISUM Isochrone procedure to code the travel distance from the TAP node to all network elements (including MAZ centroids). The setting by mode are:
 
    1. Walk - 3 mph and 2 miles max
    2. Bike – 10 mph and 5 miles max 
 
 4) Loads and run the MAZ to MAZ skimming procedures stored in [config/visum/maz_skim_[walk|bike].par](https://github.com/RSGInc/SOABM/tree/master/template/config/visum). The output distance skim is stored in the version file. The walk network is all links with walk in the TSysSet. The bike network is all links with bike in the TSysSet.
-5) Creates the nearby MAZ file by looping through cells in the MAZ to MAZ skim matrix and writing to the output CSV file all OD pairs less than the maximum distances. The output file is outputs/skims/maz2maz_<walk|bike>.csv (as defined in [MAZ to MAZ Distances](Outputs#maz-to-maz-distances-bike-and-walk---maz2maz_bikewalkcsv)).
-6) Save the version [file], which includes the swalkkims, to outputs\networks\maz_skim_<walk|bike>.ver
+5) Creates the nearby MAZ file by looping through cells in the MAZ to MAZ skim matrix and writing to the output CSV file all OD pairs less than the maximum distances. The output file is outputs/skims/maz2maz_[walk|bike].csv (as defined in [MAZ to MAZ Distances](Outputs#maz-to-maz-distances-bike-and-walk---maz2maz_bikewalkcsv)).
+6) Save the version [file], which includes the swalkkims, to outputs\networks\maz_skim_[walk|bike].ver
 7) Closes VISUM
 
 ### TAP SKIMS
@@ -124,7 +124,7 @@ The second set of “skims” created are the MAZ (non-motorized) skims. The MAZ
 The third set of skims created are the TAP (transit stop-to-stop) skims. The TAP skims are created by calling the tap_skim_speed entry point in the SOABM.py Python script. The tap_skim_speed call of the script does the following by time-of-day and skim set:
 
 1) Starts VISUM via the Python win32 COM server
-2) Loads the outputs/networks/taz_skim_[TOD]_speed.ver version file and writes the link speeds to a CSV file for updating the transit run times - outputs/networks/taz_skim_<TOD>_speed_linkspeeds.csv. The link speed used in the VCur_PrTSys(HOV3Toll) attribute (see [TAZ Assignment Speeds](Outputs#taz-assignment-speeds-for-transit-assignment---taz_skim_tod-_speed_linkspeedscsv)).
+2) Loads the outputs/networks/taz_skim_[TOD]_speed.ver version file and writes the link speeds to a CSV file for updating the transit run times - outputs/networks/taz_skim_[TOD]_speed_linkspeeds.csv. The link speed used in the VCur_PrTSys(HOV3Toll) attribute (see [TAZ Assignment Speeds](Outputs#taz-assignment-speeds-for-transit-assignment---taz_skim_tod-_speed_linkspeedscsv)).
 3) Loads the outputs/networks/tap_skim_initial.ver version file and loads the link speeds written out earlier into the link V0PrT attribute in order to set the transit runtimes as a function of the highway congested link times.  
 4) Loads and runs the config/visum/tap_skim_speed_[TOD].par procedure [file](https://github.com/RSGInc/SOABM/tree/master/template/config/visum) to calculate the transit run and dwell times and skims. The transit run and dwell time functions, plus the path-finding settings are below:
 
@@ -135,12 +135,12 @@ The third set of skims created are the TAP (transit stop-to-stop) skims. The TAP
    5. Path finding weights for set 1 = IVT=1, WLK=2, OWT=2, TWT=2, NTR=10min
    6. Path finding weights for set 2 = IVT=1, WLK=2, OWT=2, TWT=2, NTR=20min
    7. Path finding weights for set 3 = IVT=1, WLK=2, OWT=2, TWT=2, NTR=20min (same as set2 for now)
-   8. Headway attribute = LineRoute\<TOD>_HEADWAY (seconds)
+   8. Headway attribute = LineRoute\[TOD]_HEADWAY (seconds)
    9. Transit walk links are permitted and max walk time is set to 30 minutes 
    10. Uses 0.0001 for one OD pair in order to trick VISUM to run assignment and skimming
 
-5) Writes the skims to OMX files using the config/visum/tap_skim_<TOD>_set<SETID>.par file. The skims are defined in [TAP Skim Matrices](Outputs#tap-skim-matrices---tap_skim_tod-_setsetidomx).
-6) Save the version file, which includes the skims, to outputs/networks/tap_skim_<TOD>_speed_set<SETID>.ver
+5) Writes the skims to OMX files using the config/visum/tap_skim_[TOD]_set[SETID].par file. The skims are defined in [TAP Skim Matrices](Outputs#tap-skim-matrices---tap_skim_tod-_setsetidomx).
+6) Save the version file, which includes the skims, to outputs/networks/tap_skim_[TOD]_speed_set[SETID].ver
 7) Updates the fare matrix created in the skimming procedure (which is 0) with the custom fare matrix created earlier – outputs\skims\fare.omx
 8) Revises skims across skim sets with duplicate levels-of-service in order to avoid CT-RAMP seeing duplicate service.  This is done by setting all skims to 0 if the total time in an OD pair (IVT+OWT+TWT+WKT) is the same across skim sets.  This is done only in the OMX files and not in the skims in the VISUM version files.
 9) Closes VISUM
@@ -260,16 +260,16 @@ After running the microsimulation person travel models, the trips output need to
 The following trip matrices by mode and time period are created from the CT-RAMP trips:
 
 * outputs\trips\ctrampTazTrips.omx
-  * SOV_<TOD>
-  * SOVToll_<TOD>
-  * HOV2_<TOD>
-  * HOV2Toll_<TOD>
-  * HOV3_<TOD>
-  * HOV3Toll_<TOD>
+  * SOV_[TOD]
+  * SOVToll_[TOD]
+  * HOV2_[TOD]
+  * HOV2Toll_[TOD]
+  * HOV3_[TOD]
+  * HOV3Toll_[TOD]
 * outputs\trips\ctrampTapTrips.omx
-  * Set1_<TOD>
-  * Set2_<TOD>
-  * Set3_<TOD>
+  * Set1_[TOD]
+  * Set2_[TOD]
+  * Set3_[TOD]
 
 The person trips are converted to vehicle trips using an assumed occupancy of 2 for HOV2 and 3.33 for HOV3+. If a trip selected a different parking zone from its destination zone (in the constrained parking areas only), then trip destination is changed to the parking destination in the trip matrix. For escort trips, any case where the driver person number is equal to the escort person number, the trip is converted to one vehicle trip with an occupancy equal to the occupancy for the mode. For park and ride and kiss and ride trips, an auto trip from the MAZ to the TAP is added into the auto trip matrices as well (SOV for park and ride and HOV2 for kiss and ride).  The matrices are scaled by the household sample rate at this point in the model to ensure the number of trips is consistent with the link capacities when calculating congested travel times. For example, if a 50% sample of households is run, then each trip generated by CT-RAMP is multiplied by 2.  
 When loading the matrices into VISUM for assignment, the demand matrices are aggregated as follows:
