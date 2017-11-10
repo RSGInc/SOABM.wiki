@@ -1,8 +1,8 @@
-All outputs are stored in the directory “outputs/” under the project folder.  Inside the “outputs” folder is a “networks”, “skims”, “trips”, and “other” folder, each with its respective files.  
+All outputs are stored in the directory “outputs/” under the project folder. Inside the “outputs” folder is a “networks”, “skims”, “trips”, and “other” folder, each with its respective files.  
 
 ## Network and Zone Data
 
-A number of initial output files are created before running OR-RAMP.  These output files are illustrated in the following tables.
+A number of initial output files are created before running OR-RAMP. These output files are illustrated in the following tables.
 
 ### MAZ Data File Export From VISUM – INPUTS\MAZ_DATA_EXPORT.CSV
 
@@ -230,7 +230,7 @@ Note AddVal1,2,3 are used for internal calculations and should not be used by th
 
 ## Trip Lists
 
-OR-RAMP produces the following tour and trip microsimulation trip lists for both individual and joint travel.  The files output are listed below.  The modes are defined in Table 5.21 below.  
+OR-RAMP produces the following tour and trip microsimulation trip lists for both individual and joint travel. The files output are listed below. The modes are defined in [Tour and Trip Modes](Outputs#tour-and-trip-modes-codes) below.  
 
 * Individual tours - outputs/other/indivTourData_[iteration].csv
 * Individual trips - outputs/other/indivTripData_[iteration].csv
@@ -432,9 +432,9 @@ OR-RAMP produces the following tour and trip microsimulation trip lists for both
 
 ## Demand Matrices
 
-The output demand matrices from a run are shown in [Figure](Outputs#figure-22---demand-matrices-in-omx-format) and listed in Table 5.22 below.  
+The output demand matrices from a run are shown in [Demand Matrices in OMX Format](Outputs#figure-22---demand-matrices-in-omx-format) and listed in [Demand Matrices](Outputs#demand-matrices-1) below.  
 
-### Figure 22 - Demand Matrices in OMX Format
+### Demand Matrices in OMX Format
 ![](wiki_images/figure22.jpg)
 
 ### Demand Matrices
@@ -448,16 +448,16 @@ The output demand matrices from a run are shown in [Figure](Outputs#figure-22---
 
 ## Assignments
 
-The TAZ and TAP level assignment results are stored in VISUM version files.  The version files store the assignment paths so select-link, select-line, and other on-the-fly analyses can be performed.  The assigned version files are:
+The TAZ and TAP level assignment results are stored in VISUM version files. The version files store the assignment paths so select-link, select-line, and other on-the-fly analyses can be performed. The assigned version files are:
 
-* TAZ - taz_skim_[tod]_speed.ver (see Figure 23)
-* TAP - tap_skim_[tod]_speed_set[setid].ver (see Figure 24)
-Table 5.23 lists commonly used VISUM assignment attributes.
+* TAZ - taz_skim_[tod]_speed.ver (see [TAZ Assignment Results]())
+* TAP - tap_skim_[tod]_speed_set[setid].ver (see [TAP Assignment Results]())
+[]() lists commonly used VISUM assignment attributes.
 
-### Figure 23 - TAZ Assignment Results
+### TAZ Assignment Results
 ![](wiki_images/figure23.jpg)
 
-### Figure 24 - TAP Assignment Results
+### TAP Assignment Results
 ![](wiki_images/figure24.jpg)
 
 ### Common Assignment Outputs - TAZ_SKIM_[TOD]_SPEED.VER, TAP_SKIM_[TOD]_SPEED_SET[SETID].VER
