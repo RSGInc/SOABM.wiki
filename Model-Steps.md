@@ -124,7 +124,7 @@ The second set of “skims” created are the MAZ (non-motorized) skims. The MAZ
 The third set of skims created are the TAP (transit stop-to-stop) skims. The TAP skims are created by calling the tap_skim_speed entry point in the SOABM.py Python script. The tap_skim_speed call of the script does the following by time-of-day and skim set:
 
 1) Starts VISUM via the Python win32 COM server
-2) Loads the outputs/networks/taz_skim_[TOD]_speed.ver version file and writes the link speeds to a CSV file for updating the transit run times - outputs/networks/taz_skim_<TOD>_speed_linkspeeds.csv. The link speed used in the VCur_PrTSys(HOV3Toll) attribute (see [Table]() 5.2).
+2) Loads the outputs/networks/taz_skim_[TOD]_speed.ver version file and writes the link speeds to a CSV file for updating the transit run times - outputs/networks/taz_skim_<TOD>_speed_linkspeeds.csv. The link speed used in the VCur_PrTSys(HOV3Toll) attribute (see [TAZ Assignment Speeds](Outputs#taz-assignment-speeds-for-transit-assignment---taz_skim_tod-_speed_linkspeedscsv)).
 3) Loads the outputs/networks/tap_skim_initial.ver version file and loads the link speeds written out earlier into the link V0PrT attribute in order to set the transit runtimes as a function of the highway congested link times.  
 4) Loads and runs the config/visum/tap_skim_speed_[TOD].par procedure [file](https://github.com/RSGInc/SOABM/tree/master/template/config/visum) to calculate the transit run and dwell times and skims. The transit run and dwell time functions, plus the path-finding settings are below:
 
