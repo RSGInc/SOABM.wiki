@@ -4,7 +4,7 @@ A TAZ is one of the basic spatial unit of travel analysis in OR-RAMP. All of the
 
 ## Recognizing Boundaries
 
-### CENSUS Boundaries
+### Census Boundaries
 
 Zonal boundaries should follow Census boundaries as faithfully as possible. This is essential as the Census Bureau directly provides socioeconomic data at a variety of geographies including Census Block and Census Tract which can be used as inputs to the ABM with little or no manipulation. If a TAZ were to split a Tract or a Block, an allocation methodology to distribute the data from the split Census geography needs to be developed.
 
