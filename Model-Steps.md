@@ -22,7 +22,7 @@ Before running any modeling procedures, software paths and scenario properties a
 
 ## Step 1 – Build Networks for Skimming
  
-The first step in the model process is to build the TAZ, TAP, and MAZ networks for skimming based on the input master [VISUM version – SOABM.ver](https://github.com/RSGInc/SOABMTest/tree/master/inputs).
+The first step in the model process is to build the TAZ, TAP, and MAZ networks for skimming based on the input master [VISUM version file – SOABM.ver](https://github.com/RSGInc/SOABMTest/tree/master/inputs).
 
 ### TAZ Network
 
