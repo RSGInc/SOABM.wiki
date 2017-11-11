@@ -95,9 +95,9 @@ The first set of skims created are the TAZ (auto) skims. The TAZ skims are creat
    4. Set the time-of-day link speed [TOD]_SPEED using the [linkSpeeds.csv input file](https://github.com/RSGInc/SOABMTest/tree/master/inputs), which looks up a time-of-day speed based on link PLANNO (facility type), SPEED (free flow speed), and TOD (time-of-day).
    5. Calculates and output skims in OMX format, as defined in [TAZ Skim Matrices](Outputs#taz-skim-matrices---taz_skim_dseg-_todomx).  
    6. The procedures define the link generalized cost by demand segment and volume-delay functions under Calculate + Procedures + General Procedure Settings + PrT Settings + Impedance & Volume-delay functions as:
-    * GenCost = 1 * Tcur_PrTSys([DSEG]) + (3600/[VOT]) * Toll_PrTSys([DSEG])
-    * VOT = Value-of-time, currently $25/hour; The value is coded as 144 since 3600/25 = 144.
-    * VDF = BPR(0.2, 10); connectors have fixed travel times
+      * GenCost = 1 * Tcur_PrTSys([DSEG]) + (3600/[VOT]) * Toll_PrTSys([DSEG])
+      * VOT = Value-of-time, currently $25/hour; The value is coded as 144 since 3600/25 = 144.
+      * VDF = BPR(0.2, 10); connectors have fixed travel times
 
 4) Save the version file, which includes the skims, to outputs\networks\taz_skim_[TOD] _speed.ver
 5) Creates the TAZ to TAP drive access time information for drive transit impedance. The procedure gets the SOV time, distance, and toll skims, as well as the list of TAPs with CANPNR=1 (true). It then assigns each TAP centroid to the nearest TAZ centroid. This information is written to the outputs/skims/tap_data.csv file required by CT-RAMP. The final step is to loop through all TAZs and TAPs with CANPNR=1 and write data for the interchanges that are within the max distance. The procedure has a different max distance by transit sub-mode, which is currently set to 4 miles for local bus.  The results are written to outputs/skims/drive_taz_tap.csv. See [Taps Input File](Outputs#taps-input-file-for-or-ramp---tap_datacsv) and [TAZ to near TAPs](Outputs#taz-to-near-taps-impedances-for-drive-transit---drive_taz_tapcsv) for more information on the output files.
