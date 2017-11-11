@@ -249,7 +249,7 @@ The key outputs of OR-RAMP are:
 * [Individual tour file (one record per individual tour)](Outputs#individual-tours-file---indivtourdata_iterationcsv) - outputs/other/indivTourData_[iteration].csv
 * [Individual trip file (one record per individual trip)](Outputs#individual-trips-file---indivtripdata_iterationcsv) - outputs/other/indivTripData_[iteration].csv
 * [Joint tour file  (one record per joint tour, including all participants)](Outputs#joint-tours-file---jointtourdata_iterationcsv)- outputs/other/jointTourData_[iteration].csv
-* [Joint trip file (one record per joint trip, including all participants)](Outputs#joint-trips-file---jointtripdata_iterationcsv)- - outputs/other/jointTripData_[iteration].csv
+* [Joint trip file (one record per joint trip, including all participants)](Outputs#joint-trips-file---jointtripdata_iterationcsv)- outputs/other/jointTripData_[iteration].csv
 
 ## Step 7 – Build Trip Demand Matrices
  
