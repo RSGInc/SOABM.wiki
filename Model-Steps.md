@@ -74,6 +74,8 @@ The third network created is the MAZ network, which is used to calculate non-mot
 9) Writes the MAZ land use data output file to inputs\maz_data_export.csv.  This is the key land use input file to CT-RAMP and contains the fields in [MAZ Data File Export](Outputs#maz-data-file-export-from-visum--inputsmaz_data_exportcsv).
 10) Closes VISUM
 
+[Go to Top](Model-Steps#model-flow)
+
 ## Step 2 – Create Skims Using TomTom Speeds
 
 The next step in the model is to create skims using the TomTom link speed data.  As shown in [TomTom Data Integration](#tomtom-data-integration) below, the VISUM master version file includes TomTom link speeds by time-of-day (TOD).
@@ -145,6 +147,8 @@ The third set of skims created are the TAP (transit stop-to-stop) skims. The TAP
 8) Revises skims across skim sets with duplicate levels-of-service in order to avoid CT-RAMP seeing duplicate service.  This is done by setting all skims to 0 if the total time in an OD pair (IVT+OWT+TWT+WKT) is the same across skim sets.  This is done only in the OMX files and not in the skims in the VISUM version files.
 9) Closes VISUM
 
+[Go to Top](Model-Steps#model-flow)
+
 ## Step 3 – Run The Zone Checker
 
 The next step in the model is to run the zone checker and updater. This script is run via Python and is called by running the [scripts\zoneChecker.py script](https://github.com/RSGInc/SOABM/blob/master/template/scripts/zoneChecker.py). The script renumbers the synthetic household MAZs to sequential MAZs based on the MAZ data input file output by VISUM and checks to ensure that all households have a home MAZ that is also in the MAZ data file.
@@ -165,6 +169,8 @@ The next step in the model is to run the SWIM external model. The SWIM external 
 This step starts the overall model feedback loop which runs up to iterations equal to %MAX_ITER%, set in Step 0. The feedback loop is used to equilibrate the person travel demand models and the network capacity models. First, the model generates estimates of person trips. The person trips and auxiliary trips (commercial trips and external trips) are then loaded onto the network. As a result, congestion occurs on select links and new OD travel times are calculated using the link volume-delay functions. After generating new travel time matrices, the person travel models are re-run and new destinations, modes, etc. are chosen and the trips re-loaded onto the network. This process is repeated until an acceptable level of convergence is achieved.
 
 The model makes use of assignment warm starting in order to smooth convergence. The [VISUM highway assignment procedure files](https://github.com/RSGInc/SOABM/tree/master/template/config/visum) - config/visum/taz_skim_[TOD].par - are set to use the existing paths in the version file if available as the starting point for assignment.
+
+[Go to Top](Model-Steps#model-flow)
 
 ## Step 6 – Run OR-RAMP ABM 
 
@@ -251,6 +257,8 @@ The key outputs of OR-RAMP are:
 * [Joint tour file  (one record per joint tour, including all participants)](Outputs#joint-tours-file---jointtourdata_iterationcsv)- outputs/other/jointTourData_[iteration].csv
 * [Joint trip file (one record per joint trip, including all participants)](Outputs#joint-trips-file---jointtripdata_iterationcsv)- outputs/other/jointTripData_[iteration].csv
 
+[Go to Top](Model-Steps#model-flow)
+
 ## Step 7 – Build Trip Demand Matrices
  
 After running the microsimulation person travel models, the trips output need to be aggregated to demand matrices for assignment in VISUM. This is done with the build_trip_matrices entry point in the SOABM.py Python script. The procedure has two steps:
@@ -286,6 +294,8 @@ where,
   * ct = CT-RAMP
   * cvm = commercial vehicle model
   * ext = external model
+
+[Go to Top](Model-Steps#model-flow)
 
 ## Step 8 – Create Skims and Assignments Using Congested Speeds
 
@@ -323,3 +333,5 @@ The TAP skims are created by calling the tap_skim entry point in the SOABM.py Py
 ## Step 9 – Check for Completion
  
 The final step is to check for model completion.  If the max number of overall model iterations (loops) has not been completed, then the model returns to the start of the feedback loop, runs CT-RAMP with the new set of skim matrices and then runs assignment and skimming as well.  Once the max number of iterations has been completed, then model run is finished.
+
+[Go to Top](Model-Steps#model-flow)
