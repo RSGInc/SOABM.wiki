@@ -43,6 +43,8 @@ The version file also contains the transit networks. Each transit line route has
 ### Medford Transit Network
 ![](wiki_images/figure14.jpg)
 
+[Go to Top](Inputs#networks-and-zones)
+
 ### Link Attributes
 
 | Field             | Description                                                                                                                                                                                                    |
@@ -153,6 +155,8 @@ The version file also contains the transit networks. Each transit line route has
 | PARKACRES            | Park acres                                                                                                                                              |
 | AreaMi2              | VISUM’s zone polygon area   attribute, which is used for density calculations                                                                           |
 
+[Go to Top](Inputs#networks-and-zones)
+
 ### Lineroute Attributes
 
 | Field    | Description    |
@@ -190,6 +194,8 @@ In addition to the version file, two additional network related files are includ
 
 1. Fares.csv – OD fares in the form FROMFAREZONE, TOFAREZONE, FARE (cents)
 2. linkSpeeds.csv – link congested speeds lookup table in the form PLANNO (facility type), SPEED (free flow speed), TOD (time-of-day), TODSPEED (congested speed)
+
+[Go to Top](Inputs#networks-and-zones)
 
 ## Population Synthesizer
 
@@ -275,6 +281,8 @@ The CVM and SWIM external model require a number of additional unique inputs, as
 | SWIM_JEMnR_TAZ_CW.csv    | SWIM zone to SOABM zone crosswalk     |
 | select_link_1_2010_outputs.zip    | SWIM assignment select link results at each SOABM external   station    |
 | selectLinks.csv    | Select link locations    |
+
+[Go to Top](Inputs#networks-and-zones)
 
 ## OR-RAMP Properties File
 
@@ -708,6 +716,8 @@ OR-RAMP is controlled by a Java properties file. The table below identifies, des
 | Miscellaneous                                                          | taz.data.pctdetour.column                                         | String                     | PCTDETOUR                                                            | Percent detour to toll facility                                                                                                                                                                                                                                                        |
 | Miscellaneous                                                          | taz.data.terminal.column                                          | String                     | TERMINALTIME                                                         | Terminal time to toll facility                                                                                                                                                                                                                                                         |
 
+[Go to Top](Inputs#networks-and-zones)
+
 ## UEC Files
  
 The utility expression files (UEC) listed in [UEC Files](Inputs#uec-files-1) are required by CT-RAMP and are stored in the UEC folder. The open source Utility Expression Calculator (UEC) Java package originally written by Parsons Brinckerhoff locates input variables and specify utility equations that describe each discrete choice model. The input variables and specifications are defined and stored in a Microsoft Excel workbook. The use of Excel greatly enhances the flexibility and transparency of the model system -- utility coefficients, model structures, etc, can be edited via Excel (rather than via difficult to follow text files or source code). An example UEC is shown in [UEC Example](#uec-example).
@@ -753,6 +763,8 @@ In this example, the origin and destination of the traveler are being set in the
 
 The UEC solve method returns an array of doubles dimensioned to the number of alternatives specified in the UtilitySheet. The array contains the sumproduct of each of the formulas and coefficients for each alternative, which is the utility for each alternative. This array can then be used with a logit model object to first compute alternative probabilities and then simulate choices.
 For a more thorough review of the UECs, refer to MTC’s excellent travel model [wiki](http://analytics.mtc.ca.gov/foswiki/Main/UtilityExpressionCalculator) 
+
+[Go to Top](Inputs#networks-and-zones)
 
 ### UEC Files
 
@@ -833,3 +845,4 @@ The various costs input into the model are summarized in [costs](Inputs#costs-1)
 | Link toll    | VISUM master version file SOABM.ver link attributes Toll_PrTSys(Dseg)    | 0 dollars    |
 | Auto operating cost    | Orramp.properties file for reference in the OR-RAMP UECs    | aoc.fuel =13.5   aoc.maintenance =6.3    |
 
+[Go to Top](Inputs#networks-and-zones)
