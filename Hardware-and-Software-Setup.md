@@ -27,3 +27,5 @@ If the amount of RAM or the number of processing threads for CT-RAMP needs to be
 * application\runMtxMgr.cmd – near the bottom of the [script](https://github.com/RSGInc/SOABM/blob/master/template/application/runMtxMgr.cmd), the START … the -Xmx10g setting specifies how much RAM is allocated to the matrix data manager
 * application\runORRAMP.cmd – near the bottom of the [script](https://github.com/RSGInc/SOABM/blob/master/template/application/runORRAMP.cmd), the java … the –Xmx40g setting specifies how much RAM is allocated to the main process
 * config\jppf-clientLocal.properties – at the bottom of the [file](https://github.com/RSGInc/SOABM/blob/master/template/config/jppf-clientLocal.properties), the jppf.local.execution.threads = 10 setting specifies how many threads are allocated to CT-RAMP.
+
+[Go to Top](Hardware-and-Software-Setup#hardware-requirements)
