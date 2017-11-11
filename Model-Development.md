@@ -22,6 +22,8 @@ TAZ boundaries should be consistent with political boundaries such as city, coun
 
 Consistency with previous zone boundaries should be maintained whenever possible. This would help preserve valuable socioeconomic data and the capability for comparisons.
 
+[Go to Top](Model-Development#methodology-for-developing-taz-boundaries)
+
 ## Transportation Network
 
 Another factor to consider when delineating TAZ boundary is the highway network. Similar to physical boundaries discussed above, facilities including freeways, expressways, and arterials act as access barriers and hence should not split a TAZ. Arterials are used as TAZ boundaries, because they are frequently used as Census boundaries. Linking connectors to arterials results in better distribution of traffic on the network.
@@ -55,6 +57,8 @@ MAZ is the smallest spatial unit of analysis in the ABM and is intended to model
 * For areas in which development is anticipated, a relatively large MAZ that is generated from the procedure should be separated into smaller MAZs.
 * MAZ centroids should be the center of activity for people, i.e. where people entering the zone want to go. Centroids generated based on geographic center should be reviewed to ensure this. Centroid connectors for MAZs connect to the all-streets navigation network and are generated on the fly.
 * Another criteria for coding MAZs is that they should be small if there is a high density of TAPs, since we want to reflect the choice/walking time between MAZs and TAPs and if the MAZs are too big they won’t increase the accuracy of the walk times in the model.
+
+[Go to Top](Model-Development#methodology-for-developing-taz-boundaries)
 
 ## Procedure to Create MAZs
 
@@ -98,6 +102,8 @@ Creation of MAZ is a partially automated and a partially manual process. For cre
 The automated process just described should be accompanied by visual inspection of the resulting spatial system. The analyst should verify if the zone system makes intuitive sense and identify outliers (for example an “island zone” – a zone completely contained within another zone or zones that project into the ocean are some of the issues that were encountered in regions such as MORPC and MTC) that are missed in the cleanup process.
 
 Please note that the approach just described assumes that the region has a finalized TAZ layer to work with. Another approach would be to start by creating a MAZ system from the Census block layer (applying steps 1, 3, 4 and 5) and then grouping MAZs to create TAZs. 
+
+[Go to Top](Model-Development#methodology-for-developing-taz-boundaries)
 
 ## Methodology for Developing TAPS
 
@@ -158,6 +164,8 @@ Zonal data is specified for a number of purposes, including:
 * Used as size (attractiveness) terms in destination choice models
 
 The OR-RAMP model requires zonal data specified at the MAZ level. [MAZ Inputs and their Source](Model-Development#maz-inputs-and-their-source) shows the fields in the MAZ data file and the source of each field. Most of the data in the file is assembled using outputs from the socio-economic forecast and Census data.
+
+[Go to Top](Model-Development#methodology-for-developing-taz-boundaries)
 
 ### MAZ Inputs and their Source
 
@@ -235,3 +243,5 @@ The OR-RAMP model requires zonal data specified at the MAZ level. [MAZ Inputs an
 | TotIntBin          | Intersection   count bin                                                                                                                                     |                                                                                                                                                                                                                                                                                                                          |
 | EmpDenBin          | Employment   density bin                                                                                                                                     |                                                                                                                                                                                                                                                                                                                          |
 | DuDenBin           | Dwelling   unit density bin                                                                                                                                  |                                                                                                                                                                                                                                                                                                                          |
+
+[Go to Top](Model-Development#methodology-for-developing-taz-boundaries)
