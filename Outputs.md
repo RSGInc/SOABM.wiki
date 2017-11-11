@@ -78,6 +78,8 @@ A number of initial output files are created before running OR-RAMP. These outpu
 | TERMTIME             | Terminal time                                                                                                                                           |
 | PARKACRES            | Park acres                                                                                                                                              |
 
+[Go to Top](Outputs#network-and-zone-data)
+
 ### TAZ Assignment Speeds for Transit Assignment - TAZ_SKIM_[TOD] _SPEED_LINKSPEEDS.CSV
 
 | Name    | Units/Description    |
@@ -131,6 +133,8 @@ A number of initial output files are created before running OR-RAMP. These outpu
 |---------|-----------------------|
 | A    | Alternative number    |
 | MGRA    | MAZ    |
+
+[Go to Top](Outputs#network-and-zone-data)
 
 ## CVM and External Model
 
@@ -227,6 +231,8 @@ AddVal1 = Length * (Toll_PrTSys([DSEG]) > 0)
 AddVal2 = Length * (T0_PrTSys(HOV2/HOV2Toll) < 99999 & T0_PrTSys(SOV) >= 99999) 
 AddVal3 = Length * (T0_PrTSys(HOV3/HOV3Toll) < 99999 & T0_PrTSys(SOV) >= 99999)
 Note AddVal1,2,3 are used for internal calculations and should not be used by the user    |
+
+[Go to Top](Outputs#network-and-zone-data)
 
 ## Trip Lists
 
@@ -354,6 +360,8 @@ OR-RAMP produces the following tour and trip microsimulation trip lists for both
 | dest_escortee_pnum   | The person_num of the child   being picked-up or dropped off at the destination end of the trip                                                  |
 | Set                  | Transit set ID                                                                                                                                   |
 
+[Go to Top](Outputs#network-and-zone-data)
+
 ### JointTour Data Example
 ![](wiki_images/figure20.jpg)
 
@@ -430,6 +438,8 @@ OR-RAMP produces the following tour and trip microsimulation trip lists for both
 | 13 | KNR_SET | Kiss and Ride transit tour, or   KNR-transit-walk if outbound trip, walk-transit-KNR if inbound trip |
 | 14 | SCHBUS | School bus |
 
+[Go to Top](Outputs#network-and-zone-data)
+
 ## Demand Matrices
 
 The output demand matrices from a run are shown in [Demand Matrices in OMX Format](Outputs#demand-matrices-in-omx-format) and listed in [Demand Matrices](Outputs#demand-matrices-1) below.  
@@ -480,6 +490,8 @@ The TAZ and TAP level assignment results are stored in VISUM version files. The 
 | StopPoint\PassThroughStop | Stop point through with stop |
 | StopPoint\PassThroughNoStop | Stop point through without   stop |
 | StopPoint\PassBoard_TSys(TSys) | Stop point total boardings by   sub-mode |
+
+[Go to Top](Outputs#network-and-zone-data)
 
 ## Other CT-RAMP Outputs
 
@@ -533,3 +545,5 @@ Other CT-RAMP outputs, including key fields, are described below:
   * SchoolLocationDistance – school location distance 
   * SchoolLocationLogsum – school location logsum
 * Shadow price by microzone, market segment, and iteration – outputs/other/ShadowPricingOutput_school_[iteration].csv and outputs/other/ShadowPricingOutput_work_[iteration].csv
+
+[Go to Top](Outputs#network-and-zone-data)
