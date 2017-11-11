@@ -752,8 +752,7 @@ double[] exampleModeChoiceUtilities = exampleUec.solve(indexValues, exampleModeC
 In this example, the origin and destination of the traveler are being set in the Index Values object, which contains the index values used in the zone- and matrix-file indexing described in the UtilitySheet page. The person attributes are being set in the DMU object, which is an instance of the ExampleModeChoiceDMU class described above. The last argument is a boolean array (availFlag) which lets the solve method know which of the alternatives should be solved for; the availability flags can be used to speed up calculations but are not strictly necessary. The availability flag array is dimensioned by the number of alternatives and can be set to all true as a default.
 
 The UEC solve method returns an array of doubles dimensioned to the number of alternatives specified in the UtilitySheet. The array contains the sumproduct of each of the formulas and coefficients for each alternative, which is the utility for each alternative. This array can then be used with a logit model object to first compute alternative probabilities and then simulate choices.
-F
-or more a more thorough review of the UECs, refer to MTC’s excellent travel model [wiki](http://analytics.mtc.ca.gov/foswiki/Main/UtilityExpressionCalculator) 
+For a more thorough review of the UECs, refer to MTC’s excellent travel model [wiki](http://analytics.mtc.ca.gov/foswiki/Main/UtilityExpressionCalculator) 
 
 ### UEC Files
 
