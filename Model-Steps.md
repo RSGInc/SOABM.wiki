@@ -235,21 +235,21 @@ As shown in [OR-RAMP Travel Demand Model Software Components](#or-ramp-travel-de
 ![](wiki_images/figure7.jpg)
 
 [OR-RAMP Properties File](Inputs#or-ramp-properties-file) presents the properties in the OR-RAMP properties file.  The following are the key inputs to model:
-* MAZ data – inputs/maz_data_export.csv
-* Population synthesizer households – inputs/households.csv
-* Population synthesizer persons – inputs/persons_sorted_uni.csv
-* TAZ skims by mode and period – outputs/skims/taz_skim_[MODE]_[TOD].omx
-* TAP skims by period and set ID – outputs/skims/tap_skim_[TOD]_set[SETID].omx
-* MAZ to MAZ distance by non-motorized mode – outputs/skims/maz2maz_[walk|bike].csv
-* TAP to MAZ distance by non-motorized mode – outputs/skims/tap2maz_[walk|bike].csv
-* Drive TAZ to TAP impedances for transit auto access/egress – outputs/skims/drive_taz_tap.csv
-* Model parameters/coefficients – uec/*.*
+* [MAZ data](Outputs#network-and-zone-data) – inputs/maz_data_export.csv
+* [Population synthesizer households](Inputs#popsyn-households) – inputs/households.csv
+* [Population synthesizer persons](Inputs#popsyn-persons) – inputs/persons_sorted_uni.csv
+* [TAZ skims by mode and period](Outputs#taz-skim-matrices---taz_skim_dseg-_todomx) – outputs/skims/taz_skim_[MODE]_[TOD].omx
+* [TAP skims by period and set ID](Outputs#tap-skim-matrices---tap_skim_tod-_setsetidomx) – outputs/skims/tap_skim_[TOD]_set[SETID].omx
+* [MAZ to MAZ distance by non-motorized mode](Outputs#maz-to-maz-distances-bike-and-walk---maz2maz_bikewalkcsv) – outputs/skims/maz2maz_[walk|bike].csv
+* [TAP to MAZ distance by non-motorized mode](Outputs#tap-to-maz-distances-bike-and-walk---tap2maz_bikewalkcsv) – outputs/skims/tap2maz_[walk|bike].csv
+* [Drive TAZ to TAP impedances for transit auto access/egress](Outputs#taz-to-near-taps-impedances-for-drive-transit---drive_taz_tapcsv) – outputs/skims/drive_taz_tap.csv
+* [Model parameters/coefficients](Inputs#uec-files-1) – uec/*.*
 
 The key outputs of OR-RAMP are:
-* Individual tour file (one record per individual tour) - outputs/other/indivTourData_[iteration].csv
-* Individual trip file (one record per individual trip) - outputs/other/indivTripData_[iteration].csv
-* Joint tour file  (one record per joint tour, including all participants)- outputs/other/jointTourData_[iteration].csv
-* Joint trip file (one record per joint trip, including all participants)- - outputs/other/jointTripData_[iteration].csv
+* [Individual tour file (one record per individual tour)](Outputs#individual-tours-file---indivtourdata_iterationcsv) - outputs/other/indivTourData_[iteration].csv
+* [Individual trip file (one record per individual trip)](Outputs#individual-trips-file---indivtripdata_iterationcsv) - outputs/other/indivTripData_[iteration].csv
+* [Joint tour file  (one record per joint tour, including all participants)](Outputs#joint-tours-file---jointtourdata_iterationcsv)- outputs/other/jointTourData_[iteration].csv
+* [Joint trip file (one record per joint trip, including all participants)](Outputs#joint-trips-file---jointtripdata_iterationcsv)- - outputs/other/jointTripData_[iteration].csv
 
 ## Step 7 – Build Trip Demand Matrices
  
