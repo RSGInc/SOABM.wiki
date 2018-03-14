@@ -63,7 +63,9 @@ In order to code a link for walk, set the TSysSet to include Walk. The walk dist
 
 In order to code a link for bike, set the TSysSet to include Bike. The bike distance and time between MAZs is calculated using link length at the user-defined bike speed.
 
-Walk access/egress to transit is modeled with the TransitWalk transport system, which is available to the Transit mode when generating skims and assigning trips.  Since skimming and assignment is done from TAP to TAP, the actual walk access/egress transit connectors are quite short. Short little connectors are created from each TAP zone centroid, which started as a StopArea centroid, to each StopArea’s network access node.  These connectors are automatically created by the skimming and assignment procedures and the travel time is calculated using the user defined walk speed.  
+Walk access/egress to transit is modeled with the TransitWalk transport system, which is available to the Transit mode when generating skims and assigning trips.  Since skimming and assignment is done from TAP to TAP, the actual walk access/egress transit connectors are quite short. These short connectors are created from each TAP zone centroid, which started as a StopArea centroid, to each StopArea’s network access node.  These connectors are automatically created by the skimming and assignment procedures and the travel time is calculated using the user defined walk speed.  
+
+The transit skimming and assignment procedures are set to force boarding/alighting at connected node.  To allow transferring between stops, the user can open links for TransitWalk.  These links need to be connected to StopArea network access nodes.
 
 ### Issues to be Aware of When Editing the Network
 
