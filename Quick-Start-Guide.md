@@ -13,7 +13,7 @@ The current version of the model also requires that [Visum 16](http://vision-tra
 
 ## Model Setup
 
-First, download the model program files. The model program files are stored on github. The first step is to clone the [`github repository`][SOABMTest](https://github.com/RSGInc/SOABM) to the machine that they want to run the model on.
+First, download the model program files. The model program files are stored on github. The first step is to clone the github repository [SOABMTest](https://github.com/RSGInc/SOABM) to the machine that they want to run the model on.
 In order to do this, the user must have [`git-lfs`](https://git-lfs.github.com) installed first. 
 
 ```
@@ -24,7 +24,7 @@ git clone https://username:password@github.com/rsginc/SOABM
 In the SOABM directory, there should be a ~625MB dependencies.zip file. This zipped folder has all of the required programs to run the model (Java and Python) other than VISUM. If this file does not exist or is smaller than 600MB, git lfs is probably not working correctly on your machine. 
 If this is the case, you can directly download [`dependencies.zip`](https://brokenlink) into the SOABM folder.
 
-In addition to the dependencies.zip file, the SOABM repository includes Java source code for the CT-RAMP model program, source code for the volume-delay function used in the model. These other files are not required for running the model; only the dependencies.zip file and the Template directory from the SOABM directory are required.
+In addition to the dependencies.zip file, the SOABM repository contains a template folder with a number of subdirectories. This directory structure is used by the model. Some of the subdirectories are empty, and will get populated as the model runs. Other subdirectories have files in them that are used by the model. SOABM also includes a source subdirectory, which contains Java source code for the CT-RAMP model and the volume-delay function used in the model. The source files are not required for running the model; only the dependencies.zip file and the template directory from the SOABM directory are required.
 
 Next, download the SOABMTest repository from [`here`](https://brokenlink) or from [`github`](https://github.com/RSGInc/SOABMTest). The SOABMTest directory has all base-year inputs for the model (synthetic population, a VISUM version file, and other inputs).
 
@@ -41,7 +41,7 @@ On initial checkout/download, the user will need to:
   - Create a scenario folder with a scenario specific name, such as "NoBuild2040" 
   - Expand SOABM\dependencies.zip into a directory at the same level as the scenario folder since it will be used by multiple scenarios.
   - Copy the SOABM\Template folder contents to the scenario folder.
-  - Copy the SOABMTest\inputs folder the inputs folder in the new scenario folder.  Or use your own inputs.
+  - Copy the SOABMTest\inputs folder to the inputs folder in the new scenario folder.  Or use your own inputs.
 
 
 
