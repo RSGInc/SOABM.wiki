@@ -1,7 +1,7 @@
 ### [Overview](home)
 ### [[Getting Started]]
 ### [[Inputs]]
-  * [Networks and Zones](Inputs#networks-and-zones)
+  * [Networks and Zones](Inputs#Networks-and-Zones)
   * [Network images](Inputs#network-images)
   * [Population Synthesizer](Inputs#population-synthesizer)
   * [CVM and External Model](Inputs#cvm-and-external-model)
