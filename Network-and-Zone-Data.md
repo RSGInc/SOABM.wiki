@@ -1,6 +1,5 @@
 ## 5.1  |	NETWORK AND ZONE DATA
 
-A number of initial output files are created before running OR-RAMP.  These output files are illustrated in the following tables.
 
 TABLE 5.1 MAZ DATA FILE EXPORT FROM VISUM – INPUTS\MAZ_DATA_EXPORT.CSV
 

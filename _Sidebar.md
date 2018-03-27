@@ -1,5 +1,14 @@
 ### [Overview](home)
 ### [[Getting Started]]
+### [[Inputs]]
+  * [Networks and Zones](Inputs#networks-and-zones)
+  * [Network images](Inputs#network-images)
+  * [Population Synthesizer](Inputs#population-synthesizer)
+  * [CVM and External Model](Inputs#cvm-and-external-model)
+  * [OR-RAMP Properties File](Inputs#or-ramp-properties-file)
+  * [UEC Files](Inputs#uec-files)
+  * [Major University Model Parking Lots (Optional)](Inputs#major-university-model-parking-lots-optional)
+  * [Costs](Inputs#costs)
 ### [[Model Steps]]
   * [Step 0 - Setup](Model-Steps#step-0--set-properties-and-empty-outputs-folder)
   * [Step 1 - Build Networks](Model-Steps#step-1--build-networks-for-skimming)
@@ -12,14 +21,6 @@
   * [Step 7 - Build Matrices](Model-Steps#step-7--build-trip-demand-matrices)
   * [Step 8 - Assign and Skim](Model-Steps#step-8--create-skims-and-assignments-using-congested-speeds)
   * [Step 9 - Check for Completion](Model-Steps#step-9--check-for-completion)
-### [[Inputs]]
-  * [Networks and Zones](Inputs#networks-and-zones)
-  * [Population Synthesizer](Inputs#population-synthesizer)
-  * [CVM and External Model](Inputs#cvm-and-external-model)
-  * [OR-RAMP Properties File](Inputs#or-ramp-properties-file)
-  * [UEC Files](Inputs#uec-files)
-  * [Major University Model Parking Lots (Optional)](Inputs#major-university-model-parking-lots-optional)
-  * [Costs](Inputs#costs)
 ### [[Outputs]]
   * [Network and Zone Data](Outputs#network-and-zone-data)
   * [CVM and External Model](Outputs#cvm-and-external-model)

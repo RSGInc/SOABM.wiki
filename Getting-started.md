@@ -32,12 +32,7 @@ git clone https://username:password@github.com/rsginc/SOABM
 In the SOABM directory, there should be a ~625MB dependencies.zip file. This zipped folder has all of the required programs to run the model (Java and Python) other than VISUM. If this file does not exist or is smaller than 600MB, git lfs is probably not working correctly on your machine. 
 If this is the case, you can directly download [`dependencies.zip`](https://brokenlink) into the SOABM folder.
 
-In addition to the dependencies.zip file, the SOABM repository contains a template folder with a number of subdirectories, as shown in [Template Model Directory](#template-model-directory).  In addition, the template model directory contains the [RunModel.bat file](https://github.com/RSGInc/SOABM/blob/master/template/RunModel.bat) that is used to launch a full model run.  
-
-### Template Model Directory
-![](wiki_images/figure3.jpg)
-
-Some of the subdirectories are empty, and will get populated as the model runs. Other subdirectories have files in them that are used by the model. SOABM also includes a source subdirectory, which contains Java source code for the CT-RAMP model and the volume-delay function used in the model. The source files are not required for running the model; only the dependencies.zip file and the template directory from the SOABM directory are required.
+In addition to the dependencies.zip file, the SOABM repository contains a template folder with a number of subdirectories, as shown in [Template Model Directory](#template-model-directory).  In addition, the template model directory contains the [RunModel.bat file](https://github.com/RSGInc/SOABM/blob/master/template/RunModel.bat) that is used to launch a full model run.  Some of the subdirectories are empty, and will get populated as the model runs. Other subdirectories have files in them that are used by the model. SOABM also includes a source subdirectory, which contains Java source code for the CT-RAMP model and the volume-delay function used in the model. The source files are not required for running the model; only the dependencies.zip file and the template directory from the SOABM directory are required.
 
 Next, download the SOABMTest repository from [`here`](https://brokenlink) or from [`github`](https://github.com/RSGInc/SOABMTest). The SOABMTest directory has all base-year inputs for the model (synthetic population, a VISUM version file, and other inputs).
 
@@ -59,32 +54,41 @@ On initial checkout/download, the user will need to:
 
 
 ## File Structure
-The installed model has a general file structure as shown below (all paths relative to the installation location):
+The scenario directory should have a file structure as shown below (all paths relative to the installation location):
 
+### Template Model Directory
+![](wiki_images/figure3.jpg)
+
+The input directory should have all of the model inputs. In addition there should be a dependencies folder that is the same level as the scenario directory.
+
+Following is a description of each folder:
 ```
 root/dependencies/
-  jdk1.8.0_111/ – Java install
-  Python27/ – Python install
-  R-3.3.1/ – R install
+  jdk1.8.0_111/ – Java installation directory
+  Python27/ – Python installation directory
+  R-3.3.1/ – R installation directory
 root/scenario_name/
-  RunModel.bat – overall model run script
-  application/ – DOS batch files, Java ORRAMP jar file, HDF5 DLLs for OMX
+  RunModel.bat – Script used to run model
+  application/ – DOS batch files, Java jar file, HDF5 DLLs for OMX
   config/ – ORRAMP properties file, ORRAMP JPPF config files
     cvm/ – CVM model parameters
     visum/ – skimming procedure files
   inputs/ – Popsyn files, VISUM scenario version file, external model files, etc.
   logs/ – ORRAMP output log files
-  outputs/ – all model outputs – skims, trip lists, matrices, etc.
+  outputs/ – other model outputs – skims, trip lists, matrices, etc.
   scripts/ – VISUM skimming, OMX reader/writer, external model, CVM
   uec/ – ORRAMP utility expression calculator (UEC) model parameter files
 ```
 
-Every scenario is contained within its own folder. The dependencies folder must be next to the 
-scenario folder since it is referenced in the RunModel.bat via `..\dependencies`.
-
 ## Running the Model
 
-Make sure to edit any inputs in the inputs folder if needed. Open a DOS command window in the scenario folder and run RunModel.bat.  
+Make sure to edit any inputs in the inputs folder if needed. Open a DOS command window in the scenario folder and type RunModel.bat:  
+
+```
+# In the scenario directory, type:
+RunModel.bat
+```
+
 
 If the amount of RAM or the number of processing threads for CT-RAMP needs to be updated (because the population increased or the run machine changed) then the following settings should be reviewed:
 * application\runHhMgr.cmd – near the bottom of the [script](https://github.com/RSGInc/SOABM/blob/master/template/application/runHhMgr.cmd), the START … -Xmx10000m setting specifies how much RAM is allocated to the household data manager
