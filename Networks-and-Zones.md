@@ -1,4 +1,4 @@
-## 4.1  |	NETWORKS AND ZONES
+## |	NETWORKS AND ZONES
 
 The primary input for a scenario is the SOABM.ver VISUM master version file.  This file contains the multiple zone systems, all zonal attributes, the highway network, and the transit network.  The version file uses the following VISUM network objects:
 1. Nodes – network nodes, with no required attributes.
@@ -14,32 +14,6 @@ The primary input for a scenario is the SOABM.ver VISUM master version file.  Th
 11. Line Routes – Transit lines, with a headway attribute for each time period (see Table 4.7).  The headway needs to be coded in seconds.  If the line is not available in a time period, then set the headway to a very large number such as 99999.  Line routes code the sequence of links and stop points for each line.  The lines are currently coded as round trip line routes due to the Google transit import.  Line routes can be coded by direction if desired.
 12. Time Profiles – Transit line link run times and stop dwell times.  The transit line run and dwell times are updated after highway assignment using the VISUM procedure – Set Run and Dwell Times.  Even though Google transit schedules were loaded into the version file in order to calculate headways, they are not used in the model.
 13. Network –  Each version file has a master Network object that all network objects inherit from.  The SOABM Network has a link capacity time-of-day factor for calculating time period specific link capacities from the input link attribute one-hour capacity.  
-
-The highway network is shown in Figure 9, with a detailed view of Medford in Figure 10 and Grants Pass in Figure 11.  Table 4.1 lists the input link attributes.  In addition to standard VISUM link attributes such as TsysSet, Length, TypeNo (for VDF lookup), V0PrT (free flow speed), and Toll_PrTSys(Dseg), the network includes some additional attributes calculated by ODOT’s network development script.  These additional attributes include hourly capacity, number of lanes, facility type, and defaults congested speeds by time-of-day based on the TomTom data. 
-
-![](wiki_images/figure8.jpg)
-FIGURE 8 - TOMTOM SPEED LINKS
-
-![](wiki_images/figure9.jpg)
-FIGURE 9 - VISUM HIGHWAY NETWORK
-
-![](wiki_images/figure10.jpg)
-FIGURE 10 - MEDFORD HIGHWAY NETWORK
-
-![](wiki_images/figure11.jpg)
-FIGURE 11 - GRANTS PASS HIGHWAY NETWORK
-
-The version file also contains the transit networks.  Each transit line route has a headway by time-of-day and each line route is currently coded roundtrip.  Line routes could be coded by direction if desired.  The VISUM stop model (shown in Figure 12) is used as follows: 1) stop points – transit stop locations, 2) stop areas – TAPs, and 3) stops – groups of stop areas for virtual transferring.  Transit walk transferring is also allowed by the assignment and skimming procedures if desired.  Since Stop Areas are converted to VISUM zones for TAP skimming and assignment, a stop area to nearest network node connector is built on-the-fly (as described earlier).  The Grants Pass transit network is shown in Figure 13, whereas the Medford transit network is shown in Figure 14.  
-
-![](wiki_images/figure12.jpg)
-
-FIGURE 12 - VISUM STOP MODEL
-
-![](wiki_images/figure13.jpg)
-FIGURE 13 - GRANTS PASS TRANSIT NETWORK
-
-![](wiki_images/figure14.jpg)
-FIGURE 14 - MEDFORD TRANSIT NETWORK
 
 TABLE 4.1 LINK ATTRIBUTES
 
