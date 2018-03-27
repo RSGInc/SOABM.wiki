@@ -1,8 +1,6 @@
 ### [Overview](home)
 ### [[Getting Started]]
-### [[Inputs]]
-  * [Networks and Zones](Inputs#Networks-and-Zones)
-  * [Network images](Inputs#network-images)
+### [[Networks and Zone Data]]
   * [Population Synthesizer](Inputs#population-synthesizer)
   * [CVM and External Model](Inputs#cvm-and-external-model)
   * [OR-RAMP Properties File](Inputs#or-ramp-properties-file)

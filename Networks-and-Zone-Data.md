@@ -1,0 +1,180 @@
+## |	NETWORKS AND ZONES
+
+The primary input for a scenario is the SOABM.ver VISUM master version file.  This file contains the multiple zone systems, all zonal attributes, the highway network, and the transit network.  The version file uses the following VISUM network objects:
+1. Nodes – network nodes, with no required attributes.
+2. Links – network links, with the attributes required in [Link Attributes].  
+3. Turns – network turns, with no required attributes except for TSysSet=empty for prohibited turns.
+4. Zones – TAZS, with the attributes required in [TAZ (ZONE) ATTRIBUTES].  TAZs in SOABM are only for use auto skims and assignment and therefore do not contain land use data.  External TAZs are numbered 1-99 and internal TAZs are 100+.
+5. Connectors – TAZ connectors, with TSySet and t0 (initial travel time) set.  Only TAZ (auto) connectors are coded in the input file.  The VISUM Python procedures code the MAZ and TAP connectors.  Make sure to code nodes along walk and bike paths so MAZ connectors can be built.
+6. Main Zones – MAZs, with the attributes required in [MAZ (Mainzone) Attributes].  SOABM generates all trips to and from MAZs, which requires all land use data to be coded at the MAZ level as well.  The MainZone SEQMAZ field is export to OR-RAMP as the MAZ ID.  The MainZone TAZID field is export to OR-RAMP as the MAZ’s TAZ.  The SEQMAZs must be numbered from 1 to X, with X equal to the number of MAZs.  There are no external MAZs.  The MAZ polygon needs to be drawn since the VISUM calculated attribute AreaMi2 is used for the MAZ area for the density measures.  
+7. Stop Points – Physical transit stops, with no required attributes.
+8. Stop Areas – TAPs, with the attribute required in [TAP (STOPAREA) Attributes].  TAPs are numbered from 1 to X, with X equal to the number of TAPs.  The Stop area ID is used as the TAP ID in OR-RAMP.  There can be multiple stop points per stop area in VISUM, but this is currently not the case since the network was imported from Google transit.  
+9. Stops – Groups of stop areas.  There can be multiple stop areas per stop in VISUM, but this is currently not the case since the network was imported from Google transit.
+10. Lines – Transit lines, with no required attributes.  The line name is currently set to the Google transit operator and route number.  The available Transport Systems for transit lines are Bus, Commuter Rail, Express Bus, and Light Rail.
+11. Line Routes – Transit lines, with a headway attribute for each time period [Lineroute Attributes].  The headway needs to be coded in seconds.  If the line is not available in a time period, then set the headway to a very large number such as 99999.  Line routes code the sequence of links and stop points for each line.  The lines are currently coded as round trip line routes due to the Google transit import.  Line routes can be coded by direction if desired.
+12. Time Profiles – Transit line link run times and stop dwell times.  The transit line run and dwell times are updated after highway assignment using the VISUM procedure – Set Run and Dwell Times.  Even though Google transit schedules were loaded into the version file in order to calculate headways, they are not used in the model.
+13. Network –  Each version file has a master Network object that all network objects inherit from.  The SOABM Network has a link capacity time-of-day factor for calculating time period specific link capacities from the input link attribute one-hour capacity.  
+
+### Link Attributes
+
+| Field             | Description                                                                                                                                                                                                    |
+|-------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| No                | Link number, managed by VISUM.                                                                                                                                                                                  |
+| FromNodeNo        | From node                                                                                                                                                                                                      |
+| ToNodeNo          | To node                                                                                                                                                                                                        |
+| TypeNo            | Link type.  VISUM uses TypeNo to index into the VDF lookup grid in the procedures settings.  During the VDF data prep step, the TypeNo is set equal to the PlanNo (facility type) since there is a separate VDF configuration by facility type.  Each VDF configuration makes use of the one custom VDF DLL.                                                                                                                                            |
+| TSysSet           | Allowed transport systems (i.e. modes) (see [TRANSPORT SYSTEMS] for definition):                                                                                                                                                                      |
+|                   | SOV, SOVToll                                                                                                                                                                                                   |
+|                   | HOV2, HOV2Toll                                                                                                                                                                                                 |
+|                   | HOV3, HOV3Toll                                                                                                                                                                                                 |
+|                   | Truck, TruckToll                                                                                                                                                                                               |
+|                   | Bike                                                                                                                                                                                                           |
+|                   | Walk                                                                                                                                                                                                           |
+| Length            | Link length in miles                                                                                                                                                                                           |
+| V0PrT             | Free flow speed                                                                                                                                                                                                |
+| PlanNo            | Facility type                                                                                                                                                                                                  |
+|                   | 1=Interstate                                                                                                                                                                                                   |
+|                   | 3=Principal Arterial                                                                                                                                                                                           |
+|                   | 4=Minor Arterial                                                                                                                                                                                               |
+|                   | 5=Major Collector                                                                                                                                                                                              |
+|                   | 6=Minor Collector                                                                                                                                                                                              |
+|                   | 7=Local Road                                                                                                                                                                                                   |
+|                   | 30=Ramp                                                                                                                                                                                                        |
+| Toll_PrTSys(DSEG) | Toll for each demand segment in $2010 dollars.   This attribute must be coded by the user.                                                                                                                                          |
+| NumLanes          | Number of lanes.  This attribute must be coded by the user.                                                                                                                                                        |
+| AUX_LANES         | Number of auxiliary lanes on freeways. This attribute must be coded by the user.                                                                                                                                                                                      |
+| LaneCap           | Per lane capacity, which is used to calculate the CapPrT attribute used in the skimming and assignment procedures. This attribute is coded by VISUM based on...                                                                                       |
+| MEDIAN            | Type of median, to be coded by user, as follows:
+|                   | 0 = No-Median/Outside the TAZ boundaries                                                                                                                                                                     |
+|                   | 1 = Raised Median                                                                                                                                                                                              |
+|                   | 2 = Striped Median                                                                                                                                                                                             |
+|                   | 3 = Two-way left turn lane (TWLTL)                                                                                                                                                                                                      |
+|                   | Note that all roadways with a physically coded median (i.e separate nodes and one-way vehicle links for each direction) are coded as MEDIAN = 0.                                                             |
+| [TOD]_Speed       | TomTom speed by time-of-day, used for initial skimming. If set to 0, the speed will be calculated by VISUM scripts based on the linkSpeeds.csv input table.                                                                                                                     |
+| Lanes_[TOD]       | Lanes by time-of-day, which is set equal to NUMLANES by the time-of-day TAZ skimming and assignment procedures.  This attribute does not need to be edited by the user. |
+| FFSPEED           | Used to store and get V0PrT since V0PrT is overwritten by the initial TomTom speed skimming procedures. Does not need to be coded by user.                                                                                                     |
+| Speed[Day]        | TomTom historic speed data. Does not need to be coded by user.                                                                                                                                                                                     |
+| AddVal1,2,3       | Used for internal calculations. Does not need to be coded by user.            
+
+
+
+
+### TRANSPORT SYSTEMS
+
+| Mode                 | Description
+|----------------------|----------------------------------------------------------------------------------------------------------------------------------|
+| SOV                  | Single-occupant non-toll vehicle                                                                                                 | 
+| SOVToll              | Single-occupant toll vehicle                                                                                                     |
+| HOV2                 | High-occupant 2 person non-toll vehicle                                                                                          |
+| HOV2Toll             | High-occupant 2 person toll vehicle                                                                                              |
+| HOV3                 | High-occupant 3+ person non-toll vehicle                                                                                         |
+| HOV3Toll             | High-occupant 3+ person toll vehicle                                                                                             |
+| Truck                | Truck non-toll vehicle                                                                                                           |
+| TruckToll            | Truck toll vehicle                                                                                                               |
+| Bike                 | Bike mode allowed                                                                                                                |
+| Walk                 | Walk mode allowed                                                                                                                |
+
+### TAZ (ZONE) ATTRIBUTES
+
+| Field    | Description                    |
+|----------|--------------------------------|
+| No       | 1-7 external; 100+ internal    |
+
+### MAZ (Mainzone) Attributes
+
+| Name                 | Description                                                                                                                                             |
+|----------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|
+| NO                   | VISUM zone number                                                                                                                                       |
+| SEQMAZ               | MAZ number for CT-RAMP.  From 1 to N (number of MAZs).  This field is calculated by the procedures.                                                     |
+| TAZ                  | TAZ number for CT-RAMP                                                                                                                                  |
+| COUNTY               | County, which is read by   CT-RAMP                                                                                                                      |
+| DISTNAME             | District name, which is read   by CT-RAMP                                                                                                               |
+| EMP_CONSTR           | Construction employment                                                                                                                                 |
+| EMP_WHOLE            | Wholesale Trade employment                                                                                                                              |
+| EMP_RETAIL           | Retail Trade employment                                                                                                                                 |
+| EMP_SPORT            | Sporting Goods, Hobby, Musical   Instruments and Book stores employment                                                                                 |
+| EMP_ACCFD            | Accommodation and Food   Services employment                                                                                                            |
+| EMP_AGR              | Agriculture, Forestry, Fishing   and Hunting employment                                                                                                 |
+| EMP_MIN              | Mining, Quarrying, and Oil and   Gas Extraction employment                                                                                              |
+| EMP_UTIL             | Utilities employment                                                                                                                                    |
+| EMP_FOOD             | Food Manufacturing employment                                                                                                                           |
+| EMP_WOOD             | Wood Product Manufacturing   employment                                                                                                                 |
+| EMP_METAL            | Primary Metal Manufacturing   employment                                                                                                                |
+| EMP_TRANS            | Transportation employment                                                                                                                               |
+| EMP_POSTAL           | Postal Service employment                                                                                                                               |
+| EMP_INFO             | Information employment                                                                                                                                  |
+| EMP_FINANC           | Finance and Insurance   employment                                                                                                                      |
+| EMP_REALES           | Real Estate and Rental and   Leasing employment                                                                                                         |
+| EMP_PROF             | Professional, Scientific, and   Technical Services employment                                                                                           |
+| EMP_MGMT             | Management of Companies and   Enterprises employment                                                                                                    |
+| EMP_ADMIN            | Administrative and Support and   Waste Management employment                                                                                            |
+| EMP_EDUC             | Educational Services   employment                                                                                                                       |
+| EMP_HEALTH           | Health Care and Social   Assistance employment                                                                                                          |
+| EMP_ARTS             | Arts, Entertainment, and   Recreation employment                                                                                                        |
+| EMP_OTHER            | Other Services (except Public   Administration) Religious employment                                                                                    |
+| EMP_PUBADM           | Public Administration   employment                                                                                                                      |
+| EMP_TOTAL            | Total employment                                                                                                                                        |
+| ENROLLK_8            | Grade School K-8 enrollment                                                                                                                             |
+| ENROLL9_12           | Grade School 9-12 enrollment                                                                                                                            |
+| ENROLLCOLL           | Major College enrollment                                                                                                                                |
+| ENROLLCOOT           | Other College enrollment                                                                                                                                |
+| ENROLLADSC           | Adult School enrollment                                                                                                                                 |
+| universitySqFtClass  | Major university square   footage classrooms, which is export for use by the major university student   tour destination choice model                   |
+| universitySqFtOffice | Major university square   footage office, which is export for use by the major university student tour   destination choice model                       |
+| universitySqFtRec    | Major university square   footage recreation, which is export for use by the major university student   tour destination choice model                   |
+| ECH_DIST             | Elementary school district                                                                                                                              |
+| HCH_DIST             | High school district                                                                                                                                    |
+| SCHDIST_NA           | School district name                                                                                                                                    |
+| SCHDIST              | School district code                                                                                                                                    |
+| HOTELRMTOT           | Total number of hotel rooms                                                                                                                             |
+| PARKAREA             | Parking model code:                                                                                                                                     |
+|                      | 1 - Trips with destinations in this MAZ may choose to park in a different   MAZ, parking charges apply (downtown)                                       |
+|                      | 2 - Trips with destinations in parkarea 1 may choose to park in this MAZ,   parking charges might apply (1/4 mile buffer around downtown)               |
+|                      | 3 - Only trips with destinations in this MAZ may park here, parking   charges apply (outside downtown paid parking, only show cost no capacity   issue) |
+|                      | 4 - Only trips with destinations in this MAZ may park here, parking   charges do not apply (outside downtown, free parking)                             |
+| HSTALLSOTH           | Number of stalls allowing hourly parking for trips with destinations in other MAZs                                                                      |
+| HSTALLSSAM           | Number of stalls allowing hourly parking for trips with destinations in the same MAZ                                                                    |
+| HPARKCOST            | Average cost of parking for one hour in hourly stalls in this MAZ, dollars                                                                              |
+| NUMFREEHRS           | Number of hours of free parking allowed before parking charges begin in hourly stalls                                                                   |
+| DSTALLSOTH           | Stalls allowing daily parking   for trips with destinations in other MAZs                                                                               |
+| DSTALLSSAM           | Stalls allowing daily parking   for trips with destinations in the same MAZ                                                                             |
+| DPARKCOST            | Average cost of parking for one day in daily stalls, $2010 dollars                                                                                      |
+| MSTALLSOTH           | Stalls allowing monthly parking for trips with destinations in other MAZs                                                                               |
+| MSTALLSSAM           | Stalls allowing monthly parking for trips with destinations in the same MAZ                                                                             |
+| MPARKCOST            | Average cost of parking for   one day in monthly stalls, amortized over 22 workdays, $2010 dollars.                                                     |
+| HH                   | Number of households.                                                                                                                                   |
+| POP                  | Total population. This field is used for calculating the zone buffer measures.                                                                          |
+| HHP                  | Total household population   (exclude GQ pop) This field is used in CT-RAMP.                                                                            |
+| WRK_EXT_PR           | Probability of working outside the region. Not currently used.                                                                                          |
+| TERMTIME             | Terminal time. Read by software but not currently used; set to 0.                                                                                       |
+| PARKACRES            | Park acres (active acres of park).                                                                                                                      |
+| AreaMi2              | VISUM’s zone polygon area attribute, which is used for density calculations                                                                             |
+
+
+### TAP (STOPAREA) Attributes
+
+| Field     | Description                                 |
+|-----------|---------------------------------------------|
+| No        | TAP number. From 1 to N (number of TAPs)    |
+| CanPnr    | 1 for park and ride available; 0 if not     |
+
+### Lineroute Attributes
+
+| Field         | Description                     |
+|---------------|---------------------------------|
+| EA_Headway    | EA period headway in seconds    |
+| AM_Headway    | AM period headway in seconds    |
+| MD_Headway    | MD period headway in seconds    |
+| PM_Headway    | PM period headway in seconds    |
+| EV_Headway    | EV period headway in seconds    |
+
+
+### Time-of-Day Periods and Link Capacities
+
+| Time-of-Day    | Description    | Hourly Factor      | VISUM Network Object      |
+|----------------|----------------|--------------------|---------------------------|
+| EA             | 3:00-7:00      | 4                  | Network\TOD_FACTOR_EA     |
+| AM             | 7:00-8:30      | 1.5                | Network\TOD_FACTOR_AM     |
+| MD             | 8:30-16:30     | 8                  | Network\TOD_FACTOR_MD     |
+| PM             | 16:30-18:30    | 2                  | Network\TOD_FACTOR_PM     |
+| EV             | 18:30-27:00    | 8.5                | Network\TOD_FACTOR_EV     |
