@@ -1,6 +1,5 @@
 ### [Overview](home)
-### [[Quick Start Guide]]
-### [[Hardware and Software Setup]]
+### [[Getting Started]]
 ### [[Model Steps]]
   * [Step 0 - Setup](Model-Steps#step-0--set-properties-and-empty-outputs-folder)
   * [Step 1 - Build Networks](Model-Steps#step-1--build-networks-for-skimming)
