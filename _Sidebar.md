@@ -2,12 +2,19 @@
 ### [[Getting Started]]
 ### [[Networks and Zone Data]]
   * [Auto Network Coding](auto-network-coding)
-  * [Population Synthesizer](Inputs#population-synthesizer)
-  * [CVM and External Model](Inputs#cvm-and-external-model)
-  * [OR-RAMP Properties File](Inputs#or-ramp-properties-file)
-  * [UEC Files](Inputs#uec-files)
-  * [Major University Model Parking Lots (Optional)](Inputs#major-university-model-parking-lots-optional)
-  * [Costs](Inputs#costs)
+  * [Transit Network Coding](transit-network-coding)
+  * [Non-motorized Network Coding(non-motor-network-coding)
+  * [Editing Land Use Data](editing-land-use-data)
+### [[Running the Population Synthesizer]]
+### [[Analyzing Model Outputs]]
+  * [Network and Zone Data](Outputs#network-and-zone-data)
+  * [CVM and External Model](Outputs#cvm-and-external-model)
+  * [Skims](Outputs#skims)
+  * [Trip Lists](Outputs#trip-lists)
+  * [Demand Matrices](Outputs#demand-matrices)
+  * [Assignments](Outputs#assignments)
+  * [Other CT-RAMP Outputs](Outputs#other-ct-ramp-outputs)
+  * [Model Logging/Trace Results](Other#model-loggingtrace-results)
 ### [[Model Steps]]
   * [Step 0 - Setup](Model-Steps#step-0--set-properties-and-empty-outputs-folder)
   * [Step 1 - Build Networks](Model-Steps#step-1--build-networks-for-skimming)
@@ -20,20 +27,9 @@
   * [Step 7 - Build Matrices](Model-Steps#step-7--build-trip-demand-matrices)
   * [Step 8 - Assign and Skim](Model-Steps#step-8--create-skims-and-assignments-using-congested-speeds)
   * [Step 9 - Check for Completion](Model-Steps#step-9--check-for-completion)
-### [[Outputs]]
-  * [Network and Zone Data](Outputs#network-and-zone-data)
-  * [CVM and External Model](Outputs#cvm-and-external-model)
-  * [Skims](Outputs#skims)
-  * [Trip Lists](Outputs#trip-lists)
-  * [Demand Matrices](Outputs#demand-matrices)
-  * [Assignments](Outputs#assignments)
-  * [Other CT-RAMP Outputs](Outputs#other-ct-ramp-outputs)
-### [[Other]]
-  * [Creating and Running a new Scenario](Other#creating-and-running-a-new-scenario)
-  * [Model Logging/Trace Results](Other#model-loggingtrace-results)
-  * [Network Revisions and Maintenance](Other#network-revisions-and-maintenance)
 ### [[Model Development]]
   * [Methodology for Developing TAZ Boundaries](Model-Development#methodology-for-developing-taz-boundaries)
   * [Methodology for Developing MAZ Boundaries](Model-Development#methodology-for-developing-maz-boundaries)
   * [Methodology for Developing TAPS](Model-Development#methodology-for-developing-taps)
   * [Source of Land-Use Inputs](Model-Development#source-of-land-use-inputs)
+  * [Major University Model (Optional)](Inputs#major-university-model)
