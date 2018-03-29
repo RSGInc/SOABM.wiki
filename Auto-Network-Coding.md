@@ -1,6 +1,6 @@
-### Introduction to Auto Network Editing
+## Introduction to Auto Network Editing
 
-Editing networks requires an understanding of the model inputs as described on the (Networks-and-Zone-Data) page. You should familiarize yourself with the various elements that make up the network before editing. You should also be familiar with network editing in VISUM before attempting to modify the network.
+Editing networks requires an understanding of the model inputs as described on the [Networks and Zone Data](Networks-and-Zone-Data) page. You should familiarize yourself with the various elements that make up the network before editing. You should also be familiar with network editing in VISUM before attempting to modify the network.
 
 Typically network editing involves adding, deleting, or modifying nodes and links. Whenever you add, delete, or modify a link, you need to make sure that all of the required values in the [Link Attributes](Networks-and-Zone-Data#link-attributes) table are populated.
 
@@ -10,9 +10,9 @@ The SOABM model network is based off a NAVTEQ network that includes local and in
 
 The following key link attributes must be coded onto the network, so that the volume-delay function (VDF) works properly:
 
- - FromNodeNo: The "from" node                                                                                                                                                                                                    |
+ - FromNodeNo: The "from" node
  - ToNodeNo: The "to" node
- - TypeNo: The VDF link type                                                                                                                                                                                                        |
+ - TypeNo: The VDF link type
  - TSysSet: Allowed transportation system modes
  - FFSPEED: Free-flow speed
  - PlanNo: Link facility type
@@ -23,27 +23,27 @@ The following key link attributes must be coded onto the network, so that the vo
 
 The following section describes how to code various aspects of the auto network.
 
-### Link Attributes
+## Link Attributes
 
-## Median Type
+### Median Type
 
 “MEDIAN” should be populated with an integer between 0 and 3, indicating the following treatments:
- 	0 = No Median
- 	1 = Raised Median (Jersey Barrier, curb, or raised pavement area)
- 	2 = Striped Median (Hatched painted median shadow, etc.)
- 	3 = Two-Way-Left Turn Lane (TWLTL)
+ 	- 0 = No Median
+ 	- 1 = Raised Median (Jersey Barrier, curb, or raised pavement area)
+ 	- 2 = Striped Median (Hatched painted median shadow, etc.)
+ 	- 3 = Two-Way-Left Turn Lane (TWLTL)
 
 Examples of each of the four median treatments are shown below.
 
 ![](wiki_images/medianTypes.jpg)
 
-## Auxiliary Lanes
+### Auxiliary Lanes
 
 “AUX_LANES” should be populated with an integer representing the number of auxiliary lanes along a freeway segment. Note that the auxiliary lanes should not be included in the Visum “Lanes” attribute, but only in the “AUX_LANES” attribute. An example of a freeway auxiliary lane is shown below. Note that there are no auxiliary lanes in the base-year SOABM auto network.
 
 ![](wiki_images/auxlane.jpg)
 
-### Intersection Coding
+## Intersection Coding
 
 Intersection edits focus on the Node and Turns Visum network elements. The following four VDF attributes should be coded onto the network on all roads with a minimum collector classification:
  - Intersection control type
@@ -53,7 +53,7 @@ Intersection edits focus on the Node and Turns Visum network elements. The follo
 
 In addition, some intersections require special attention due to separated through links. These intersections are addressed with Main Nodes, as discussed in a following section.
 
-## Intersection Control Type
+### Intersection Control Type
 
 Intersection control type can be identified from base-year Google Earth aerial imagery or based on traffic engineering judgment for future facilities. The following types of intersection control are coded on the Visum node “ControlType” attribute:
 
@@ -70,19 +70,19 @@ The figure below shows examples of each type of control used in the SOABM networ
 ![](wiki_images/intersectionControlTypes.jpg)
 
 
-## Direction of Stopped Movement
+### Direction of Stopped Movement
 
 For all two-way stop controlled or two-way yield controlled intersections, the free flow movement must be coded to correctly represent the correct traffic control condition. The free flow direction is coded using the “Major Flow Manually” tool in the Visum Junction Editor. The figure below shows how to use the “Major Flow Manually” too to code the free-flow movement correctly at a two-way stop controlled intersection.
 
 ![](wiki_images/freeFlowDirectionCoding.jpg)
 
-## Lane Lengths
+### Lane Lengths
 
 Signalized intersections require additional network detail, including auxiliary turn lanes and storage lengths. The lane data is coded into the turn attributes from the junction editor, which is opened by double-clicking on the target node while in editing mode. The figure below shows an example how to code additional lanes and lane lengths at an intersection using the junction editor.
 
 ![](wiki_images/signInterAuxLaneCoding.jpg)
 
-## Allowed Movements
+### Allowed Movements
 
 In additional to auxiliary lanes, the SOABM model requires all signalized intersections to have the correct allowed movements. The allowed movements for a specific lane can be visualized for editing with the following steps:
 
@@ -97,7 +97,7 @@ All movements are allowed by default when they do not conflict with another allo
 
 ![](wiki_images/allowedMovementEx.jpg)
 
-## Main Nodes
+### Main Nodes
 
 In several locations throughout the SOABM network, links are separated by direction at intersections. This situation typically occurs on major arterials with raised medians. In these locations, the Visum “Main Node” network elements are used to consolidate the signalized intersections to the appropriate movements required for the VDF functions. The figure below shows an example of how to apply a main node to an intersection with links separated by direction of traffic flow.
 

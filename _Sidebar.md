@@ -1,7 +1,7 @@
 ### [Overview](home)
 ### [[Getting Started]]
 ### [[Networks and Zone Data]]
-  * [[Auto Network Coding]](auto-network-coding)
+  * [Auto Network Coding](auto-network-coding)
   * [Population Synthesizer](Inputs#population-synthesizer)
   * [CVM and External Model](Inputs#cvm-and-external-model)
   * [OR-RAMP Properties File](Inputs#or-ramp-properties-file)
