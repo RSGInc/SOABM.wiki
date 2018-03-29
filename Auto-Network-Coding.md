@@ -76,11 +76,11 @@ For all two-way stop controlled or two-way yield controlled intersections, the f
 
 ![](wiki_images/freeFlowDirectionCoding.jpg)
 
-### Lane Lengths
+### Signalized Intersection Turn Lanes and Storage Lengths
 
 Signalized intersections require additional network detail, including auxiliary turn lanes and storage lengths. The lane data is coded into the turn attributes from the junction editor, which is opened by double-clicking on the target node while in editing mode. The figure below shows an example how to code additional lanes and lane lengths at an intersection using the junction editor.
 
-![](wiki_images/signInterAuxLaneCoding.jpg)
+![](wiki_images/SignInterAuxLaneCoding.jpg)
 
 ### Allowed Movements
 
