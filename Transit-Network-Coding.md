@@ -1,0 +1,74 @@
+### Introduction to Transit in SOABM
+
+There are several inter-related components that are used to represent transit accessibility and level-of-service in SOABM.
+
+ - Line Routes: The transit routes that are coded on the auto network to represent the transit route alignment, stop locations, frequency, and fare.
+ - Lines: Transit lines, with no required attributes. The line name is currently set to the Google transit operator and route number. The available Transport Systems for transit lines are Bus, Commuter Rail, Express Bus, and Light Rail.
+ - Stop Points: Used to represent the boarding and alighting points for each transit route. No required attributes.
+ - Stop Areas (TAPs): Transit Access Points (TAPs). Centroids that are used to represent the location of transit stops in the SOABM software (see description below)
+ - Non-motorized (walk) network: Used to find the walk path from each MAZ to each TAP
+ - Auto network: Used for the calculation of travel times for non-fixed guideway transit routes, based on the congested auto speed.
+ 
+Before attempting to edit transit networks, it is important to understand how transit skimming and assignment works in the SOABM. Unlike many trip-based models, the SOABM uses Transit Access Points (TAPs) as 'dummy' zone centroids for transit skims. TAPs are centroids that represent one or more transit stops. For the SOABM model, all stops were used as TAPs since there were less than 500 total stops in the transit network. However, TAPs do not necessarily have to be coded uniquely for each stop; one TAP can be connected to multiple stops.
+
+Transit skims are built between TAPs instead of TAZs, and transit walk and drive times are automatically calculated by Python scripts between each MAZ and TAP within a certain distance. Three sets of transit skims are built:
+
+ - Set 1: 'Local only': This TAP set only includes local bus
+ - Set 2: 'Premium only': This TAP set only includes premium (express bus, Bus Rapid Transit, Light Rail Transit, Commuter Rail) modes.
+ - Set 3: 'Local plus premium': This TAP set includes both local and premium modes. Any TAP pair without both local bus and premium (at least one transfer between the two modes) is zeroed out.
+ 
+The three TAP skim sets are skimmed in order to maximize the variation in transit paths found between each TAP pair. The SOABM software reads the three sets of TAP skims and the distances and times between each MAZ and each TAP it is accessible to. The accessibility, tour, and trip mode choice components of the software use this data to calculate the transit mode choice logsum, and if transit is chosen at the trip level, the boarding and alighting TAP pair is selected from one of the three skim sets. See the figure below for a graphical depiction of 'virtual path building' in the model.
+
+### Transit Virtual Path Building
+![](wiki_images/figure2.jpg)
+
+There are three steps to calculating transit utility in tour and trip mode choice models:
+
+ - Step 1: TAP-Pair Ranking: The transit utility is calculated for each boarding TAP and alighting TAP within walk or drive access of the origin and destination MAZ. The access and egress utilities are calculated based on the walk and drive times between the MAZs and the TAPs, while the TAP-to-TAP utility from the first boarding TAP to the last alighting TAP are calculated from the skims. The access, egress, and TAP-to-TAP utilities are added together to calculate the total transit utility for each TAP-pair. The four best TAP-pairs are retained for each trip, regardless of which TAP skim they are in. The ranking procedure uses generic coefficients that do not vary by person or purpose.
+ - Step 2: Transit Utility Calculation: The transit utility is recalculated based on person and/or model-specific coefficients. For example, tour coefficients are used to calculate a transit utility for each TAP-pair to be used in the logsum calculation for the tour mode choice models, while trip mode choice coefficients are used to calculate utilities for the trip mode choice models.
+ - Step 3: Transit Logsum Calculation: A transit logsum is calculated across the best TAP pairs and used in mode choice models.
+
+If transit is chosen in the trip mode choice model, a TAP pair is selected from the best TAP pairs according to the probability of selection of each TAP Pair. The first boarding\last alighting TAP and the skim set that the TAP pair was selected from is written out to the trip file, and the trip is added to the appropriate matrix for transit assignment.
+
+### Adding a new transit route
+
+To code a new route in the transit network, follow these steps:
+
+TODO LIST THE STEPS (BEN) 
+
+### Modifying an existing route
+
+To modify an existing route, use VISUM network editing tools to change the route alignment, add or remove stop points, and/or change the headway.
+
+TODO: ADD TEXT (BEN)
+
+### Deleting a route
+
+To delete a transit route, (BEN)
+
+### Transit Route Coding
+
+Line routes code the sequence of links and stop points for each line.  The lines are currently coded as round trip line routes due to the Google transit import.  Line routes can be coded by direction if desired.
+
+Line routes must be coded with a headway attribute for each time period. The headway needs to be coded in seconds. If the line is not available in a time period, then set the headway to a very large number such as 99999. 
+
+Transit line run and dwell times are set using congested link travel times.  In cases where auto assignment is not possible, line route travel time based on auto assignment time is also not possible.  In this case, such as transit lines with dedicated right-of-way (i.e. links), run and dwell time must be set manually for the line route.  To check, or set, the transit route run and dwell times, do the following:
+
+1. Set Lines as the active network objects
+2. Switch the dialog to Line Routes and double click the line route of interest
+3. Switch to the Items and time profiles tab as shown in Figure 28 below.  
+4. Make sure the Board, Alight, Stop time, and Run time values are as expected.  It is important to do this after the Set Run and Dwell Times procedure is run by the TAP skimming and assignment procedures since it updates these values.  
+
+### Line Route Run and Dwell Times
+![](wiki_images/figure28.jpg)
+### Transit TAP Coding
+
+### Stop Area (TAP) Coding
+
+TAPs must be coded with the attributes listed in [TAP (STOPAREA) Attributes](Networks-and-Zone-Data#tap-stoparea-attributes). TAPs are numbered from 1 to X, with X equal to the number of TAPs. The Stop area ID is used as the TAP ID in SOABM. There can be multiple stop points per stop area in VISUM, but this is currently not the case since the network was imported from Google transit. 
+
+TAPs must be coded by the user in addition to the transit route, according to the following guidelines:
+
+1) Every stop in the transit network must be connected to one (and only one) TAP. 
+2) Multiple stops can be connected to the same TAP, but the analyst should differentiate TAPs serving 'premium' transit services (express bus, bus rapid transit, light rail, etc.) from other services.
+3) TAPs should be coded relatively close to actual stop locations, in order to accurately represent walk access from the MAZ to the transit stop.
