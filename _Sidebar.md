@@ -1,13 +1,13 @@
-### [Overview](home)
-### [[Getting Started]]
-### [[Networks and Zone Data]]
+### [Guides](home)
+  * [[Getting Started]]
+  * [[Networks and Zone Data]]
   * [Auto Network Coding](auto-network-coding)
   * [Transit Network Coding](transit-network-coding)
   * [Non-motorized Network Coding(non-motor-network-coding)
   * [Editing Land Use Data](editing-land-use-data)
-### [[Running the Population Synthesizer]]
-### [[Analyzing Model Outputs]]
-  * [Network and Zone Data](Outputs#network-and-zone-data)
+  * [[Running the Population Synthesizer]]
+  * [[Analyzing Model Outputs]]
+### [Model Outputs]
   * [CVM and External Model](Outputs#cvm-and-external-model)
   * [Skims](Outputs#skims)
   * [Trip Lists](Outputs#trip-lists)
@@ -18,7 +18,7 @@
 ### [[Model Steps]]
   * [Step 0 - Setup](Model-Steps#step-0--set-properties-and-empty-outputs-folder)
   * [Step 1 - Build Networks](Model-Steps#step-1--build-networks-for-skimming)
-  * [Step 2 -  Create Skims](Model-Steps#step-2--create-skims-using-tomtom-speeds)
+  * [Step 2 - Create Skims](Model-Steps#step-2--create-skims-using-tomtom-speeds)
   * [Step 3 - Zone Checker](Model-Steps#step-3--run-the-zone-checker)
   * [Step 4 - CVM](Model-Steps#step-4--run-the-commercial-vehicle-model)
   * [Step 5 - External Model](Model-Steps#step-5--run-the-external-model)
@@ -27,7 +27,7 @@
   * [Step 7 - Build Matrices](Model-Steps#step-7--build-trip-demand-matrices)
   * [Step 8 - Assign and Skim](Model-Steps#step-8--create-skims-and-assignments-using-congested-speeds)
   * [Step 9 - Check for Completion](Model-Steps#step-9--check-for-completion)
-### [[Model Development]]
+### [[Appendix]]
   * [Methodology for Developing TAZ Boundaries](Model-Development#methodology-for-developing-taz-boundaries)
   * [Methodology for Developing MAZ Boundaries](Model-Development#methodology-for-developing-maz-boundaries)
   * [Methodology for Developing TAPS](Model-Development#methodology-for-developing-taps)
