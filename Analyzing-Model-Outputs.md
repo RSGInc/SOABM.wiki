@@ -14,27 +14,27 @@ BINNY ADD DESCRIPTION OF HOW TO SET UP TOOL AND WHERE TO FIND THE HTML FILE.
 
 To view the results, open the output HTML file with Google Chrome or Internet Explorer. When the tool is open, the Welcome Page appears:
 
-![](wiki_images/ABMVIZLandingPage.jpg)
+![](wiki_images/ABMVIZLandingPage.JPG)
 
 The menu at the top of the screen can be used to select different summaries from the model outputs. Click on "Overview" to see a summary of model results including total households, population, tours, trips, stops, and implied VMT. Note: you may need to adjust the size of the window to fit your screen, by holding down the control key and using the mouse wheel.
 
-![](wiki_images/ABMVIZOverviewPage.jpg)
+![](wiki_images/ABMVIZOverviewPage.JPG)
 
 Long-term model results including auto ownership model results, work from home percentages, and mandatory tour trip length frequencies can be viewed by clicking "Long Term" from the top menu. Other pages available from the Long-Term pull-down menu show district level flows and average trip lengths. Make sure to select purposes and markets of interest from the pull-down menus on each page before viewing results.
 
-![](wiki_images/ABMVIZLongTerm.jpg)
+![](wiki_images/ABMVIZLongTerm.JPG)
 
 Tour level results are avaialble from the Tour-Level menu. These include daily activity pattern model results, number of mandatory and non-mandatory tours, escort tours, tours by time-of-day and tours by mode.
 
-![](wiki_images/ABMVIZTourLevel.jpg)
+![](wiki_images/ABMVIZTourLevel.JPG)
 
 Trip level results include stop frequency and purpose distributions, stops by time-of-day, and trips by mode. Shown below are stop departure and arrival time distributions.
 
-![](wiki_images/ABMVIZStopTOD.jpg)
+![](wiki_images/ABMVIZStopTOD.JPG)
 
 Assignment results include plots of loaded volumes versus either traffic counts (for comparisons to observed data) or to comparison scenario volumes. Daily and time-of-day summaries are available, as well as gap statistics and VMT comparisons.
 
-![](wiki_images/ABMVIZAutoAssign.jpg)
+![](wiki_images/ABMVIZAutoAssign.JPG)
 
 The tool also shows comparisons of commercial vehicle and external aggregate model results (not shown here).
 
