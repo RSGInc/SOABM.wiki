@@ -14,12 +14,6 @@ After editing the auto or non-motorized network, it is a good idea to check netw
 ![](wiki_images/figure27.jpg)
 FIGURE 27 – NETWORK SHORTEST PATH SEARCH CHECK
 
-Transit line run and dwell times are set using congested link travel times.  In cases where auto assignment is not possible, line route travel time based on auto assignment time is also not possible.  In this case, such as transit lines with dedicated right-of-way (i.e. links), run and dwell time must be set manually for the line route.  To check, or set, the transit route run and dwell times, do the following:
-
-1. Set Lines as the active network objects
-2. Switch the dialog to Line Routes and double click the line route of interest
-3. Switch to the Items and time profiles tab as shown in Figure 28 below.  
-4. Make sure the Board, Alight, Stop time, and Run time values are as expected.  It is important to do this after the Set Run and Dwell Times procedure is run by the TAP skimming and assignment procedures since it updates these values.  
 
 ![](wiki_images/figure28.jpg)
 FIGURE 28 – NETWORK SHORTEST PATH SEARCH CHECK

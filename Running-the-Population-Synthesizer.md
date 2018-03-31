@@ -6,7 +6,7 @@ PopulationSim for SOABM has been set up to use the following constraints:
 
  - Meta: 
    - Number of Persons by Age Group (0-5, 6-12, 13-15, 16-17, 18-24, 25-34, 35-44, 45-54, 55-64, 65-74, 75-84, 85+)
-   - Number of Persons by Occupation Category (1, 2, 3, 4, 5, 6, as defined in the table (Occupation Categories in Synthetic Population)[Running-the-population-synthesizer#occupation-categories-in-synthetic-population)
+   - Number of Persons by Occupation Category (1, 2, 3, 4, 5, 6, as defined in the table [Occupation Categories in Synthetic Population](Running-the-population-synthesizer#occupation-categories-in-synthetic-population)
  - TAZ: 
    - Households by Income in $2010 ($0-$15k, $15k-$25k, $25k-$35k,$25k-$50k,$50k-$75k,$75k-$100k,$100k-$150k,$150k+) 
    - Households by Household Size (1,2,3,4+)
