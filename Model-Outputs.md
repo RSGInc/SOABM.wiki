@@ -1,6 +1,6 @@
 All outputs are stored in the [directory “outputs/”](https://github.com/RSGInc/SOABM/tree/master/template/outputs) under the project folder. Inside the “outputs” folder is a “networks”, “skims”, “trips”, and “other” folder, each with its respective files.  
 
-## Network and Zone Data
+## VISUM Export Data
 
 A number of initial output files are created before running OR-RAMP. These output files are illustrated in the following tables.
 
