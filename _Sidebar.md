@@ -1,4 +1,6 @@
-### [Guides](home)
+[Home](Home)
+
+## Guides
   * [[Getting Started]]
   * [[Networks and Zone Data]]
   * [Auto Network Coding](auto-network-coding)
