@@ -1,6 +1,7 @@
 ## NETWORKS AND ZONE DATA
 
-The primary input for a scenario is the SOABM.ver VISUM master version file.  This file contains the multiple zone systems, all zonal attributes, the highway network, and the transit network.  The version file uses the following VISUM network objects:
+The primary input for a scenario is the SOABM.ver VISUM master version file.  This file contains the multiple zone systems, all zonal attributes, the highway network, and the transit network.  Note that all dollar inputs are in $2010. 
+The version file uses the following VISUM network objects:
 1. Nodes – network nodes, with no required attributes.
 2. Links – network links, with the attributes required in [Link Attributes](Networks-and-Zone-Data#link-attributes).  
 3. Turns – network turns, with no required attributes except for TSysSet=empty for prohibited turns.
