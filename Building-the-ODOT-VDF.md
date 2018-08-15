@@ -5,6 +5,17 @@ The functional form of the equation is shown below. The intersection component i
 
 ![](wiki_images/odot_vdf.jpg)
 
+where:
+  - Tf is link congested travel time (minutes)
+  - T0 is link free-flow travel time (minutes)
+  - V is link volume
+  - Cl is mid-link capacity
+  - Ci is intersection capacity, which is a function of intersection geometry and g\c ratio for the approach
+  - g/c is green time ratio for the approach for signalized intersections, or some factor representing the g/c ratio for other
+  - c is the cycle length in minutes
+  - P is a factor representing progression for coordinated signals, or lack of progression for uncoordinated signals
+  - αl, βl, αi, βi are parameters calibrated to result in monotonically increasing congestion with respect to increases in volume for link (l) and intersection (i) components
+
 ## Implementation
 The required network variables for the VDF are calculated in the ```prepVDFData``` function of [SOABM.py]( https://github.com/RSGInc/SOABM/blob/master/template/scripts/SOABM.py).  The function starts by reading the ```inputs/vdf_lookup_table.csv```, which contains all the parameters for the VDF.  Next, the function gets all required link and node data, and then it loops through links and calculates all required fields.  The function saves the following user-defined link attributes for the custom VDF DLL to the current version file:
   - vdf_int_fc - intersecting functional class
