@@ -10,6 +10,7 @@
   * [[Running the Population Synthesizer]]
   * [[Analyzing Model Outputs]]
   * [Commercial Vehicle Model](CVM)
+  * [External Model](external-model)
   * [ODOT VDF](building-the-odot-vdf)
   * [[Building the ABM Java Program]]
 ### [[Model Outputs]]
