@@ -7,8 +7,8 @@ The SWIM external model, based on the Oregon statewide integrated model, runs se
   - SWIM to local zone crosswalk (SWIM_JEMnR_TAZ_CW.csv)
   - SWIM select link file with count data (SelectLinks.csv)
   - MAZ data (maz_data_export.csv)
-  - time-of-day persiods (cvm/TOD_Periods.csv)
-  - year (2010)
+  - Time-of-day persiods (cvm/TOD_Periods.csv)
+  - Year (2010)
 
 ## Outputs
   - Trip tables by class type, trip purpose for debugging (externalOD_ZnZnTdMd.RData)
