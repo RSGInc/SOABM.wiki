@@ -31,10 +31,15 @@ There are three steps to calculating transit utility in tour and trip mode choic
 If transit is chosen in the trip mode choice model, a TAP pair is selected from the best TAP pairs according to the probability of selection of each TAP Pair. The first boarding\last alighting TAP and the skim set that the TAP pair was selected from is written out to the trip file, and the trip is added to the appropriate matrix for transit assignment.
 
 ### Adding a new transit route
-
 To code a new route in the transit network, follow these steps:
-
-TODO LIST THE STEPS (BEN) 
+  - Open your scenario version file
+  - Select Lines from the Network Table of Contents and Insert object (i.e. the plus sign) in the Network Editor
+  - Click on the map to create a Line, set the Name, and set the Transport System (probably Bus)
+  - Click on the map to create a Line Route, select the new Line, and set the Name.  Use the default Direction since lines are coded round-trip (i.e. not split by direction).
+  - Edit the course of the line route by clicking-and-dragging from the start node to intermediate nodes to the final node.  Make sure to check the Parameters for settings related to routing through closed links, turns, not active stops, etc.  Remember that Line Routes are coded through Stop Points, which are connected to Stop Areas, which are connected to Nodes.  The model TAPs are VISUM Stop Areas.  
+  - After editing the line route, switch to select mode (i.e. the arrow) in the Network Editor and select the new line route.
+    - Click on the Items and Time Profile tab and make sure there is a Time Profile (i.e. this tab is populated with run and dwell times).  
+    - Click on the User-defined attributes: Line route and set headways for each time period in seconds.
 
 ### Modifying an existing route
 
