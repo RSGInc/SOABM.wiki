@@ -11,6 +11,5 @@ The SWIM external model, based on the [Oregon statewide integrated model](https:
   - Year (2010)
 
 ## Outputs
-  - Edited externals table for debugging (selectLinks_Report.csv)
   - Trip tables by time-of-day and purpose for debugging (externalOD_ZnZnTdMd.RData)
   - External trip table for assignment (externalOD.omx) 
