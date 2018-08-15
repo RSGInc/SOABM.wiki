@@ -50,7 +50,7 @@ On initial checkout/download, the user will need to:
   - Expand SOABM\dependencies.zip into a directory at the same level as the scenario folder since it will be used by multiple scenarios.
   - Copy the SOABM\Template folder contents to the scenario folder.
   - Copy the SOABMTest\inputs folder to the inputs folder in the new scenario folder.  Or use your own inputs.
-  - Copy the [ODOT VDF](Building-the-ODOT-VDF) to the appropriate location.
+  - Copy the [ODOT VDF](Building-the-ODOT-VDF) to the appropriate location on their machine.
 
 ## File Structure
 The scenario directory should have a file structure as shown below (all paths relative to the installation location):
