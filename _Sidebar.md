@@ -9,7 +9,7 @@
   * [Editing Land Use Data](editing-land-use-data)
   * [[Running the Population Synthesizer]]
   * [[Analyzing Model Outputs]]
-  * [[ODOT VDF]](building-the-odot-vdf)
+  * [ODOT VDF](building-the-odot-vdf)
   * [[Building the ABM Java Program]]
 ### [[Model Outputs]]
   * [VISUM Export Data](Model-Outputs#visum-export-data)
