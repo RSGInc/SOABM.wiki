@@ -5,8 +5,8 @@ The functional form of the equation is shown below. The intersection component i
 
 ![](wiki_images/odot_vdf.jpg)
 
-## Components
-The required network variables for the VDF are calculated in the ```prepVDFData``` function of [SOABM.py]( https://github.com/RSGInc/SOABM/blob/master/template/scripts/SOABM.py).  The function saves the following link attributes used by the custom VDF DLL to the current version file:
+## Implementation
+The required network variables for the VDF are calculated in the ```prepVDFData``` function of [SOABM.py]( https://github.com/RSGInc/SOABM/blob/master/template/scripts/SOABM.py).  The function starts by reading the ```inputs/vdf_lookup_table.csv```, which contains all the parameters for the VDF.  The function then gets all link and node data for the VDF calculation, and then loops through links and calculates all required fields.  The function saves the following user-defined link attributes for the custom VDF DLL to the current version file:
   - vdf_int_fc - intersecting functional class
   - vdf_rl - exclusive right lanes
   - vdf_tl - thru lanes
