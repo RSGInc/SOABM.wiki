@@ -1,6 +1,6 @@
 The SWIM external model, based on the Oregon statewide integrated model, runs select link analysis in the SWIM assignment at each SOABM external station in order to build traversal matrices by mode and time-of-day for the SOABM external flows.  See the SWIM [SL](https://github.com/tlumip/tlumip/wiki/SL) module for more information. 
 
-(Alex to add steps)
+(@Alex add model steps)
 
 ## Inputs: 
   - [SL outputs](https://github.com/tlumip/tlumip/wiki/SL#outputs) from SWIM in a bundled zip file
