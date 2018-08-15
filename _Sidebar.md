@@ -30,7 +30,7 @@
   * [Step 7 - Build Matrices](Model-Steps#step-7--build-trip-demand-matrices)
   * [Step 8 - Assign and Skim](Model-Steps#step-8--create-skims-and-assignments-using-congested-speeds)
   * [Step 9 - Check for Completion](Model-Steps#step-9--check-for-completion)
-### [[Appendix]]
+### Appendix
   * [Methodology for Developing TAZ Boundaries](Model-Development#methodology-for-developing-taz-boundaries)
   * [Methodology for Developing MAZ Boundaries](Model-Development#methodology-for-developing-maz-boundaries)
   * [Methodology for Developing TAPS](Model-Development#methodology-for-developing-taps)
