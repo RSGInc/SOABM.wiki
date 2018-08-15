@@ -138,7 +138,7 @@ A number of initial output files are created before running OR-RAMP. These outpu
 
 ## CVM and External Model
 
-The CVM and SWIM external model both output OMX trip matrices for import into VISUM for eventual assignment on the TAZ network.  The output matrices are listed below.  See [[CVM]] and [[External-Model]] for more information.
+The CVM and SWIM external model both output OMX trip matrices for import into VISUM for eventual assignment on the TAZ network.  The output matrices are listed below.  See [[CVM]] and [External Model](external-model) for more information.
 
 ### CVM Outputs
 
