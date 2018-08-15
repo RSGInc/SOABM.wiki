@@ -4,6 +4,8 @@
 
 The [Oregon Department of Transportation (ODOT)](http://www.oregon.gov/odot/Pages/index.aspx) Southern Oregon Activity-Based Travel Demand Model (ABM) is a new travel demand model for the [Middle Rogue](http://www.mrmpo.org/) and [Rogue Valley](https://www.rvmpo.org/) MPOs. The new modeling system is based on the CT-RAMP family of ABMs and includes the 50,000+ person Grants Pass and 175,000+ person Medford urban areas. 
 
+### Background
+
 Compared to traditional trip-based models, the model system has more detailed and accurate representation of space, time, travel patterns, and significantly more person and context-based explanatory variables. Currently the new model better models non-motorized travel, time-of-day, ride sharing, non-home-based travel, accessibility effects, and provides a flexible household travel survey-like database for custom summaries. The new modeling system was also developed as the eventual framework for exploring new policy issues: new vehicle types and emissions, parking and different pricing scenarios, connected and automated vehicles, vehicle ownership moving to service, light-weight vehicle infrastructure, telecommuting, and others. ODOT sees modeling and information needs headed in this direction, and the new microsimulation-based SOABM is the best tool available.
 
 The new person travel demand model is based on the CT-RAMP (Coordinated Travel Regional Activity-Based Modeling Platform) family of ABMs. The CT-RAMP framework, which is fully described in the model specification, adheres to the following basic principles:
