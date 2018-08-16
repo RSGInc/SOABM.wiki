@@ -4,7 +4,7 @@ The shadow pricing mechanism in CT-RAMP is used to ensure that the results of th
 
 The shadow pricing mechansim in CT-RAMP is controlled by setting the following properties in the orramp.properties file:
 
-# Setting shadow price input files to null will reset prices to 0.  
+#Setting shadow price input files to null will reset prices to 0.  
 #UsualWorkLocationChoice.ShadowPrice.Input.File = /outputs/other/ShadowPricingOutput_work_9.csv
 #UsualSchoolLocationChoice.ShadowPrice.Input.File = /outputs/other/ShadowPricingOutput_school_9.csv
 uwsl.ShadowPricing.Work.MaximumIterations = 10
