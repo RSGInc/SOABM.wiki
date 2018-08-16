@@ -13,6 +13,7 @@
   * [External Model](external-model)
   * [ODOT VDF](building-the-odot-vdf)
   * [[Building the ABM Java Program]]
+  * [[Shadow Pricing Mechanism]]
 ### [[Model Outputs]]
   * [VISUM Export Data](Model-Outputs#visum-export-data)
   * [CVM and External Model](Model-Outputs#cvm-and-external-model)

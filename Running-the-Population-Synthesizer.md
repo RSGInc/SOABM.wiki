@@ -45,6 +45,8 @@ To update the synthetic population for a subset of MAZs without changing the syn
 
 The following table describes the synthetic population household file format that is input to CT-RAMP in the current version of SOABM. The fields marked with an asterisk are not read by the CT-RAMP software, but may be used by other processes to summarize results.
 
+Note that the household file must be sorted by hhid, which should be sequentially numbered from 1 to total number of households.
+
 |Field      | Description                                           |Values                                                                                                                                                                                                                                                                                                                                                            |
 |-----------|-------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 |PUMA*      |PUMA ID of the household                               |800,900                                                                                                                                                                                                                                                                                                                                                           |
@@ -72,6 +74,9 @@ The following table describes the synthetic population household file format tha
 |seed       |Random number seed                                     |                                                                                                                                                                                                                                                                                                                                                                  |
 
 ### Person File Format
+
+Note that the person file must be sorted by hhid, which should be sequentially numbered from 1 to total number of households, and PERID, which is also sequentially numbered from 1 to total number of persons.
+
 
 |Field      | Description                                               |Values                                                                                                                                                                                                                                                                                                                                                                                                               |
 |-----------|-----------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
