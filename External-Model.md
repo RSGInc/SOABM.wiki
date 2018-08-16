@@ -3,13 +3,13 @@ The SWIM external model, based on the [Oregon statewide integrated model](https:
 (@Alex add model steps)
 
 ## Inputs: 
-  - [SL outputs](https://github.com/tlumip/tlumip/wiki/SL#outputs) (select_link_1_2010_outputs.zip)
-  - SWIM to local zone crosswalk (SWIM_JEMnR_TAZ_CW.csv)
-  - SWIM select link file with count data (SelectLinks.csv)
-  - MAZ data (maz_data_export.csv)
-  - Time-of-day periods (cvm/TOD_Periods.csv)
-  - Year (2010)
+  - select_link_1_2010_outputs.zip - [SL outputs](https://github.com/tlumip/tlumip/wiki/SL#outputs) 
+  - SWIM_JEMnR_TAZ_CW.csv - SWIM to local zone crosswalk
+  - SelectLinks.csv - SWIM select link file with count data appended
+  - maz_data_export.csv - MAZ data export by VISUM for CT-RAMP
+  - TOD_Periods.csv - CVM Time-of-day periods
+  - 2010 - Year
 
 ## Outputs
-  - Trip tables by time-of-day and purpose for debugging (externalOD_ZnZnTdMd.RData)
-  - External trip table for assignment (externalOD.omx) 
+  - externalOD_ZnZnTdMd.RData - Trip tables by time-of-day and purpose for debugging
+  - externalOD.omx - External trip table for assignment
