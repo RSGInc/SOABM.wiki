@@ -15,7 +15,7 @@ uwsl.ShadowPricing.School.MaximumIterations = 10
 
 uwsl.ShadowPricing.OutputFile = /outputs/other/ShadowPricingOutput.csv
 
-As the comment explains, uncommenting the UsualWorkLocationChoice.ShadowPrice.Input.File line (or the similar line for the school file) will make the code start the shadow pricing process from the adjustments listed in the input file. These input files are created by the shadow pricing process. Currently, these lines are commented out, which causes the code to start from scratch in every iteration with no adjustments. The MaximimumIterations setting controls the number of iterations that shadow pricing will run before stopping. Currently the implementation runs 10 iterations of pricing for every feedback loop.
+As the comment explains, uncommenting the UsualWorkLocationChoice.ShadowPrice.Input.File line (or the similar line for the school file) will make the code start the shadow pricing process from the adjustments listed in the input file. These input files are created by the shadow pricing process. The code allows for a separate file for work versus school shadow price inputs, but they can both use the same file if desired, which is the same as the OutputFile settings points to. Currently, these lines are commented out, which causes the code to start from scratch in every iteration with no adjustments. The MaximimumIterations setting controls the number of iterations that shadow pricing will run before stopping. Currently the implementation runs 10 iterations of pricing for every feedback loop.
 
 We recommend leaving these settings as-is for all model applications, unless testing demonstrates that they should be changed without compromising model goodness-of-fit to employment and enrollment data. 
 
