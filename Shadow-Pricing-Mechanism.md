@@ -6,9 +6,13 @@ The shadow pricing mechansim in CT-RAMP is controlled by setting the following p
 
 #Setting shadow price input files to null will reset prices to 0.  
 #UsualWorkLocationChoice.ShadowPrice.Input.File = /outputs/other/ShadowPricingOutput_work_9.csv
+
 #UsualSchoolLocationChoice.ShadowPrice.Input.File = /outputs/other/ShadowPricingOutput_school_9.csv
+
 uwsl.ShadowPricing.Work.MaximumIterations = 10
+
 uwsl.ShadowPricing.School.MaximumIterations = 10
+
 uwsl.ShadowPricing.OutputFile = /outputs/other/ShadowPricingOutput.csv
 
 As the comment explains, uncommenting the UsualWorkLocationChoice.ShadowPrice.Input.File line (or the similar line for the school file) will make the code start the shadow pricing process from the adjustments listed in the input file. These input files are created by the shadow pricing process. Currently, these lines are commented out, which causes the code to start from scratch in every iteration with no adjustments. The MaximimumIterations setting controls the number of iterations that shadow pricing will run before stopping. Currently the implementation runs 10 iterations of pricing for every feedback loop.
