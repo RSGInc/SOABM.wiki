@@ -35,6 +35,8 @@ The required network variables for the VDF are calculated in the ```prepVDFData`
   - Set the solution configuration to "Release" and the platform to "x64"
   - Go to Build + Rebuild Solution
   - The output VisumVDF_ODOTVDFx64.dll DLL should be in x64/release folder
+
+## Runtime Setup
   - Copy the DLL to the VISUM project directories user defined DLLs folder:
 ```    
 C:\Users\<me>\AppData\Roaming\PTV Vision\PTV Visum 16\UserVDF-DLLs
