@@ -21,7 +21,7 @@ The model is configured to run on Windows, and uses VISUM, Python, Java, R, and 
 
 ## Model Setup
 
-First, download the model program files. The model program files are stored on github. The first step is to clone the github repository [SOABM](https://github.com/RSGInc/SOABM) to the machine that they want to run the model on.
+First, download the model program files. The model program files are stored on github. The first step is to clone the github repository [SOABM](https://github.com/RSGInc/SOABM) to the machine that the model is going to be run.
 In order to do this, the user must have [`git-lfs`](https://git-lfs.github.com) installed first. 
 
 ```
@@ -29,7 +29,7 @@ In order to do this, the user must have [`git-lfs`](https://git-lfs.github.com) 
 git clone https://username:password@github.com/rsginc/SOABM
 
 ```
-In the SOABM directory, there should be a ~625MB dependencies.zip file. This zipped folder has all of the required programs to run the model (Java and Python) other than VISUM. If this file does not exist or is smaller than 600MB, git lfs is probably not working correctly on your machine. 
+In the SOABM directory, a ~625MB dependencies.zip will be downloaded if the SOABM repository was cloned correctly. This zipped folder has all of the required programs to run the model (Java, Python, and R) other than VISUM. If this file does not exist or is smaller than 600MB, git lfs is probably not working correctly on your machine. 
 If this is the case, you can directly download [`dependencies.zip`](https://brokenlink) into the SOABM folder.
 
 In addition to the dependencies.zip file, the SOABM repository contains a template folder with a number of subdirectories, as shown in [Template Model Directory](#template-model-directory).  In addition, the template model directory contains the [RunModel.bat file](https://github.com/RSGInc/SOABM/blob/master/template/RunModel.bat) that is used to launch a full model run.  Some of the subdirectories are empty, and will get populated as the model runs. Other subdirectories have files in them that are used by the model. SOABM also includes a source subdirectory, which contains Java source code for the CT-RAMP model and the volume-delay function used in the model. The source files are not required for running the model; only the dependencies.zip file and the template directory from the SOABM directory are required.
