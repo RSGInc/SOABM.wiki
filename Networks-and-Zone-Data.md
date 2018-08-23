@@ -85,11 +85,11 @@ The version file uses the following VISUM network objects:
 | Name                 | Description                                                                                                                                             |
 |----------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|
 | NO                   | VISUM zone number                                                                                                                                       |
-| SEQMAZ               | MAZ number for CT-RAMP.  From 1 to N (number of MAZs).  This field is calculated by the procedures.                                                     |
+| SEQMAZ               | MAZ number for CT-RAMP.  From 1 to N (number of MAZs).  This field is calculated by the model procedures.                                                     |
 | TAZ                  | TAZ number for CT-RAMP                                                                                                                                  |
-| COUNTY               | County, which is read by   CT-RAMP                                                                                                                      |
-| DISTNAME             | District name, which is read   by CT-RAMP                                                                                                               |
-| DISTID               | District ID, which is read   by CT-RAMP                                                                                                                                                                                                  |
+| COUNTY               | County, which is read by CT-RAMP                                                                                                                      |
+| DISTNAME             | District name, which is read by CT-RAMP                                                                                                               |
+| DISTID               | District ID, which is read by CT-RAMP                                                                                                                                                                                                  |
 |                      | 1=CENTRAL                                                                                                                                                                                                   |
 |                      | 2=GrantsPass                                                                                                                                                                                           |
 |                      | 3=NORTHEAST                                                                                                                                                                                               |
@@ -97,8 +97,8 @@ The version file uses the following VISUM network objects:
 |                      | 5=OtherJackson                                                                                                                                                                                              |
 |                      | 6=OtherJosephine                                                                                                                                                                                                   |
 |                      | 7=SOUTH                                                                                                                                                                                                        |
-| EMP_CONSTR           | Construction employment                                                                                                                                 |
-| EMP_WHOLE            | Wholesale Trade employment                                                                                                                              |
+| EMP_CONSTR           | Construction employment (NAICS 23)                                                                                                                                |
+| EMP_WHOLE            | Wholesale Trade employment (NAICS 42)                                                                                                                               |
 | EMP_RETAIL           | Retail Trade employment                                                                                                                                 |
 | EMP_SPORT            | Sporting Goods, Hobby, Musical   Instruments and Book stores employment                                                                                 |
 | EMP_ACCFD            | Accommodation and Food   Services employment                                                                                                            |
