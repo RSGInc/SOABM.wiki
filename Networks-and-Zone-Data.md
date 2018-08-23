@@ -99,29 +99,29 @@ The version file uses the following VISUM network objects:
 |                      | 7=SOUTH                                                                                                                                                                                                        |
 | EMP_CONSTR           | Construction employment (NAICS 23)                                                                                                                                |
 | EMP_WHOLE            | Wholesale Trade employment (NAICS 42)                                                                                                                               |
-| EMP_RETAIL           | Retail Trade employment                                                                                                                                 |
-| EMP_SPORT            | Sporting Goods, Hobby, Musical   Instruments and Book stores employment                                                                                 |
-| EMP_ACCFD            | Accommodation and Food   Services employment                                                                                                            |
-| EMP_AGR              | Agriculture, Forestry, Fishing   and Hunting employment                                                                                                 |
-| EMP_MIN              | Mining, Quarrying, and Oil and   Gas Extraction employment                                                                                              |
-| EMP_UTIL             | Utilities employment                                                                                                                                    |
-| EMP_FOOD             | Food Manufacturing employment                                                                                                                           |
-| EMP_WOOD             | Wood Product Manufacturing   employment                                                                                                                 |
-| EMP_METAL            | Primary Metal Manufacturing   employment                                                                                                                |
-| EMP_TRANS            | Transportation employment                                                                                                                               |
-| EMP_POSTAL           | Postal Service employment                                                                                                                               |
-| EMP_INFO             | Information employment                                                                                                                                  |
-| EMP_FINANC           | Finance and Insurance   employment                                                                                                                      |
-| EMP_REALES           | Real Estate and Rental and   Leasing employment                                                                                                         |
-| EMP_PROF             | Professional, Scientific, and   Technical Services employment                                                                                           |
-| EMP_MGMT             | Management of Companies and   Enterprises employment                                                                                                    |
-| EMP_ADMIN            | Administrative and Support and   Waste Management employment                                                                                            |
-| EMP_EDUC             | Educational Services   employment                                                                                                                       |
-| EMP_HEALTH           | Health Care and Social   Assistance employment                                                                                                          |
-| EMP_ARTS             | Arts, Entertainment, and   Recreation employment                                                                                                        |
-| EMP_OTHER            | Other Services (except Public   Administration) Religious employment                                                                                    |
-| EMP_PUBADM           | Public Administration   employment                                                                                                                      |
-| EMP_TOTAL            | Total employment                                                                                                                                        |
+| EMP_RETAIL           | Retail Trade employment (NAICS 44)                                                                                                                                  |
+| EMP_SPORT            | Sporting Goods, Hobby, Musical   Instruments and Book stores employment  (NAICS 45)                                                                               |
+| EMP_ACCFD            | Accommodation and Food   Services employment (NAICS 72)                                                                                                           |
+| EMP_AGR              | Agriculture, Forestry, Fishing   and Hunting employment (NAICS 11)                                                                                                |
+| EMP_MIN              | Mining, Quarrying, and Oil and   Gas Extraction employment (NAICS 21)                                                                                             |
+| EMP_UTIL             | Utilities employment (NAICS 22)                                                                                                                                   |
+| EMP_FOOD             | Food Manufacturing employment (NAICS 31)                                                                                                                          |
+| EMP_WOOD             | Wood Product Manufacturing employment (NAICS 32)                                                                                                                |
+| EMP_METAL            | Primary Metal Manufacturing employment (NAICS 33)                                                                                                               |
+| EMP_TRANS            | Transportation employment (NAICS 48)                                                                                                                              |
+| EMP_POSTAL           | Postal Service employment (NAICS 49)                                                                                                                              |
+| EMP_INFO             | Information employment (NAICS 51)                                                                                                                                 |
+| EMP_FINANC           | Finance and Insurance employment (NAICS 52)                                                                                                                     |
+| EMP_REALES           | Real Estate and Rental and Leasing employment (NAICS 53)                                                                                                        |
+| EMP_PROF             | Professional, Scientific, and Technical Services employment (NAICS 54)                                                                                          |
+| EMP_MGMT             | Management of Companies and Enterprises employment (NAICS 55)                                                                                                   |
+| EMP_ADMIN            | Administrative and Support and Waste Management employment (NAICS 56)                                                                                           |
+| EMP_EDUC             | Educational Services employment (NAICS 61)                                                                                                                       |
+| EMP_HEALTH           | Health Care and Social Assistance employment (NAICS 62)                                                                                                         |
+| EMP_ARTS             | Arts, Entertainment, and Recreation employment (NAICS 71)                                                                                                       |
+| EMP_OTHER            | Other Services (except Public Administration) Religious employment (NAICS 81)                                                                                   |
+| EMP_PUBADM           | Public Administration employment (NAICS 92)                                                                                                                      |
+| EMP_TOTAL            | Total employment (a total of the 24 employment categories above)                                                                                                                                        |
 | ENROLLK_8            | Grade School K-8 enrollment                                                                                                                             |
 | ENROLL9_12           | Grade School 9-12 enrollment                                                                                                                            |
 | ENROLLCOLL           | Major College enrollment                                                                                                                                |
