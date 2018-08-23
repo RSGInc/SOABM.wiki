@@ -32,11 +32,11 @@ git clone https://username:password@github.com/rsginc/SOABM
 In the SOABM directory, a ~625MB dependencies.zip will be downloaded if the SOABM repository was cloned correctly. This zipped folder has all of the required programs to run the model (Java, Python, and R) other than VISUM. If this file does not exist or is smaller than 600MB, git lfs is probably not working correctly on your machine. 
 If this is the case, you can directly download [`dependencies.zip`](https://brokenlink) into the SOABM folder.
 
-In addition to the dependencies.zip file, the SOABM repository contains a template folder with a number of subdirectories, as shown in [Template Model Directory](#template-model-directory).  In addition, the template model directory contains the [RunModel.bat file](https://github.com/RSGInc/SOABM/blob/master/template/RunModel.bat) that is used to launch a full model run.  Some of the subdirectories are empty, and will get populated as the model runs. Other subdirectories have files in them that are used by the model. SOABM also includes a source subdirectory, which contains Java source code for the CT-RAMP model and the volume-delay function used in the model. The source files are not required for running the model; only the dependencies.zip file and the template directory from the SOABM directory are required.
+In addition to the dependencies.zip file, the SOABM repository contains a template folder with a number of subdirectories, as shown in [Template Model Directory](#template-model-directory).  The template model directory contains the [RunModel.bat file](https://github.com/RSGInc/SOABM/blob/master/template/RunModel.bat) that is used to launch a full model run.  Some of the subdirectories are empty, and will get populated as the model runs. Other subdirectories have files in them that are used by the model. SOABM also includes a source subdirectory, which contains Java source code for the CT-RAMP model and the volume-delay function used in the model. The source files are not required for running the model; only the dependencies.zip file and the template directory from the SOABM directory are required.
 
-Next, download the SOABMTest repository from [`here`](https://brokenlink) or from [`github`](https://github.com/RSGInc/SOABMTest). The SOABMTest directory has all base-year inputs for the model (synthetic population, a VISUM version file, and other inputs).
+Next, download the SOABMTest repository from [`here`](https://brokenlink) or from [`github`](https://github.com/RSGInc/SOABMTest). The SOABMTest directory has all base-year inputs for the model (synthetic population, a VISUM version file, and other inputs), and can serve as a demo SOABM scenario to build off of.
 
-The github repository uses [`git-lfs`](https://git-lfs.github.com) as well.
+The SOABMTest github repository uses [`git-lfs`](https://git-lfs.github.com) as well.
 
 ```
 # with git-lfs installed, type:
@@ -49,8 +49,8 @@ On initial checkout/download, the user will need to:
   - Create a scenario folder with a scenario specific name, such as "NoBuild2040" 
   - Expand SOABM\dependencies.zip into a directory at the same level as the scenario folder since it will be used by multiple scenarios.
   - Copy the SOABM\Template folder contents to the scenario folder.
-  - Copy the SOABMTest\inputs folder to the inputs folder in the new scenario folder.  Or use your own inputs.
-  - Copy the [ODOT VDF](Building-the-ODOT-VDF) to the user-defined DLL folder. The DLL is also copied by the RunModel.bat file to the AppData/Roaming directory of the current Windows session.
+  - Copy the SOABMTest\inputs folder to the inputs folder in the new scenario folder.  Or use your own inputs, such as the inputs for a "NoBuild2040".
+  - Ensure that the [ODOT VDF](Building-the-ODOT-VDF) files get copied to the user-defined DLL folder. Note that the DLL is copied by the RunModel.bat file to the AppData/Roaming directory of the current Windows session, so the user shouldn't need to copy anything by hand for this step.  The user just needs to be aware that this is a critical step that must occur, and if the model produces assignments that run too long or don't make sense, it might be due to this step not properly copying the VDF files.
 
 ## File Structure
 The scenario directory should have a file structure as shown below (all paths relative to the installation location):
