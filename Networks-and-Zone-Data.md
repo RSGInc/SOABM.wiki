@@ -142,7 +142,7 @@ The version file uses the following VISUM network objects:
 |                      | 4 - Only trips with destinations in this MAZ may park here, parking   charges do not apply (outside downtown, free parking)                             |
 | HSTALLSOTH           | Number of stalls allowing hourly parking for trips with destinations in other MAZs                                                                      |
 | HSTALLSSAM           | Number of stalls allowing hourly parking for trips with destinations in the same MAZ                                                                    |
-| HPARKCOST            | Average cost of parking for one hour in hourly stalls in this MAZ, dollars                                                                              |
+| HPARKCOST            | Average cost of parking for one hour in hourly stalls in this MAZ, $2010 dollars                                                                              |
 | NUMFREEHRS           | Number of hours of free parking allowed before parking charges begin in hourly stalls                                                                   |
 | DSTALLSOTH           | Stalls allowing daily parking   for trips with destinations in other MAZs                                                                               |
 | DSTALLSSAM           | Stalls allowing daily parking   for trips with destinations in the same MAZ                                                                             |
