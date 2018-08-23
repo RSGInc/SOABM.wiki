@@ -134,7 +134,7 @@ The version file uses the following VISUM network objects:
 | HCH_DIST             | High school district                                                                                                                                    |
 | SCHDIST_NA           | School district name                                                                                                                                    |
 | SCHDIST              | School district code                                                                                                                                    |
-| HOTELRMTOT           | Total number of hotel rooms (not currently used, would be used by a visitor model if added).                                                                                                                            |
+| HOTELRMTOT           | Total number of hotel rooms (not currently used, a placeholder field for a potential visitor model).                                                                                                                            |
 | PARKAREA             | Parking model code:                                                                                                                                     |
 |                      | 1 - Trips with destinations in this MAZ may choose to park in a different   MAZ, parking charges apply (downtown)                                       |
 |                      | 2 - Trips with destinations in parkarea 1 may choose to park in this MAZ,   parking charges might apply (1/4 mile buffer around downtown)               |
