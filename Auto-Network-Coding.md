@@ -4,7 +4,7 @@ Editing networks requires an understanding of the model inputs as described on t
 
 Typically network editing involves adding, deleting, or modifying nodes and links. Whenever you add, delete, or modify a link, you need to make sure that all of the required values in the [Link Attributes](Networks-and-Zone-Data#link-attributes) table are populated.
 
-Unlike a traditional trip-based model, which has one zone system, the SOABM has three zone systems. Since VISUMís network data model only supports one zone system for skimming and assignment, the VISUM Zones need to be changed on-the-fly from TAZs to MAZs or TAPs. This means that each version file created during the model run may have a different set of zones and connectors depending on the purpose. Thus, it is important to always start with the input master version file when making editing since it contains all three zone systems. The VISUM Zones are TAZs, the VISUM MainZones are MAZs, and the VISUM StopAreas are TAPs.
+Unlike a traditional trip-based model, which has one zone system, the SOABM has three zone systems. Since VISUM‚Äôs network data model only supports one zone system for skimming and assignment, the VISUM Zones need to be changed on-the-fly from TAZs to MAZs or TAPs. This means that each version file created during the model run may have a different set of zones and connectors depending on the purpose. Thus, it is important to always start with the input master version file when making editing since it contains all three zone systems. The VISUM Zones are TAZs, the VISUM MainZones are MAZs, and the VISUM StopAreas are TAPs.
 
 The SOABM model network is based off a NAVTEQ network that includes local and in some locations even private roads. Given the overall scale of the model, all manual network coding performed for all roadways and intersections containing at least a collector classification street.
 
@@ -27,7 +27,7 @@ The following section describes how to code various aspects of the auto network.
 
 ### Median Type
 
-ìMEDIANî should be populated with an integer between 0 and 3, indicating the following treatments:
+‚ÄúMEDIAN‚Äù should be populated with an integer between 0 and 3, indicating the following treatments:
  	- 0 = No Median
  	- 1 = Raised Median (Jersey Barrier, curb, or raised pavement area)
  	- 2 = Striped Median (Hatched painted median shadow, etc.)
@@ -39,7 +39,7 @@ Examples of each of the four median treatments are shown below.
 
 ### Auxiliary Lanes
 
-ìAUX_LANESî should be populated with an integer representing the number of auxiliary lanes along a freeway segment. Note that the auxiliary lanes should not be included in the Visum ìLanesî attribute, but only in the ìAUX_LANESî attribute. An example of a freeway auxiliary lane is shown below. Note that there are no auxiliary lanes in the base-year SOABM auto network.
+‚ÄúAUX_LANES‚Äù should be populated with an integer representing the number of auxiliary lanes along a freeway segment. Note that the auxiliary lanes should not be included in the Visum ‚ÄúLanes‚Äù attribute, but only in the ‚ÄúAUX_LANES‚Äù attribute. An example of a freeway auxiliary lane is shown below. Note that there are no auxiliary lanes in the base-year SOABM auto network.
 
 ![](wiki_images/auxlane.jpg)
 
@@ -55,7 +55,7 @@ In addition, some intersections require special attention due to separated throu
 
 ### Intersection Control Type
 
-Intersection control type can be identified from base-year Google Earth aerial imagery or based on traffic engineering judgment for future facilities. The following types of intersection control are coded on the Visum node ìControlTypeî attribute:
+Intersection control type can be identified from base-year Google Earth aerial imagery or based on traffic engineering judgment for future facilities. The following types of intersection control are coded on the Visum node ‚ÄúControlType‚Äù attribute:
 
  - Signalized
  - All-way stop
@@ -72,7 +72,7 @@ The figure below shows examples of each type of control used in the SOABM networ
 
 ### Direction of Stopped Movement
 
-For all two-way stop controlled or two-way yield controlled intersections, the free flow movement must be coded to correctly represent the correct traffic control condition. The free flow direction is coded using the ìMajor Flow Manuallyî tool in the Visum Junction Editor. The figure below shows how to use the ìMajor Flow Manuallyî too to code the free-flow movement correctly at a two-way stop controlled intersection.
+For all two-way stop controlled or two-way yield controlled intersections, the free flow movement must be coded to correctly represent the correct traffic control condition. The free flow direction is coded using the ‚ÄúMajor Flow Manually‚Äù tool in the Visum Junction Editor. The figure below shows how to use the ‚ÄúMajor Flow Manually‚Äù too to code the free-flow movement correctly at a two-way stop controlled intersection.
 
 ![](wiki_images/freeFlowDirectionCoding.jpg)
 
@@ -87,11 +87,11 @@ Signalized intersections require additional network detail, including auxiliary 
 In additional to auxiliary lanes, the SOABM model requires all signalized intersections to have the correct allowed movements. The allowed movements for a specific lane can be visualized for editing with the following steps:
 
 1.	Open junction editor for the target intersection (node)
-2.	Click on the ìGeometryî tab of the junction editor viewer (this typically opens in a separate view from the junction editor itself)
-3.	Click on the ìLane turnsî tab within the junction editor window (see figure below)
-4.	Click on the ìMark legî button (the pink square) on the approach leg where you wish to edit
-5.	Visualize the allowed movements for a specific lane by clicking on the ìMark movementî button (white box, turns yellow when active for editing)
-6.	Use the ìxî button to close and the ì+î button to open an allowed movement. 
+2.	Click on the ‚ÄúGeometry‚Äù tab of the junction editor viewer (this typically opens in a separate view from the junction editor itself)
+3.	Click on the ‚ÄúLane turns‚Äù tab within the junction editor window (see figure below)
+4.	Click on the ‚ÄúMark leg‚Äù button (the pink square) on the approach leg where you wish to edit
+5.	Visualize the allowed movements for a specific lane by clicking on the ‚ÄúMark movement‚Äù button (white box, turns yellow when active for editing)
+6.	Use the ‚Äúx‚Äù button to close and the ‚Äú+‚Äù button to open an allowed movement. 
 
 All movements are allowed by default when they do not conflict with another allowed movement on their approach leg. A dashed line represents a closed movement, and a solid line represents an open movement. When opening and closing allowed movements, be cautious of which buttons are associated with each movement. Zoom in on the movements for better visualization. Note that by default the network should be set to close U-turns when editing. 
 
@@ -99,17 +99,17 @@ All movements are allowed by default when they do not conflict with another allo
 
 ### Main Nodes
 
-In several locations throughout the SOABM network, links are separated by direction at intersections. This situation typically occurs on major arterials with raised medians. In these locations, the Visum ìMain Nodeî network elements are used to consolidate the signalized intersections to the appropriate movements required for the VDF functions. The figure below shows an example of how to apply a main node to an intersection with links separated by direction of traffic flow.
+In several locations throughout the SOABM network, links are separated by direction at intersections. This situation typically occurs on major arterials with raised medians. In these locations, the Visum ‚ÄúMain Node‚Äù network elements are used to consolidate the signalized intersections to the appropriate movements required for the VDF functions. The figure below shows an example of how to apply a main node to an intersection with links separated by direction of traffic flow.
 
 ![](wiki_images/mainNodesEx.jpg)
 
-Overall, Main Node coding should follow the same guidelines as outlined for regular node intersections, using the Visum ìControlTypeî attribute to indicated signalized intersections, and adding turn lanes and modifying movements in the Main Node junction editor. However, Main Nodes do have added complexity. Some key editing guidelines include:
+Overall, Main Node coding should follow the same guidelines as outlined for regular node intersections, using the Visum ‚ÄúControlType‚Äù attribute to indicated signalized intersections, and adding turn lanes and modifying movements in the Main Node junction editor. However, Main Nodes do have added complexity. Some key editing guidelines include:
  
  - Only include nodes directly associated with intersection movements within the Main Node boundary. Any nodes that simply split links will prevent correct movement editing.
- - Make sure that the control type is set to ìunknownî for all nodes within the Main Node boundary. Only the Main Node is assigned the field control type (Signalized, Two-way Stop, etc.)
+ - Make sure that the control type is set to ‚Äúunknown‚Äù for all nodes within the Main Node boundary. Only the Main Node is assigned the field control type (Signalized, Two-way Stop, etc.)
  - U-turn movement are typically allowed by default for a main node on all approaches with multiple links. Unless the intersection allows for U-turns in real life, these allowed movements should be closed.
 
-More detail on ìMain Nodeî editing can be found in Section 15.20 (pages 1208 ñ 1231) of the PTV Visum 16 ñ Manual. 
+More detail on ‚ÄúMain Node‚Äù editing can be found in Section 15.20 (pages 1208 ‚Äì 1231) of the PTV Visum 16 ‚Äì Manual. 
 
 
 ## Checking your edits
@@ -117,7 +117,7 @@ More detail on ìMain Nodeî editing can be found in Section 15.20 (pages 1208 ñ 1
 After editing the auto or non-motorized network, it is a good idea to check network connectivity. To do so, run the following steps:
 
 1. Go to Calculate + Network Check
-2. Unclick all the procedure except for Check network consistency between ìAll zonesî for each transport system edited
+2. Unclick all the procedure except for Check network consistency between ‚ÄúAll zones‚Äù for each transport system edited
 3. Run the procedure
 4. Click the ! to review the errors (i.e. OD pairs that are not connected)
 5. Close Calculate + Network Check
