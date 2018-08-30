@@ -124,9 +124,9 @@ The version file uses the following VISUM network objects:
 | EMP_TOTAL            | Total employment (a total of the 24 employment categories above)                                                                                                                                        |
 | ENROLLK_8            | Grade School K-8 enrollment                                                                                                                             |
 | ENROLL9_12           | Grade School 9-12 enrollment                                                                                                                            |
-| ENROLLCOLL           | Major College enrollment                                                                                                                                |
-| ENROLLCOOT           | Other College enrollment                                                                                                                                |
-| ENROLLADSC           | Adult School enrollment                                                                                                                                 |
+| ENROLLCOLL           | Major College enrollment (example SOU, attracts younger students)                                                                                                                               |
+| ENROLLCOOT           | Other College enrollment (Community College, attracts older students)                                                                                                                               |
+| ENROLLADSC           | Adult School enrollment  (Trade School, attracts older students)                                                                                                                               |
 | universitySqFtClass  | Major university square   footage classrooms, which is export for use by the major university student   tour destination choice model                   |
 | universitySqFtOffice | Major university square   footage office, which is export for use by the major university student tour   destination choice model                       |
 | universitySqFtRec    | Major university square   footage recreation, which is export for use by the major university student   tour destination choice model                   |
