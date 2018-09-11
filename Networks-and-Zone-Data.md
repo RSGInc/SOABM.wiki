@@ -2,7 +2,7 @@
 
 The primary input for a scenario is the SOABM.ver VISUM master version file.  This file contains the multiple zone systems, all zonal attributes, the highway network, and the transit network.  Note that all dollar inputs are in $2010. 
 The version file uses the following VISUM network objects:
-1. Nodes – network nodes, with no required attributes.
+1. Nodes – network nodes, with the attributes required in [Node Attributes](Networks-and-Zone-Data#node-attributes).
 2. Links – network links, with the attributes required in [Link Attributes](Networks-and-Zone-Data#link-attributes).  
 3. Turns – network turns, with no required attributes except for TSysSet=empty for prohibited turns.
 4. Zones – TAZS, with the attributes required in [TAZ (ZONE) Attributes](Networks-and-Zone-Data#taz-zone-attributes).  TAZs in SOABM are only for use auto skims and assignment and therefore do not contain land use data.  External TAZs are numbered 1-99 and internal TAZs are 100+.  Note that MAZ's are smaller than TAZs, but are stored in Main Zones instead of zones because MAZs don't require connectors, and TAZs do.
