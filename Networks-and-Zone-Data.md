@@ -26,11 +26,14 @@ The version file uses the following VISUM network objects:
 | ToNodeNo          | To node                                                                                                                                                                                                        |
 | TypeNo            | Link type.  VISUM uses TypeNo to index into the VDF lookup grid in the procedures settings.  During the VDF data prep step, the TypeNo is set equal to the PlanNo (facility type) since there is a separate VDF configuration by facility type.  Therefore, this field is updated by the ABM process and should not be set by the user. Each VDF configuration makes use of the one custom [ODOT VDF](Building-the-ODOT-VDF) DLL.                                                                                                                                            |
 | TSysSet           | Allowed transport systems (i.e. modes) (see [TRANSPORT SYSTEMS](Networks-and-Zone-Data#TRANSPORT-SYSTEMS) for definition):                                                                                                                                                                      |
-|                   | SOV, SOVToll                                                                                                                                                                                                   |
-|                   | HOV2, HOV2Toll                                                                                                                                                                                                 |
-|                   | HOV3, HOV3Toll                                                                                                                                                                                                 |
-|                   | Truck, TruckToll                                                                                                                                                                                               |
-|                   | Bike                                                                                                                                                                                                           |
+|                   | SOV
+|                   | SOVToll                                                                                                                                                                                                 
+|                   | HOV2
+|                   | HOV2Toll                   
+|                   | HOV3
+|                   | HOV3Toll                                                                                                                                                                                                 |                   | Truck
+|                   | TruckToll                                                                                                                                                                                               
+|                   | Bike 
 |                   | Walk                                                                                                                                                                                                           |
 | Length            | Link length in miles                                                                                                                                                                                           |
 | V0PrT             | Free flow speed                                                                                                                                                                                                |
