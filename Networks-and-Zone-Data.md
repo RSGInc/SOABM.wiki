@@ -26,15 +26,15 @@ The version file uses the following VISUM network objects:
 | ToNodeNo          | To node                                                                                                                                                                                                        |
 | TypeNo            | Link type.  VISUM uses TypeNo to index into the VDF lookup grid in the procedures settings.  During the VDF data prep step, the TypeNo is set equal to the PlanNo (facility type) since there is a separate VDF configuration by facility type.  Therefore, this field is updated by the ABM process and should not be set by the user. Each VDF configuration makes use of the one custom [ODOT VDF](Building-the-ODOT-VDF) DLL.                                                                                                                                            |
 | TSysSet           | Allowed transport systems (i.e. modes) (see [TRANSPORT SYSTEMS](Networks-and-Zone-Data#TRANSPORT-SYSTEMS) for definition):                                                                                                                                                                      |
-|                   | SOV
-|                   | SOVToll                                                                                                                                                                                                 
-|                   | HOV2
-|                   | HOV2Toll                   
-|                   | HOV3
-|                   | HOV3Toll                                                                                                                                                                                                 |                   | Truck
-|                   | TruckToll                                                                                                                                                                                               
-|                   | Bike 
-|                   | Walk                                                                                                                                                                                                           |
+|                   | SOV         = Single-occupant non-toll vehicle
+|                   | SOVToll     = Single-occupant toll vehicle                                                                                                                                                                                              
+|                   | HOV2        = High-occupant 2 person non-toll vehicle 
+|                   | HOV2Toll    = High-occupant 2 person toll vehicle                 
+|                   | HOV3        = High-occupant 3+ person non-toll vehicle
+|                   | HOV3Toll    = High-occupant 3+ person toll vehicle                                                                                                                                                                                              |                   | Truck       = Truck non-toll vehicle 
+|                   | TruckToll   = Truck toll vehicle                                                                                                                                                                                             
+|                   | Bike        = Bike mode allowed 
+|                   | Walk        = Walk mode allowed                                                                                                                                                                                                     |
 | Length            | Link length in miles                                                                                                                                                                                           |
 | V0PrT             | Free flow speed                                                                                                                                                                                                |
 | PlanNo            | Facility type                                                                                                                                                                                                  |
@@ -59,24 +59,6 @@ The version file uses the following VISUM network objects:
 | FFSPEED           | Used to store and get V0PrT since V0PrT is overwritten by the initial TomTom speed skimming procedures. Does not need to be coded by user as it is updated during the model run.                                                                                                     |
 | Speed[Day]        | TomTom historic speed data. Does not need to be coded by user.                                                                                                                                                                                     |
 | AddVal1,2,3       | Used for internal calculations. Does not need to be coded by user.            
-
-
-
-
-### Transport Systems
-
-| Mode                 | Description
-|----------------------|----------------------------------------------------------------------------------------------------------------------------------|
-| SOV                  | Single-occupant non-toll vehicle                                                                                                 | 
-| SOVToll              | Single-occupant toll vehicle                                                                                                     |
-| HOV2                 | High-occupant 2 person non-toll vehicle                                                                                          |
-| HOV2Toll             | High-occupant 2 person toll vehicle                                                                                              |
-| HOV3                 | High-occupant 3+ person non-toll vehicle                                                                                         |
-| HOV3Toll             | High-occupant 3+ person toll vehicle                                                                                             |
-| Truck                | Truck non-toll vehicle                                                                                                           |
-| TruckToll            | Truck toll vehicle                                                                                                               |
-| Bike                 | Bike mode allowed                                                                                                                |
-| Walk                 | Walk mode allowed                                                                                                                |
 
 ### TAZ (ZONE) Attributes
 
