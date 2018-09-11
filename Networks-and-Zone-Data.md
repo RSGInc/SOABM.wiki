@@ -122,8 +122,7 @@ The version file uses the following VISUM network objects:
 | SCHDIST              | School district code. Not used by model but can be useful for tracking\mapping.                                                                                                                                    |
 | HOTELRMTOT           | Total number of hotel rooms (not currently used, a placeholder field for a potential visitor model).                                                                                                                            |
 | PARKAREA             | Parking model code:                                                                                                                                     |
-|                      | 0 - Unconstrained parking
-|
+|                      | 0 - Unconstrained parking |
 |                      | 1 - Trips with destinations in this MAZ may choose to park in a different   MAZ, parking charges apply (downtown)       |
 |                      | 2 - Trips with destinations in parkarea 1 may choose to park in this MAZ,   parking charges might apply (1/4 mile buffer around downtown)               |
 |                      | 3 - Only trips with destinations in this MAZ may park here, parking   charges apply (outside downtown paid parking, only show cost no capacity   issue) 
