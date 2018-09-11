@@ -45,7 +45,7 @@ The version file uses the following VISUM network objects:
 | Toll_PrTSys(DSEG) | Toll for each demand segment in $2010 dollars.                                                                                                                                          |
 | NumLanes          | Number of lanes.                                                                                                                                                       |
 | AUX_LANES         | Number of auxiliary lanes on freeways.                                                                                                                                                                                     |
-| MEDIAN            | Type of median, to be coded by user. Median is used in the link capacity calculation.
+| MEDIAN            | Type of median, to be coded by user. Median is used in the link capacity calculation [ODOT VDF](building-the-odot-vdf).
 |                   | 0 = No-Median/Outside the TAZ boundaries                                                                                                                                                                     |
 |                   | 1 = Raised Median                                                                                                                                                                                              |
 |                   | 2 = Striped Median                                                                                                                                                                                             |
