@@ -4,7 +4,7 @@ The primary input for a scenario is the SOABM.ver VISUM master version file.  Th
 The version file uses the following VISUM network objects:
 1. Nodes – regular network nodes, with the attributes required in [Node Attributes](Networks-and-Zone-Data#node-attributes).
 2. Main Nodes - network nodes representing intersections at arterials coded as one-way streets. See [Auto Network Coding](auto-network-coding) for details.
-3. Links – network links, with the attributes required in [Link Attributes](Networks-and-Zone-Data#link-attributes).  
+3. Links – network links, with the attributes required in [Link Attributes](Networks-and-Zone-Data#link-attributes). See [ODOT VDF](building-the-odot-vdf) for how link attributes are used in the volume-delay function. 
 4. Turns – network turns, with no required attributes except for TSysSet=empty for prohibited turns.
 5. Zones – TAZS, with the attributes required in [TAZ (ZONE) Attributes](Networks-and-Zone-Data#taz-zone-attributes).  TAZs in SOABM are only for use auto skims and assignment and therefore do not contain land use data.  External TAZs are numbered 1-99 and internal TAZs are 100+.  Note that MAZ's are smaller than TAZs, but are stored in Main Zones instead of zones because MAZs don't require connectors, and TAZs do.
 6. Connectors – TAZ connectors, with TSySet and t0 (initial travel time) set.  Only TAZ (auto) connectors are coded in the input file.  The VISUM Python procedures code the MAZ and TAP connectors.  **Make sure to code nodes along walk and bike paths so MAZ connectors can be built.**
@@ -45,7 +45,7 @@ The version file uses the following VISUM network objects:
 | Toll_PrTSys(DSEG) | Toll for each demand segment in $2010 dollars.                                                                                                                                          |
 | NumLanes          | Number of lanes.                                                                                                                                                       |
 | AUX_LANES         | Number of auxiliary lanes on freeways.                                                                                                                                                                                     |
-| MEDIAN            | Type of median, to be coded by user, as follows:
+| MEDIAN            | Type of median, to be coded by user. Median is used in the link capacity calculation.
 |                   | 0 = No-Median/Outside the TAZ boundaries                                                                                                                                                                     |
 |                   | 1 = Raised Median                                                                                                                                                                                              |
 |                   | 2 = Striped Median                                                                                                                                                                                             |
