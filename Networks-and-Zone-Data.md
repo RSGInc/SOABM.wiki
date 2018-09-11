@@ -119,25 +119,27 @@ The version file uses the following VISUM network objects:
 | ECH_DIST             | Elementary school district. Used to constrain school location choice for K-8 students. Must have at least 1 MAZ with K-8 enrollment in each district. Numbers do not need to be sequential.                                                                                                                              |
 | HCH_DIST             | High school district. Used to constrain school location choice for 9-12 students. Must have at least 1 MAZ with 9-12 enrollment in each district. Numbers do not need to be sequential.                                                                                                                                    |
 | SCHDIST_NA           | School district name. Name of district. Not used by code but can be useful for tracking\mapping.                                                                                                                                    |
-| SCHDIST              | School district code                                                                                                                                    |
+| SCHDIST              | School district code. Not used by model but can be useful for tracking\mapping.                                                                                                                                    |
 | HOTELRMTOT           | Total number of hotel rooms (not currently used, a placeholder field for a potential visitor model).                                                                                                                            |
 | PARKAREA             | Parking model code:                                                                                                                                     |
+|                      | 0 - Unconstrained parking
+|
 |                      | 1 - Trips with destinations in this MAZ may choose to park in a different   MAZ, parking charges apply (downtown)                                       |
 |                      | 2 - Trips with destinations in parkarea 1 may choose to park in this MAZ,   parking charges might apply (1/4 mile buffer around downtown)               |
 |                      | 3 - Only trips with destinations in this MAZ may park here, parking   charges apply (outside downtown paid parking, only show cost no capacity   issue) |
 |                      | 4 - Only trips with destinations in this MAZ may park here, parking   charges do not apply (outside downtown, free parking)                             |
-| HSTALLSOTH           | Number of stalls allowing hourly parking for trips with destinations in other MAZs                                                                      |
+| HSTALLSOTH           | Number of stalls allowing hourly parking for trips with destinations in other MAZs. Note that number of stalls is used to calculate an average distance-weighted parking cost for each MAZ in mode choice, since the actual parking location is unknown when the choice of mode is made. Lots with more spaces will affect the weighted parking cost more than a lot with few spaces.                                                                     |
 | HSTALLSSAM           | Number of stalls allowing hourly parking for trips with destinations in the same MAZ                                                                    |
 | HPARKCOST            | Average cost of parking for one hour in hourly stalls in this MAZ, $2010 dollars                                                                              |
-| NUMFREEHRS           | Number of hours of free parking allowed before parking charges begin in hourly stalls                                                                   |
+| NUMFREEHRS           | Number of hours of free parking allowed before parking charges begin in hourly stalls. A 0 indicates that parking charges begin immediately (most common).                                                                   |
 | DSTALLSOTH           | Stalls allowing daily parking   for trips with destinations in other MAZs                                                                               |
 | DSTALLSSAM           | Stalls allowing daily parking   for trips with destinations in the same MAZ                                                                             |
 | DPARKCOST            | Average cost of parking for one day in daily stalls, $2010 dollars                                                                                      |
 | MSTALLSOTH           | Stalls allowing monthly parking for trips with destinations in other MAZs                                                                               |
 | MSTALLSSAM           | Stalls allowing monthly parking for trips with destinations in the same MAZ                                                                             |
 | MPARKCOST            | Average cost of parking for   one day in monthly stalls, amortized over 22 workdays, $2010 dollars.                                                     |
-| HH                   | Number of households.                                                                                                                                   |
-| POP                  | Total population. This field is used for calculating the zone buffer measures.                                                                          |
+| HH                   | Number of households. Note that this field does not need to be 100% consistent with synthetic population. It is used in destination choice model size terms and accessibility calculations.                                                                                                                                  |
+| POP                  | Total population. This field is used for accessibility calculations.                                                                          |
 | HHP                  | Total household population   (exclude GQ pop) This field is used in CT-RAMP.                                                                            |
 | WRK_EXT_PR           | Probability of working outside the region. Not currently used.                                                                                          |
 | TERMTIME             | Terminal time. Read by software but not currently used; set to 0.                                                                                       |
