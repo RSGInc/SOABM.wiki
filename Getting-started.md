@@ -14,7 +14,7 @@ The SOABM can be run on a typical Windows 64-bit machine, with the following set
 * At least 10GB of free storage – a single model run currently takes around 7GB
 
 ### Software Requirements
-The model is configured to run on Windows, and uses VISUM, Python, Java, R, and SQL Server.  To ease installation and setup, complete installations of Python, Java, and R are included in the model setup and are used when running the model. 
+The model is configured to run on Windows, and uses VISUM, Python, Java, and R.  To ease installation and setup, complete installations of Python, Java, and R are included in the model setup and are used when running the model. 
  
 * Python is VISUM’s preferred scripting tool, Java is used for CT-RAMP, and R is used for the commercial vehicle model and external model.  The installations include the third-party libraries required as well.  
 * VISUM is a commercial transport modeling software package developed by PTV.  64bit VISUM is required (currently in version 16) and the latest installer is available [here](http://cgi.ptvgroup.com/cgi-bin/en/traffic/visum_download.pl). 
