@@ -56,7 +56,7 @@ On initial checkout/download, the user will need to:
 The scenario directory should have a file structure as shown below (all paths relative to the installation location):
 
 ### Template Model Directory
-![](wiki_images/figure3.jpg)
+![](wiki_images/directoryStructure.png)
 
 The input directory should have all of the model inputs. In addition there should be a dependencies folder that is the same level as the scenario directory.
 
