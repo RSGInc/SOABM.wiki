@@ -35,7 +35,6 @@ The version file uses the following VISUM network objects:
 |                   | TruckToll   = Truck toll vehicle                                                                                                                                                                                             
 |                   | Bike*        = Bike mode allowed 
 |                   | Walk*        = Walk mode allowed                                                                                                                                                                                                     
-|
 | Length            | Link length in miles                                                                                                                                                                                           |
 | V0PrT             | Free flow speed                                                                                                                                                                                                |
 | PlanNo            | Facility type                                                                                                                                                                                                  |
