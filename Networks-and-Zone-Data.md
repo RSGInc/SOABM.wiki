@@ -36,6 +36,7 @@ The version file uses the following VISUM network objects:
 |                   | Bike*        = Bike mode allowed 
 |                   | Walk*        = Walk mode allowed                                                                                                                                                                                                     
 |                   | *It should be noted that CT-RAMP uses TSysySet to create bike and pedestrian networks only including |                   | on which bike and walk is allowed.|
+|
 | Length            | Link length in miles                                                                                                                                                                                           |
 | V0PrT             | Free flow speed                                                                                                                                                                                                |
 | PlanNo            | Facility type                                                                                                                                                                                                  |
