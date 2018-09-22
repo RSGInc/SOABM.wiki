@@ -33,8 +33,10 @@ The version file uses the following VISUM network objects:
 |                   | HOV3        = High-occupant 3+ person non-toll vehicle
 |                   | HOV3Toll    = High-occupant 3+ person toll vehicle                                                                                                                                                                                              |                   | Truck       = Truck non-toll vehicle 
 |                   | TruckToll   = Truck toll vehicle                                                                                                                                                                                             
-|                   | Bike        = Bike mode allowed 
-|                   | Walk        = Walk mode allowed                                                                                                                                                                                                     |
+|                   | Bike*        = Bike mode allowed 
+|                   | Walk*        = Walk mode allowed                                                                                                                                                                                                     
+|                   | *It should be noted that CT-RAMP uses TSysySet to create bike and pedestrian networks only including on which bike and walk is allowed                                                                                                                                                                                                      
+|
 | Length            | Link length in miles                                                                                                                                                                                           |
 | V0PrT             | Free flow speed                                                                                                                                                                                                |
 | PlanNo            | Facility type                                                                                                                                                                                                  |
