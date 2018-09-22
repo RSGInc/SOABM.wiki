@@ -24,7 +24,6 @@ The version file uses the following VISUM network objects:
 | No                | Link number, managed by VISUM.                                                                                                                                                                                  |
 | Xcoord            | X coordinate of the node                                                                                                                                                                                                      |
 | Ycoord            | Y coordinate of the node
-|
 | NumLinks          | Number of links attached to the node                                                                                                                                                                                                        
 
 ### Link Attributes
