@@ -17,13 +17,15 @@ The version file uses the following VISUM network objects:
 13. Time Profiles – Transit line link run times and stop dwell times.  The transit line run and dwell times are updated after highway assignment using the VISUM procedure – Set Run and Dwell Times.  Even though Google transit schedules were loaded into the version file in order to calculate headways, they are not used in the model.
 14. Network –  Each version file has a master Network object that all network objects inherit from.  The SOABM Network has a link capacity time-of-day factor for calculating time period specific link capacities from the input link attribute one-hour capacity.  
 
-### Link Attributes
+### Node Attributes
 
 | Field             | Description                                                                                                                                                                                                    |
 |-------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | No                | Link number, managed by VISUM.                                                                                                                                                                                  |
-| FromNodeNo        | From node                                                                                                                                                                                                      |
-| ToNodeNo          | To node                                                                                                                                                                                                        
+| Xcoord            | X coordinate of the node                                                                                                                                                                                                      |
+| Ycoord            | Y coordinate of the node
+|
+| NumLinks          | Number of links attached to the node                                                                                                                                                                                                        
 
 ### Link Attributes
 
