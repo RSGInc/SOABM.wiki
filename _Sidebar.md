@@ -3,7 +3,7 @@
 ## Guides
   * [[Getting Started]]
   * [[Networks and Zone Data]]
-  * [Auto Network Coding](auto-network-coding)
+  * [VDF Network Coding](vdf-specific-network-coding)
   * [Transit Network Coding](transit-network-coding)
   * [Non-motorized Network Coding](non-motor-network-coding)
   * [Editing Land Use Data](editing-land-use-data)
