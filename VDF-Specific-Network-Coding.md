@@ -55,7 +55,7 @@ Intersection edits focus on the Node and Turns Visum network elements. The follo
  - Lane lengths (signalized intersections only)
  - Intersection Configurations (signalized intersections only)
 
-In addition, some intersections require special attention due to separated through links. These intersections are addressed with Main Nodes, as discussed in a following section.
+In addition, some intersections require special attention due to separated through links. These intersections are addressed with [Main Nodes](https://github.com/RSGInc/SOABM/wiki/VDF-Specific-Network-Coding#main-nodes), as discussed in a following section.
 
 ### Intersection Control Type
 
