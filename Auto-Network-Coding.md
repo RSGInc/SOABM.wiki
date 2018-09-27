@@ -14,7 +14,7 @@ The following specific link attributes must be coded onto the network, for the v
  - ToNodeNo: The "to" node
  - TypeNo: The VDF link type (set by the code, not the user)
  - TSysSet: Allowed transportation system modes
- - FFSPEED: Free-flow speed
+ - FFSPEED: Free-flow speed (internal calculation field set by the code, not the user)
  - PlanNo: Link facility type
  - Toll_PrTSys(DSEG): The toll for each demand segment in $2010 dollars (typically 0)
  - NumLanes: The number of through or mid-block lanes
