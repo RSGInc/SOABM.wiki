@@ -88,7 +88,7 @@ Signalized intersections require additional network detail, including auxiliary 
 
 ### Intersection Configuration
 
-In additional to auxiliary lanes, the SOABM model requires all signalized intersections to have the correct allowed movements. The allowed movements for a specific lane can be visualized for editing with the following steps:
+In additional to turn lanes and storage lengths, the SOABM model requires all signalized intersections to have the correct allowed movements. The allowed movements for a specific lane can be visualized for editing with the following steps:
 
 1.	Open junction editor for the target intersection (node)
 2.	Click on the “Geometry” tab of the junction editor viewer (this typically opens in a separate view from the junction editor itself)
