@@ -23,7 +23,7 @@ The following specific link attributes must be coded onto the network for the vo
  - AUX_LANES: The number of auxiliary lanes on freeways 
  - MEDIAN: Type of median
 
-In addition to link attributes, a number of intersection (node) attributes must be reviewed and properly coded in order to properly capture intersection capacities.  Please see [Intersection Coding](https://github.com/RSGInc/SOABM/wiki/Auto-Network-Coding#intersection-coding) below for specific details.
+In addition to link attributes, a number of intersection (node) attributes must be reviewed and properly coded in order to properly capture intersection capacities.  Please see [Intersection Coding]https://github.com/RSGInc/SOABM/wiki/VDF-Specific-Network-Coding#intersection-coding) below for specific details.
 
 The following section describes how to code various aspects of the auto network.
 
@@ -86,7 +86,7 @@ Signalized intersections require additional network detail, including auxiliary 
 
 ![](wiki_images/SignInterAuxLaneCoding.jpg)
 
-### Lane Configuration
+### Intersection Configuration
 
 In additional to auxiliary lanes, the SOABM model requires all signalized intersections to have the correct allowed movements. The allowed movements for a specific lane can be visualized for editing with the following steps:
 
