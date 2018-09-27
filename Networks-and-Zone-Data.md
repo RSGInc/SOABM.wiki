@@ -26,7 +26,13 @@ The version file uses the following VISUM network objects:
 | Ycoord            | Y coordinate of the node
 | ControlType       | The type of Control at the Intersection, available options:
 |                   | unknown - this is the default setting and is used for all local intersections and shaping nodes. The large majority of nodes are left as unknown.
-|                   | Uncontrolled                                                                                                                                                                                  
+|                   | Uncontrolled - currently uncontrolled is used in a similar way as unknown, but ideally the network would be cleaned to a point where the Uncontrolled label was only used for intersection known to have no control (so the default should remain unknown, unless the intersection is specifically uncontrolled.
+|                   | Two-way stop - the user needs to ensure that the major flow is properly set (see [VDF Network Coding](https://github.com/RSGInc/SOABM/wiki/vdf-specific-network-coding) for more details).
+|                   | Two-way yield - current very few exist on the network.  Only use in known locations of a yield sign.  As with Two-way stops, the major flow needs to be review and properly set.
+|                   | Signalized - all signalized intersections need to be coded properly, with the major flow reviewed and a number of other details as specified in [VDF Network Coding](https://github.com/RSGInc/SOABM/wiki/vdf-specific-network-coding). 
+|                   | All-way stop
+|                   | Roundabout - current not used, but it's hoped that roundabouts will get a unique congestion treatment with further development.  So this intersections with roundabout should be faithfully coded.  Roundabouts drawn with more than one node should be aggregated using a main node.
+|                   | Note that all controlled intersections drawn with more than one node should be aggregated using a main node (see [VDF Network Coding](https://github.com/RSGInc/SOABM/wiki/vdf-specific-network-coding) for more details).                                                                                                                                                                             
 
 ### Link Attributes
 
