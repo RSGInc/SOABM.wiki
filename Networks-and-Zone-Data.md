@@ -30,7 +30,7 @@ The version file uses the following VISUM network objects:
 |                   | Two-way stop - the user needs to ensure that the major flow is properly set (see [VDF Network Coding](https://github.com/RSGInc/SOABM/wiki/vdf-specific-network-coding) for more details).
 |                   | Two-way yield - current very few exist on the network.  Only use in known locations of a yield sign.  As with Two-way stops, the major flow needs to be review and properly set.
 |                   | Signalized - all signalized intersections need to be coded properly, with the major flow reviewed and a number of other details as specified in [VDF Network Coding](https://github.com/RSGInc/SOABM/wiki/vdf-specific-network-coding). 
-|                   | All-way stop
+|                   | All-way stop - All all-way stops should be captured, no other additional detail is needed at all-way stops.
 |                   | Roundabout - current not used, but it's hoped that roundabouts will get a unique congestion treatment with further development.  So this intersections with roundabout should be faithfully coded.  Roundabouts drawn with more than one node should be aggregated using a main node.
 |                   | Note that all controlled intersections drawn with more than one node should be aggregated using a main node (see [VDF Network Coding](https://github.com/RSGInc/SOABM/wiki/vdf-specific-network-coding) for more details).                                                                                                                                                                             
 
