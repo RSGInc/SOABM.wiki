@@ -49,11 +49,11 @@ Examples of each of the four median treatments are shown below.
 
 ## Intersection Coding
 
-Intersection edits focus on the Node and Turns Visum network elements. The following four VDF attributes should be coded onto the network on all roads with a minimum collector classification:
+Intersection edits focus on the Node and Turns Visum network elements. The following four VDF attributes should be coded at the intersections (nodes or main nodes) for all intersections that include a minimum collector classification or higher:
  - Intersection control type
  - Direction of stopped movement (unsignalized intersections only)
  - Lane lengths (signalized intersections only)
- - Allowed movements (signalized intersections only)
+ - Lane Configurations (signalized intersections only)
 
 In addition, some intersections require special attention due to separated through links. These intersections are addressed with Main Nodes, as discussed in a following section.
 
@@ -86,7 +86,7 @@ Signalized intersections require additional network detail, including auxiliary 
 
 ![](wiki_images/SignInterAuxLaneCoding.jpg)
 
-### Allowed Movements
+### Lane Configuration
 
 In additional to auxiliary lanes, the SOABM model requires all signalized intersections to have the correct allowed movements. The allowed movements for a specific lane can be visualized for editing with the following steps:
 
