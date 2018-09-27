@@ -53,7 +53,7 @@ Intersection edits focus on the Node and Turns Visum network elements. The follo
  - Intersection control type
  - Direction of stopped movement (unsignalized intersections only)
  - Lane lengths (signalized intersections only)
- - Lane Configurations (signalized intersections only)
+ - Intersection Configurations (signalized intersections only)
 
 In addition, some intersections require special attention due to separated through links. These intersections are addressed with Main Nodes, as discussed in a following section.
 
