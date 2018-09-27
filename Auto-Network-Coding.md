@@ -6,7 +6,7 @@ Typically network editing involves adding, deleting, or modifying nodes and link
 
 Unlike a traditional trip-based model, which has one zone system, the SOABM has three zone systems. Since VISUM’s network data model only supports one zone system for skimming and assignment, the VISUM Zones need to be changed on-the-fly from TAZs to MAZs or TAPs. This means that each version file created during the model run may have a different set of zones and connectors depending on the purpose. Thus, it is important to always start with the input master version file when making editing since it contains all three zone systems. **The VISUM Zones are TAZs, the VISUM MainZones are MAZs, and the VISUM StopAreas are TAPs**.
 
-The SOABM model network is based off a NAVTEQ network that includes local and in some locations even private roads. Given the overall scale of the model, all manual network coding performed for all roadways and intersections containing at least a collector classification street.
+The SOABM model network is based off a NAVTEQ network that includes local and in some locations even private roads. Therefore, given the overall scale of the model network, all manual network coding is only performed for roadways and intersections containing at least a collector classification street or greater (arterial, ramp, interstate).
 
 The following key link attributes must be coded onto the network, so that the volume-delay function (VDF) works properly:
 
