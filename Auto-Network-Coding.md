@@ -8,7 +8,7 @@ Unlike a traditional trip-based model, which has one zone system, the SOABM has 
 
 The SOABM model network is based off a NAVTEQ network that includes local and in some locations even private roads. Therefore, given the overall scale of the model network, all manual network coding is only performed for roadways and intersections containing at least a collector classification street or greater (arterial, ramp, interstate).
 
-The following specific link attributes must be coded onto the network, for the volume-delay function (VDF) works properly:
+The following specific link attributes must be coded onto the network for the volume-delay function (VDF) works properly:
 
  - FromNodeNo: The "from" node
  - ToNodeNo: The "to" node
