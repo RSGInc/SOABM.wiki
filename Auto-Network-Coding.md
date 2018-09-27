@@ -12,7 +12,7 @@ The following specific link attributes must be coded onto the network, for the v
 
  - FromNodeNo: The "from" node
  - ToNodeNo: The "to" node
- - TypeNo: The VDF link type
+ - TypeNo: The VDF link type (set by the code, not the user)
  - TSysSet: Allowed transportation system modes
  - FFSPEED: Free-flow speed
  - PlanNo: Link facility type
