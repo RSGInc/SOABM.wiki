@@ -109,12 +109,11 @@ In several locations throughout the SOABM network, links are separated by direct
 
 Overall, Main Node coding should follow the same guidelines as outlined for regular node intersections, using the Visum “ControlType” attribute to indicated signalized intersections, and adding turn lanes and modifying movements in the Main Node junction editor. However, Main Nodes do have added complexity. Some key editing guidelines include:
  
- - Only include nodes directly associated with intersection movements within the Main Node boundary. Any nodes that simply split links will prevent correct movement editing.
+ - Only include nodes directly associated with intersection movements within the Main Node boundary. Accidentally including any nodes that simply split links (shaping nodes) will prevent correct movement editing and result display after the run.
  - Make sure that the control type is set to “unknown” for all nodes within the Main Node boundary. Only the Main Node is assigned the field control type (Signalized, Two-way Stop, etc.)
  - U-turn movement are typically allowed by default for a main node on all approaches with multiple links. Unless the intersection allows for U-turns in real life, these allowed movements should be closed.
 
 More detail on “Main Node” editing can be found in Section 15.20 (pages 1208 – 1231) of the PTV Visum 16 – Manual. 
-
 
 ## Checking your edits
 
