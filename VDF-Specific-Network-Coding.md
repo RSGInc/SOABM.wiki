@@ -74,9 +74,9 @@ The figure below shows examples of each type of control used in the SOABM networ
 ![](wiki_images/intersectionControlTypes.jpg)
 
 
-### Direction of Stopped Movement
+### Direction of Free Flow or Major Movement
 
-For all two-way stop controlled or two-way yield controlled intersections, the free flow movement must be coded to correctly represent the correct traffic control condition. The free flow direction is coded using the “Major Flow Manually” tool in the Visum Junction Editor. The figure below shows how to use the “Major Flow Manually” too to code the free-flow movement correctly at a two-way stop controlled intersection.
+For all signalized, two-way stop controlled, two-way yield controlled intersections, the free flow or major movement must be coded to correctly represent the correct traffic control condition. The free flow direction is coded using the “Major Flow Manually” tool in the Visum Junction Editor. The figure below shows how to use the “Major Flow Manually” too to code the free-flow movement correctly at a two-way stop controlled intersection.
 
 ![](wiki_images/freeFlowDirectionCoding.jpg)
 
