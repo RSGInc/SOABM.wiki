@@ -2,10 +2,10 @@
 
 The primary input for a scenario is the SOABM.ver VISUM master version file.  This file contains the multiple zone systems, all zonal attributes, the highway network, and the transit network.  Note that all dollar inputs are in $2010. 
 The version file uses the following VISUM network objects:
-1. Nodes – regular network nodes, with the attributes required in [Node Attributes](Networks-and-Zone-Data#node-attributes).
+1. Nodes – network nodes, with the attributes required in [Node Attributes](Networks-and-Zone-Data#node-attributes).
 2. Main Nodes - network nodes representing intersections at arterials coded as one-way streets. See [VDF Coding](https://github.com/RSGInc/SOABM/wiki/VDF-Specific-Network-Coding) for details.
 3. Links – network links, with the attributes required in [Link Attributes](Networks-and-Zone-Data#link-attributes). See [ODOT VDF](building-the-odot-vdf) for how link attributes are used in the volume-delay function. 
-4. Turns – network turns, with no required attributes except for TSysSet=empty for prohibited turns.
+4. Turns – network turns, with no required attributes except for setting TSysSet=empty for prohibited turns.
 5. Zones – TAZS, with the attributes required in [TAZ (ZONE) Attributes](Networks-and-Zone-Data#taz-zone-attributes).  TAZs in SOABM are only for use auto skims and assignment and therefore do not contain land use data.  External TAZs are numbered 1-99 and internal TAZs are 100+.  Note that MAZ's are smaller than TAZs, but are stored in Main Zones instead of zones because MAZs don't require connectors, and TAZs do.
 6. Connectors – TAZ connectors, with TSySet and t0 (initial travel time) set.  Only TAZ (auto) connectors are coded in the input file.  The VISUM Python procedures code the MAZ and TAP connectors.  **Make sure to code nodes along walk and bike paths so MAZ connectors can be built.**
 7. Main Zones – MAZs, with the attributes required to run the ABM in [MAZ (Mainzone) Attributes](Networks-and-Zone-Data#maz-mainzone-attributes).  SOABM generates all trips to and from MAZs, which requires all land use data to be coded at the MAZ level as well.  The MainZone SEQMAZ field is export to OR-RAMP as the MAZ ID due to a coding requirement in CT-RAMP where zone numbers need to be sequential.  Therefore, the SEQMAZs must be numbered from 1 to X, with X equal to the number of MAZs.  The MainZone TAZ field is export to OR-RAMP as the MAZ’s TAZ.  There are no external MAZs.  The MAZ polygon needs to be drawn since the VISUM calculated attribute AreaMi2 is used for the MAZ area for the density measures.  
@@ -24,7 +24,9 @@ The version file uses the following VISUM network objects:
 | No                | Link number, managed by VISUM.                                                                                                                                                                                  |
 | Xcoord            | X coordinate of the node                                                                                                                                                                                                      |
 | Ycoord            | Y coordinate of the node
-| NumLinks          | Number of links attached to the node                                                                                                                                                                                                        
+| ControlType       | The type of Control at the Intersection, available options:
+|                   | unknown - this is the default setting and is used for all local intersections and shaping nodes. The large majority of nodes are left as unknown.
+|                   | Uncontrolled                                                                                                                                                                                  
 
 ### Link Attributes
 
