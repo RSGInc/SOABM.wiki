@@ -5,12 +5,12 @@ The SOABM is run via the [RunModel.bat DOS batch file](https://github.com/RSGInc
 0. Set properties and empty outputs folder
 1. Build networks for skimming in VISUM + Python for TAZs, then MAZs, and then TAPs
 2. Create skims using "warm start" speeds in VISUM + Python for TAZs, then MAZs, and then TAPs
-3. Runs the zone checker program to set sequential MAZ numbers in the synthetic household file
+3. Runs the zone checker program to set and check a series of elements.
 4. Run the commercial vehicle model and external model in R
 5. Start a feedback loop up to max iterations
 
    1. Run OR-RAMP ABM in Java
-   2. Build TAZ and TAP trip demand matrices for assignment in Python
+   2. Build TAZ and TAP trip demand matrices for assignment
    3. Create skims and assignments using congested speeds in VISUM + Python for TAZs and then TAPs
    4. Check for completion and repeat feedback loop if needed
 
