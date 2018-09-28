@@ -5,7 +5,7 @@
   * [[Networks and Zone Data]]
   * [VDF Network Coding](vdf-specific-network-coding)
   * [Transit Network Coding](transit-network-coding)
-  * [Non-motorized Network Coding](non-motor-network-coding)
+  * [Non-motorized Network Coding](non-motorized-network-coding)
   * [Editing Land Use Data](editing-land-use-data)
   * [[Running the Population Synthesizer]]
   * [[Analyzing Model Outputs]]
