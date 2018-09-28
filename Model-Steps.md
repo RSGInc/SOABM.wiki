@@ -4,7 +4,7 @@ The SOABM is run via the [RunModel.bat DOS batch file](https://github.com/RSGInc
 
 0. Set properties and empty outputs folder
 1. Build networks for skimming in VISUM + Python for TAZs, then MAZs, and then TAPs
-2. Create skims using TomTom speeds in VISUM + Python for TAZs, then MAZs, and then TAPs
+2. Create skims using "warm start" speeds in VISUM + Python for TAZs, then MAZs, and then TAPs
 3. Runs the zone checker program to set sequential MAZ numbers in the synthetic household file
 4. Run the commercial vehicle model and external model in R
 5. Start a feedback loop up to max iterations
