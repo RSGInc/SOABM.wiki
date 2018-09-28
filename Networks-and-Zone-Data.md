@@ -92,17 +92,18 @@ The version file uses the following VISUM network objects:
 | SEQMAZ               | MAZ number for CT-RAMP.  From 1 to N (number of MAZs).  This field is calculated by the model procedures.                                                     |
 | TAZ                  | TAZ number for CT-RAMP. Visum does not ensure that these TAZ numbers line up correctly with the TAZ numbers coded in the Zone layer.  The user needs to ensure that these are kept up correctly.  The TAZ numbers in SOABM follow a district series:                                                                                                                                  |
 |  - Ashland | XXX-XXX|
-|  - Ashland | XXX-XXX|
-|  - Ashland | XXX-XXX|
-|  - Ashland | XXX-XXX|
-|  - Ashland | XXX-XXX|
-|  - Ashland | XXX-XXX|
-|  - Ashland | XXX-XXX|
-|  - Ashland | XXX-XXX|
-|  - Ashland | XXX-XXX|
-|  - Ashland | XXX-XXX|
-|  - Ashland | XXX-XXX|
-|  - Ashland | XXX-XXX|
+|  - Central Point | XXX-XXX|
+|  - Eagle Point | XXX-XXX|
+|  - Jacksonville | XXX-XXX|
+|  - Medford | XXX-XXX|
+|  - Phoenix | XXX-XXX|
+|  - Talent | XXX-XXX|
+|  - White City | XXX-XXX|
+|  - Other RVMPO | XXX-XXX|
+|  - Other Jackson County | XXX-XXX|
+|  - Grants Pass | XXX-XXX|
+|  - Other Middle Rogue | XXX-XXX|
+|  - Other Josephine County | XXX-XXX|
 | COUNTY               | County, which is read by CT-RAMP                                                                                                                      |
 | DISTNAME             | District name, which is read by CT-RAMP                                                                                                               |
 | DISTID               | District ID, which is read by CT-RAMP                                                                                                                                                                                                  |
