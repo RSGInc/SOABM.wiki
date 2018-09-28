@@ -4,7 +4,7 @@
   * [[Getting Started]]
   * [[Networks and Zone Data]]
   * [VDF Network Coding](vdf-specific-network-coding)
-  * [ODOT VDF](building-the-odot-vdf)
+  * [VDF Definition](soabm-volume-delay-function-definition)
   * [Transit Network Coding](transit-network-coding)
   * [Non-motorized Network Coding](non-motorized-network-coding)
   * [Editing Land Use Data](editing-land-use-data)
