@@ -4,6 +4,7 @@
   * [[Getting Started]]
   * [[Networks and Zone Data]]
   * [VDF Network Coding](vdf-specific-network-coding)
+  * [ODOT VDF](building-the-odot-vdf)
   * [Transit Network Coding](transit-network-coding)
   * [Non-motorized Network Coding](non-motorized-network-coding)
   * [Editing Land Use Data](editing-land-use-data)
@@ -11,7 +12,6 @@
   * [[Analyzing Model Outputs]]
   * [Commercial Vehicle Model](CVM)
   * [External Model](external-model)
-  * [ODOT VDF](building-the-odot-vdf)
   * [[Building the ABM Java Program]]
   * [[Shadow Pricing Mechanism]]
 ### [[Model Outputs]]
