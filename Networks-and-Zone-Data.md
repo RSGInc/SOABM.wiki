@@ -8,7 +8,7 @@ The version file uses the following VISUM network objects:
 4. Turns – network turns, with no required attributes except for setting TSysSet=empty for prohibited turns.
 5. Zones – TAZS, with the attributes required in [TAZ (ZONE) Attributes](Networks-and-Zone-Data#taz-zone-attributes).  TAZs in SOABM are only for use auto skims and assignment and therefore do not contain land use data.  External TAZs are numbered 1-99 and internal TAZs are 100+.  Note that MAZ's are smaller than TAZs, but are stored in Main Zones instead of zones because MAZs don't require connectors, and TAZs do.
 6. Connectors – TAZ connectors, with TSySet and t0 (initial travel time) set.  Only TAZ (auto) connectors are coded in the input file.  The VISUM Python procedures code the MAZ and TAP connectors.  **Make sure to code nodes along walk and bike paths so MAZ connectors can be built.**
-7. Main Zones – MAZs, with the attributes required to run the ABM in [MAZ (Mainzone) Attributes](Networks-and-Zone-Data#maz-mainzone-attributes).  SOABM generates all trips to and from MAZs, which requires all land use data to be coded at the MAZ level as well.  The MainZone SEQMAZ field is export to OR-RAMP as the MAZ ID due to a coding requirement in CT-RAMP where zone numbers need to be sequential.  Therefore, the SEQMAZs must be numbered from 1 to X, with X equal to the number of MAZs.  The MainZone TAZ field is export to OR-RAMP as the MAZ’s TAZ.  There are no external MAZs.  The MAZ polygon needs to be drawn since the VISUM calculated attribute AreaMi2 is used for the MAZ area for the density measures.  
+7. Main Zones – MAZs, with the attributes required to run the ABM in [MAZ (Mainzone) Attributes](Networks-and-Zone-Data#maz-mainzone-attributes).  SOABM generates all trips to and from MAZs, which requires all land use data to be coded at the MAZ level as well, additional information can be found on the [Editing Land Use](https://github.com/RSGInc/SOABM/wiki/Editing-Land-Use-Data) page.  The MainZone SEQMAZ field is calculated within the ABM run and is the MAZ identifying field exported to OR-RAMP as the MAZ ID due to a coding requirement in CT-RAMP where zone numbers need to be sequential.  Therefore, the SEQMAZs must be numbered from 1 to X, with X equal to the number of MAZs, which is again handled internally within the code.  The MainZone TAZ field is export to OR-RAMP as the MAZ’s TAZ.  There are no external MAZs.  The MAZ polygon needs to be drawn since the VISUM calculated attribute AreaMi2 is used for the MAZ area for the density measures.  
 8. Stop Points – Physical transit stops, with no required attributes.
 9. Stop Areas – TAPs, with the attribute required in [TAP (STOPAREA) Attributes](Networks-and-Zone-Data#tap-stoparea-attributes).  TAPs are numbered from 1 to X, with X equal to the number of TAPs.  The Stop area ID is used as the TAP ID in OR-RAMP.  There can be multiple stop points per stop area in VISUM, but this is currently not the case since the network was imported from Google transit.  
 10. Stops – Groups of stop areas.  There can be multiple stop areas per stop in VISUM, but this is currently not the case since the network was imported from Google transit.
@@ -74,7 +74,7 @@ The version file uses the following VISUM network objects:
 |                   | Note that all roadways with a physically coded median (i.e separate nodes and one-way vehicle links for each direction) are coded as MEDIAN = 0.                                                             |
 | [TOD]_Speed       | TomTom speed by time-of-day, used for initial skimming. If set to 0, the speed will be calculated by VISUM scripts based on the linkSpeeds.csv input table.  Users should consider setting to zero in all future year scenarios.                                                                                                                    |
 | Lanes_[TOD]       | Lanes by time-of-day, which is set equal to NUMLANES by the time-of-day TAZ skimming and assignment procedures.  This attribute does not need to be edited by the user.  The code does not currently allow for the number of lanes to change throughout the day, but these fields were kept so that the functionality of having a different number of lanes by period could be quickly added back in. |
-| FFSPEED           | Used to store and get V0PrT since V0PrT is overwritten by the initial TomTom speed skimming procedures. Does not need to be coded by user as it is updated during the model run.                                                                                                     |
+| FFSPEED           | Used to store and get V0PrT since V0PrT is overwritten by the initial TomTom speed skimming procedures. Cannot be coded by the user as it is updated during the model run.                                                                                                     |
 | Speed[Day]        | TomTom historic speed data. Does not need to be coded by user. Documentation field.                                                                                                                                                                                     |
 | AddVal1,2,3       | Used for internal calculations. Does not need to be coded by user.            
 
@@ -88,9 +88,21 @@ The version file uses the following VISUM network objects:
 
 | Name                 | Description                                                                                                                                             |
 |----------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|
-| NO                   | VISUM zone number                                                                                                                                       |
+| NO                   | The MAZ number that the user interfaces with.  The coding convention is the TAZ number followed by two digits.  The first MAZ that falls in TAZ 101 would be 10101.  The fourteenth MAZ to fall in TAZ 2387 would be 238714.                                                                                                                                       |
 | SEQMAZ               | MAZ number for CT-RAMP.  From 1 to N (number of MAZs).  This field is calculated by the model procedures.                                                     |
-| TAZ                  | TAZ number for CT-RAMP                                                                                                                                  |
+| TAZ                  | TAZ number for CT-RAMP. Visum does not ensure that these TAZ numbers line up correctly with the TAZ numbers coded in the Zone layer.  The user needs to ensure that these are kept up correctly.  The TAZ numbers in SOABM follow a district series:                                                                                                                                  |
+|  - Ashland | XXX-XXX|
+|  - Ashland | XXX-XXX|
+|  - Ashland | XXX-XXX|
+|  - Ashland | XXX-XXX|
+|  - Ashland | XXX-XXX|
+|  - Ashland | XXX-XXX|
+|  - Ashland | XXX-XXX|
+|  - Ashland | XXX-XXX|
+|  - Ashland | XXX-XXX|
+|  - Ashland | XXX-XXX|
+|  - Ashland | XXX-XXX|
+|  - Ashland | XXX-XXX|
 | COUNTY               | County, which is read by CT-RAMP                                                                                                                      |
 | DISTNAME             | District name, which is read by CT-RAMP                                                                                                               |
 | DISTID               | District ID, which is read by CT-RAMP                                                                                                                                                                                                  |
