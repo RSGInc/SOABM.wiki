@@ -12,7 +12,6 @@
   * [[Analyzing Model Outputs]]
   * [Commercial Vehicle Model](CVM)
   * [External Model](external-model)
-  * [[Building the ABM Java Program]]
   * [[Shadow Pricing Mechanism]]
 ### [[Model Outputs]]
   * [VISUM Export Data](Model-Outputs#visum-export-data)
@@ -41,3 +40,4 @@
   * [Methodology for Developing TAPS](Model-Development#methodology-for-developing-taps)
   * [Source of Land-Use Inputs](Model-Development#source-of-land-use-inputs)
   * [Major University Model (Optional)](Inputs#major-university-model)
+  * [[Building the ABM Java Program]]
