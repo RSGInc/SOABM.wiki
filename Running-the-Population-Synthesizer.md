@@ -29,7 +29,7 @@ PopulationSim for the 2010 SOABM has been set up to use the following constraint
 | 7      | Health                                          | 29, 31                                  |
 
  
-For future year scenarios, or scenarios in which the number of households needs to be changed for a significant portion of the region, all controls will need to be updated. For land-use scenarios in which households in only a few MAZs or TAZs need to be changed (e.g. traffic impact studies), the tool can be run in RePopulate mode.
+For future year scenarios, or scenarios in which the number of households needs to be changed for a significant portion of the region, all controls will need to be updated. For land-use scenarios in which households in only a few MAZs or TAZs need to be changed (e.g. traffic impact studies), the PopulationSim tool can be run in RePopulate mode which keeps the population unchanged for all zones except the select handful that have been identified to be updated..
 
 ### Creating a New Synthetic Population
 
