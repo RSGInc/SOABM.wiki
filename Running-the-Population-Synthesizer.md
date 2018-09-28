@@ -2,7 +2,7 @@
 
 The population synthesizer software [PopulationSim](https://rsginc.github.io/populationsim/) is used to generate a synthetic population for SOABM. You should review the PopulationSim wiki before attempting to modify or use the tool. 
 
-PopulationSim for SOABM has been set up to use the following constraints:
+PopulationSim for the 2010 SOABM has been set up to use the following constraints (controls):
 
  - Meta: 
    - Number of Persons by Age Group (0-5, 6-12, 13-15, 16-17, 18-24, 25-34, 35-44, 45-54, 55-64, 65-74, 75-84, 85+)
