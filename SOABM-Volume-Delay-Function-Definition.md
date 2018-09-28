@@ -1,7 +1,7 @@
 ## VDF Background
 The volume-delay function (VDF) is a link-based function that consists of both a mid-block and an intersection component, and is used to calculate travel time within a static equilibrium traffic assignment model. It was originally developed for use in the Pima Association of Governments (PAG) travel model, and subsequently adopted by San Diego Association of Governments (SANDAG) and Anchorage Metropolitan Area Transportation Study (AMATS). 
 
-The functional form of the equation is shown below. The intersection component is only active when the B-node of the link is controlled by a traffic signal, stop sign, roundabout, or ramp meter. Otherwise the intersection component adds no delay. The VDF results in travel times that increase monotonically with respect to volume. Capacities are based on link and intersection characteristics but do not consider volumes on upstream links or opposing volumes. 
+The functional form of the equation is shown below. The intersection component is only active when the To node of the link is controlled by a traffic signal, stop sign, roundabout, or ramp meter. Otherwise the intersection component adds no delay. The VDF results in travel times that increase monotonically with respect to volume. Capacities are based on link and intersection characteristics but do not consider volumes on upstream links or opposing volumes. 
 
 ![](wiki_images/odot_vdf.jpg)
 
