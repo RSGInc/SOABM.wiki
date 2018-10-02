@@ -170,7 +170,7 @@ The version file uses the following VISUM network objects:
 | POP                  | Total population. This field is used for accessibility calculations.                                                                          |
 | HHP                  | Total household population   (exclude GQ pop) This field is used in CT-RAMP.                                                                            |
 | WRK_EXT_PR           | Probability of working outside the region. Not currently used.                                                                                          |
-| TERMTIME             | Terminal time. Read by software but not currently used; set to 0.                                                                                       |
+| TERMTIME             | Terminal time. Currently set to zero.  Used in the code as a constant.  If all zones get the same value, the impact of setting this input to a non-zero value should be minimal.  CT-RAMP developers only advise using this varriable if there are known terminal time differences in different areas of the model, example a down-town grid where travelers walk a few blocks to their vehicles.  In these cases it would make sense to apply a terminal time, having longer terminal times for appropriate zones.       |
 | PARKACRES            | Park acres (active acres of park).                                                                                                                      |
 | AreaMi2              | VISUM’s zone polygon area attribute, which is used for density calculations                                                                             |
 
