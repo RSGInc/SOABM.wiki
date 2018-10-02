@@ -39,5 +39,5 @@
   * [Methodology for Developing MAZ Boundaries](Model-Development#methodology-for-developing-maz-boundaries)
   * [Methodology for Developing TAPS](Model-Development#methodology-for-developing-taps)
   * [Source of Land-Use Inputs](Model-Development#source-of-land-use-inputs)
-  * [Major University Model (Optional)](Inputs#major-university-model)
+  * [Major University Model (Optional)](Major-UniversIty-Model-Parking-Lots-(Optional))
   * [[Building the ABM Java Program]]
