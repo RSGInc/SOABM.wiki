@@ -547,3 +547,5 @@ Other CT-RAMP outputs, including key fields, are described below:
 * Shadow price by microzone, market segment, and iteration – outputs/other/ShadowPricingOutput_school_[iteration].csv and outputs/other/ShadowPricingOutput_work_[iteration].csv
 
 [Go to Top](Outputs#network-and-zone-data)
+
+2018-10-01
