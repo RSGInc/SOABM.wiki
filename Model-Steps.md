@@ -335,3 +335,5 @@ The TAP skims are created by calling the tap_skim entry point in the SOABM.py Py
 The final step is to check for model completion.  If the max number of overall model iterations (loops) has not been completed, then the model returns to the start of the feedback loop, runs CT-RAMP with the new set of skim matrices and then runs assignment and skimming as well.  Once the max number of iterations has been completed, then model run is finished.
 
 [Go to Top](Model-Steps#model-flow)
+
+2018-10-01
