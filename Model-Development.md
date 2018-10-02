@@ -245,3 +245,5 @@ The OR-RAMP model requires zonal data specified at the MAZ level. [MAZ Inputs an
 | DuDenBin           | Dwelling   unit density bin                                                                                                                                  |                                                                                                                                                                                                                                                                                                                          |
 
 [Go to Top](Model-Development#methodology-for-developing-taz-boundaries)
+
+2018-10-01
