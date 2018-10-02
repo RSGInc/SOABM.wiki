@@ -19,3 +19,4 @@ As the comment explains, uncommenting the UsualWorkLocationChoice.ShadowPrice.In
 
 We recommend leaving these settings as-is for all model applications, unless testing demonstrates that they should be changed without compromising model goodness-of-fit to employment and enrollment data. 
 
+2018-10-01
