@@ -2,7 +2,7 @@
 
 The primary input for a scenario is the SOABM.ver VISUM master version file.  This file contains the multiple zone systems, all zonal attributes, the highway network, and the transit network.  Note that all dollar inputs are in $2010. 
 The version file uses the following VISUM network objects:
-1. Nodes – network nodes, with the attributes required in [Node Attributes](Networks-and-Zone-Data#node-attributes).
+1. Nodes – network nodes, with the attributes required in [Node Attributes](Networks-and-Zone-Data#Node Attributes).
 2. Main Nodes - network nodes representing intersections at arterials coded as one-way streets. See [VDF Coding](https://github.com/RSGInc/SOABM/wiki/VDF-Specific-Network-Coding) for details.
 3. Links – network links, with the attributes required in [Link Attributes](Networks-and-Zone-Data#link-attributes). See [VDF Definition](https://github.com/RSGInc/SOABM/wiki/soabm-volume-delay-function-definition) for how link attributes are used in the volume-delay function. 
 4. Turns – network turns, with no required attributes except for setting TSysSet=empty for prohibited turns.
