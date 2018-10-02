@@ -7,3 +7,5 @@
   - Click Run to build
   - odottm2.jar in the release folder is the release version
   - Copy odottm2.jar to template\application folder before running the model
+
+2018-10-01
