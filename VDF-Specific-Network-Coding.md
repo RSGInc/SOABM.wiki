@@ -132,3 +132,4 @@ After editing the auto or non-motorized network, it is a good idea to check netw
 ### Network Shortest Path Search Check
 ![](wiki_images/figure27.jpg)
 
+2018-10-01
