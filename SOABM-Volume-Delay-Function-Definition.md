@@ -45,3 +45,5 @@ C:\Users\<me>\AppData\Roaming\PTV Vision\PTV Visum 16\UserVDF-DLLs
   - Confirm the DLL in VISUM via Calculate + Procedures + General Procedure Settings + PrT Settings + VDF and click Create.  Select the ODOTVDF (user-defined).
   - After confirming the DLL in VISUM, copy the the DLL and the function image to the template\application folder.
   - The RunModel.bat file copies the VisumVDF_ODOTVDFx64.dll DLL and the VisumVDF_ODOTVDFx64.bmp function image from the template\application directory to the user defined DLL folder in the AppData\Roaming folder of the current Windows session. This is to ensure that the model uses the correct VDF for each run for each user. 
+
+2018-10-01
