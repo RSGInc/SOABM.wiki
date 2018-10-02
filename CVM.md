@@ -28,3 +28,5 @@ The CVM is a 3-step (generation, distribution and time-of-day choice) model.  Tr
 | suOut     | Prefix of single-unit trip table files       | SU        |
 | muOut     | Prefix of multi-unit trip table files        | MU        |
 | omxFileName | OMX trip table file        | outputs/trips/cvmTrips.omx         |
+
+2018-10-01
