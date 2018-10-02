@@ -204,3 +204,5 @@ The version file uses the following VISUM network objects:
 | MD             | 8:30-16:30     | 8                  | Network\TOD_FACTOR_MD     |
 | PM             | 16:30-18:30    | 2                  | Network\TOD_FACTOR_PM     |
 | EV             | 18:30-27:00    | 8.5                | Network\TOD_FACTOR_EV     |
+
+2018-10-01
