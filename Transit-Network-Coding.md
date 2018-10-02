@@ -77,3 +77,5 @@ TAPs must be coded by the user in addition to the transit route, according to th
 3) TAPs should be coded relatively close to actual stop locations, in order to accurately represent walk access from the MAZ to the transit stop.
 4) Line Routes should be reviewed to ensure that they correctly cross (access) the Stops (TAPs) along their route.  Riders can only access the transit line at the TAP, so if the line misses the TAP, that area won't have access to the line, even if it goes through there area.
 5) When adding new Stops (TAPs), special care is needed to ensure that the sequential numbering of the Stop Areas is retained (no gaps in the numbering; 454 Stop Areas, means that the next Stop Area is numbered 455, not 456, 500, or some other number).
+
+2018-10-01
