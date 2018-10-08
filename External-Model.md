@@ -3,6 +3,7 @@ The SWIM external model, based on the [Oregon statewide integrated model](https:
 (@Alex add model steps)
 
 ## Inputs: 
+  - swimControls.RData - R data object of various SWIM external model settings  
   - select_link_1_2010_outputs.zip - [SL outputs](https://github.com/tlumip/tlumip/wiki/SL#outputs) 
   - SWIM_JEMnR_TAZ_CW.csv - SWIM to local zone crosswalk
   - SelectLinks.csv - SWIM select link file with count data appended

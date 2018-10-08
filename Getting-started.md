@@ -95,7 +95,22 @@ If the amount of RAM or the number of processing threads for CT-RAMP needs to be
 * application\runORRAMP.cmd – near the bottom of the [script](https://github.com/RSGInc/SOABM/blob/master/template/application/runORRAMP.cmd), the java … the –Xmx40g setting specifies how much RAM is allocated to the main process
 * config\jppf-clientLocal.properties – at the bottom of the [file](https://github.com/RSGInc/SOABM/blob/master/template/config/jppf-clientLocal.properties), the jppf.local.execution.threads = 10 setting specifies how many threads are allocated to CT-RAMP.
 
+## Creating and Running a new Scenario
+
+To create and run a new model scenario (run), do the following:  
+1. On initial checkout, expand the dependencies.zip to a folder called dependencies. This includes installs of Java, Python, and R.  Every scenario is contained within its own folder, with a unique name. The folder name is the same as the scenario name. The dependencies folder must be next to the scenario folder since it is referenced in the RunModel.bat via ..\dependencies.
+2. If running the population synthesizer, refer to [Running the Population Synthesizer](Running-the-Population-Synthesizer).  It only needs to be run once for each land use scenario.
+3. Ensure all required inputs are in the inputs folder.
+4. Edit the necessary input files for the scenario:
+   1. Network – If there are network revisions for the scenario, edit the SOABM.ver file in VISUM before running the scenario.  
+   2. TAZ land use data – If there are population, employment, or other TAZ related revisions, edit the zones or mainzones in the SOABM.ver file before running the scenario. VISUM zones are TAZs and VISUM mainzones are MAZs. TAPs are stops in VISUM.
+   3. Model setup – If desired, set the number of feedback iterations and the OR-RAMP household sample rate in the RunModel.bat file.
+5. Open a DOS command prompt in the scenario folder via Shift + Right click then Open Command Window Here
+6. As shown in below, type RunModel.bat in the DOS window to run the model. 
+ 
+### RunModel.bat
+![](wiki_images/figure25.jpg)
+
+8. The model runtime depends on the number of machine processors, the household sample rate, and the number of overall model feedback loops. The initial network build and skimming steps take about 1 hour, a 100% run of CT-RAMP takes about 45 minutes, and assignment/skimming takes about 30 minutes. As a result, a 3 feedback loop model run takes about 5 hours (1 hr + 45min + 30 min + 45min + 30 min + 45min + 30min). 
 
 [Go to Top](#template-and-source-files)
-
-2018-10-01
