@@ -13,7 +13,7 @@ The version file uses the following VISUM network objects:
 11. Lines – Transit lines, with no required attributes.  The line name is currently set to the Google transit operator and route number.  The available Transport Systems for transit lines are Bus, Commuter Rail, Express Bus, and Light Rail.
 12. Line Routes – Transit lines, with a headway attribute for each time period [Lineroute Attributes](Networks-and-Zone-Data#lineroute-attributes).  The headway needs to be coded in seconds.  If the line is not available in a time period, then set the headway to a very large number such as 99999.  Line routes code the sequence of links and stop points for each line.  The lines are currently coded as round trip line routes due to the Google transit import.  Line routes can be coded by direction if desired. See [Transit Network Coding](transit-network-coding) for more details on transit network coding.
 13. Time Profiles – Transit line link run times and stop dwell times.  The transit line run and dwell times are updated after highway assignment using the VISUM procedure – Set Run and Dwell Times.  Even though Google transit schedules were loaded into the version file in order to calculate headways, they are not used in the model.
-14. Network –  Each version file has a master Network object that all network objects inherit from.  The SOABM Network has a link capacity time-of-day factor for calculating time period specific link capacities from the input link attribute one-hour capacity.  
+14. Network –  Each version file has a master Network object that all network objects inherit from.  The SOABM Network has a [link capacity time-of-day factor](https://github.com/RSGInc/SOABM/wiki/Networks-and-Zone-Data#time-of-day-periods-and-link-capacities) for calculating time period specific link capacities from the input link attribute one-hour capacity.  
 
 ### Node Attributes
 
@@ -89,19 +89,11 @@ The version file uses the following VISUM network objects:
 | NO                   | The MAZ number that the user interfaces with.  The coding convention is the TAZ number followed by two digits.  The first MAZ that falls in TAZ 101 would be 10101.  The fourteenth MAZ to fall in TAZ 2387 would be 238714.                                                                                                                                       |
 | SEQMAZ               | MAZ number for CT-RAMP.  From 1 to N (number of MAZs).  This field is calculated by the model procedures.                                                     |
 | TAZ                  | TAZ number for CT-RAMP. Visum does not ensure that these TAZ numbers line up correctly with the TAZ numbers coded in the Zone layer.  The user needs to ensure that these are kept up correctly.  The TAZ numbers in SOABM follow a district series:                                                                                                                                  |
-|  - Ashland | XXX-XXX|
-|  - Central Point | XXX-XXX|
-|  - Eagle Point | XXX-XXX|
-|  - Jacksonville | XXX-XXX|
-|  - Medford | XXX-XXX|
-|  - Phoenix | XXX-XXX|
-|  - Talent | XXX-XXX|
-|  - White City | XXX-XXX|
-|  - Other RVMPO | XXX-XXX|
-|  - Other Jackson County | XXX-XXX|
-|  - Grants Pass | XXX-XXX|
-|  - Other Middle Rogue | XXX-XXX|
-|  - Other Josephine County | XXX-XXX|
+|  - RVMPO | 100-1199 (last coded = 951) |
+|  - Other Jackson County | 1200-1999 (last coded = 1356) |
+|  - Grants Pass | 2000-2199 (last coded = 2172) |
+|  - Other Middle Rogue | 2200-2299 (last coded = 2272) |
+|  - Other Josephine County |2300-2999 (last coded = 2393) |
 | COUNTY               | County, which is read by CT-RAMP                                                                                                                      |
 | DISTNAME             | District name, which is read by CT-RAMP                                                                                                               |
 | DISTID               | District ID, which is read by CT-RAMP                                                                                                                                                                                                  |
@@ -170,7 +162,7 @@ The version file uses the following VISUM network objects:
 | POP                  | Total population. This field is used for accessibility calculations.                                                                          |
 | HHP                  | Total household population   (exclude GQ pop) This field is used in CT-RAMP.                                                                            |
 | WRK_EXT_PR           | Probability of working outside the region. Not currently used.                                                                                          |
-| TERMTIME             | Terminal time. Read by software but not currently used; set to 0.                                                                                       |
+| TERMTIME             | Terminal time. Currently set to zero.  Used in the code as a constant.  If all zones get the same value, the impact of setting this input to a non-zero value should be minimal.  CT-RAMP developers only advise using this variable if there are known terminal time differences in different areas of the model, example a down-town grid where travelers walk a few blocks to their vehicles.  In these cases it would make sense to apply a terminal time, having longer terminal times for appropriate zones.       |
 | PARKACRES            | Park acres (active acres of park).                                                                                                                      |
 | AreaMi2              | VISUM’s zone polygon area attribute, which is used for density calculations                                                                             |
 
