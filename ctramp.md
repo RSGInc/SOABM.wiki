@@ -1,289 +1,3 @@
-All inputs to the model are stored in the inputs sub-directory under the project folder.
-
-## Networks and Zones
-
-The [primary input for a scenario](https://github.com/RSGInc/SOABM/tree/master/template/inputs) is the SOABM.ver VISUM master version file. This file contains the multiple zone systems, all zonal attributes, the highway network, and the transit network. The version file uses the following VISUM network objects:
-
-1. Nodes – network nodes, with no required attributes.
-2. Links – network links, with the attributes required in [MAZ Data File](Outputs#maz-data-file-export-from-visum--inputsmaz_data_exportcsv). VISUM’s CapPrT attribute is set during the skimming and assignment procedures based on the user-defined attributes for per lane capacity, number of lanes, and network time-of-day hourly factors. 
-3. Turns – network turns, with no required attributes except for TSysSet=empty for prohibited turns.
-4. Zones – TAZS, with the attributes required in [TAZ Zone Attributes](Inputs#taz-zone-attributes). TAZs in SOABM are only for use auto skims and assignment and therefore do not contain land use data. External TAZs are numbered 1-99 and internal TAZs are 100+.
-5. Connectors – TAZ connectors, with TSySet and t0 (initial travel time) set. Only TAZ (auto) connectors are coded in the input file. The VISUM Python procedures code the MAZ and TAP connectors. Make sure to code nodes along walk and bike paths so MAZ connectors can be built.
-6. Main Zones – MAZs, with the attributes required in [MAZ Mainzone Attributes](Inputs#maz-mainzone-attributes). SOABM generates all trips to and from MAZs, which requires all land use data to be coded at the MAZ level as well. The MainZone SEQMAZ field is export to OR-RAMP as the MAZ ID.  The MainZone TAZ field is export to OR-RAMP as the MAZ’s TAZ. The SEQMAZs is calculated by the procedures and is numbered from 1 to X, with X equal to the number of MAZs. There are no external MAZs. The MAZ polygon needs to be drawn since the VISUM calculated attribute AreaMi2 is used for the MAZ area for the density measures.  
-7. Stop Points – Physical transit stops, with no required attributes.
-8. Stop Areas – TAPs, with the attribute required in [StopArea Attributes](Inputs#tap-stoparea-attributes). TAPs are numbered from 1 to X, with X equal to the number of TAPs. The Stop area ID is used as the TAP ID in OR-RAMP. There can be multiple stop points per stop area in VISUM, but this is currently not the case since the network was imported from Google transit.  
-9. Stops – Groups of stop areas. There can be multiple stop areas per stop in VISUM, but this is currently not the case since the network was imported from Google transit.
-10. Lines – Transit lines, with no required attributes. The line name is currently set to the Google transit operator and route number. The available Transport Systems for transit lines are Bus, Commuter Rail, Express Bus, and Light Rail.
-11. Line Routes – Transit lines, with a headway attribute for each time period (see [TAPs Input File](Outputs#taps-input-file-for-or-ramp---tap_datacsv)). The headway needs to be coded in seconds. If the line is not available in a time period, then set the headway to a very large number such as 99999. Line routes code the sequence of links and stop points for each line.  The lines are currently coded as round trip line routes due to the Google transit import.  Line routes can be coded by direction if desired.
-12. Time Profiles – Transit line link run times and stop dwell times. The transit line run and dwell times are updated after highway assignment using the VISUM procedure – Set Run and Dwell Times.  Even though Google transit schedules were loaded into the version file in order to calculate headways, they are not used in the model.
-13. Network – Each version file has a master Network object that all network objects inherit from. The SOABM Network has a link capacity time-of-day factor for calculating time period specific link capacities from the input link attribute one-hour capacity.  
-
-The highway network is shown in [VISUM Highway Network](Inputs#visum-highway-network), with a detailed view of Medford in [Medford Highway Network](Inputs#medford-highway-network) and Grants Pass in [Grants Pass Highway Network](Inputs#grants-pass-highway-network). [Link Attributes](Inputs#link-attributes) lists the input link attributes. For calibration, TomTom speed data was used. The percent of links with TomTom speed data is summarized in [TomTom Speed Links](Inputs#tomtom-speed-links) below.
-
-### TomTom Speed Links
-![](wiki_images/figure8.jpg)
-
-### VISUM Highway Network
-![](wiki_images/figure9.jpg)
-
-### Medford Highway Network
-![](wiki_images/figure10.jpg)
-
-### Grants Pass Highway Network
-![](wiki_images/figure11.jpg)
-
-The version file also contains the transit networks. Each transit line route has a headway by time-of-day and each line route is currently coded roundtrip. Line routes could be coded by direction if desired. The VISUM stop model (shown in [VISUM Stop Model](Inputs#visum-stop-model)) is used as follows: 1) stop points – transit stop locations, 2) stop areas – TAPs, and 3) stops – groups of stop areas for virtual transferring. Transit walk transferring is also allowed by the assignment and skimming procedures if desired. Since Stop Areas are converted to VISUM zones for TAP skimming and assignment, a stop area to nearest network node connector is built on-the-fly (as described earlier). The Grants Pass transit network is shown in [Grants Pass Transit Network](Inputs#grants-pass-transit-network), whereas the Medford transit network is shown in [Medford Transit Network](Inputs#medford-transit-network).
-
-### VISUM Stop Model
-![](wiki_images/figure12.jpg)
-
-### Grants Pass Transit Network
-![](wiki_images/figure13.jpg)
-
-### Medford Transit Network
-![](wiki_images/figure14.jpg)
-
-[Go to Top](Inputs#networks-and-zones)
-
-### Link Attributes
-
-| Field             | Description                                                                                                                                                                                                    |
-|-------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| No                | Link number, managed by VISUM                                                                                                                                                                                  |
-| FromNodeNo        | From node                                                                                                                                                                                                      |
-| ToNodeNo          | To node                                                                                                                                                                                                        |
-| TypeNo            | Link type.  VISUM uses TypeNo to index into the VDF lookup grid in the procedures settings.  During the VDF data prep step, the TypeNo is set equal to the PlanNo (facility type) since there is a separate VDF configuration by facility type.  Each VDF configuration makes use of the one custom VDF DLL.                                                                                                                                            |
-| TSysSet           | Allowed transport systems   (i.e. modes):                                                                                                                                                                      |
-|                   | SOV, SOVToll                                                                                                                                                                                                   |
-|                   | HOV2, HOV2Toll                                                                                                                                                                                                 |
-|                   | HOV3, HOV3Toll                                                                                                                                                                                                 |
-|                   | Truck, TruckToll                                                                                                                                                                                               |
-|                   | Bike                                                                                                                                                                                                           |
-|                   | Walk                                                                                                                                                                                                           |
-| Length            | Link length in miles                                                                                                                                                                                           |
-| V0PrT             | Free flow speed                                                                                                                                                                                                |
-| PlanNo            | Facility type                                                                                                                                                                                                  |
-|                   | 1=Interstate                                                                                                                                                                                                   |
-|                   | 3=Principal Arterial                                                                                                                                                                                           |
-|                   | 4=Minor Arterial                                                                                                                                                                                               |
-|                   | 5=Major Collector                                                                                                                                                                                              |
-|                   | 6=Minor Collector                                                                                                                                                                                              |
-|                   | 7=Local Road                                                                                                                                                                                                   |
-|                   | 30=Ramp                                                                                                                                                                                                        |
-| Toll_PrTSys(DSEG) | Toll for each demand segment.   This attribute is edited by the user.                                                                                                                                          |
-| NumLanes          | Number of lanes.  This attribute is edited by the user.                                                                                                                                                        |
-| AUX_LANES         | Number of auxiliary lanes                                                                                                                                                                                      |
-| LaneCap           | Per lane capacity, which is   used to calculate the CapPrT attribute used in the skimming and assignment   procedures.                                                                                         |
-| MEDIAN            | 0 = No-Median/Outside the TAZ   boundaries                                                                                                                                                                     |
-|                   | 1 = Raised Median                                                                                                                                                                                              |
-|                   | 2 = Striped Median                                                                                                                                                                                             |
-|                   | 3 = TWLTL                                                                                                                                                                                                      |
-|                   | Note that all roadways with a physically coded median (i.e separate nodes   and one-way vehicle links for each direction) are coded as MEDIAN = 0.                                                             |
-| [TOD]_Speed       | TomTom speed by time-of-day,   which is calculated based on the linkSpeeds.csv input table                                                                                                                     |
-| Lanes_[TOD]       | Lanes by time-of-day, which is   set equal to NUMLANES by the time-of-day TAZ skimming and assignment   procedures.  This attribute is an   intermediate attribute and does not need to be edited by the user. |
-| FFSPEED           | Used to store and get V0PrT   since V0PrT is overwritten by the initial TomTom speed skimming procedures.                                                                                                      |
-| Speed[Day]        | TomTom historic speed data                                                                                                                                                                                     |
-| AddVal1,2,3       | Used for internal calculations            
-
-### MAZ (Mainzone) Attributes
-
-| Name                 | Description                                                                                                                                             |
-|----------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|
-| NO                   | VISUM zone number                                                                                                                                       |
-| SEQMAZ               | MAZ number for CT-RAMP.  From 1 to N (number of MAZs).  This field is calculated by the procedures.                                                     |
-| TAZ                  | TAZ number for CT-RAMP                                                                                                                                  |
-| COUNTY               | County, which is read by   CT-RAMP                                                                                                                      |
-| DISTNAME             | District name, which is read   by CT-RAMP                                                                                                               |
-| EMP_CONSTR           | Construction employment                                                                                                                                 |
-| EMP_WHOLE            | Wholesale Trade employment                                                                                                                              |
-| EMP_RETAIL           | Retail Trade employment                                                                                                                                 |
-| EMP_SPORT            | Sporting Goods, Hobby, Musical   Instruments and Book stores employment                                                                                 |
-| EMP_ACCFD            | Accommodation and Food   Services employment                                                                                                            |
-| EMP_AGR              | Agriculture, Forestry, Fishing   and Hunting employment                                                                                                 |
-| EMP_MIN              | Mining, Quarrying, and Oil and   Gas Extraction employment                                                                                              |
-| EMP_UTIL             | Utilities employment                                                                                                                                    |
-| EMP_FOOD             | Food Manufacturing employment                                                                                                                           |
-| EMP_WOOD             | Wood Product Manufacturing   employment                                                                                                                 |
-| EMP_METAL            | Primary Metal Manufacturing   employment                                                                                                                |
-| EMP_TRANS            | Transportation employment                                                                                                                               |
-| EMP_POSTAL           | Postal Service employment                                                                                                                               |
-| EMP_INFO             | Information employment                                                                                                                                  |
-| EMP_FINANC           | Finance and Insurance   employment                                                                                                                      |
-| EMP_REALES           | Real Estate and Rental and   Leasing employment                                                                                                         |
-| EMP_PROF             | Professional, Scientific, and   Technical Services employment                                                                                           |
-| EMP_MGMT             | Management of Companies and   Enterprises employment                                                                                                    |
-| EMP_ADMIN            | Administrative and Support and   Waste Management employment                                                                                            |
-| EMP_EDUC             | Educational Services   employment                                                                                                                       |
-| EMP_HEALTH           | Health Care and Social   Assistance employment                                                                                                          |
-| EMP_ARTS             | Arts, Entertainment, and   Recreation employment                                                                                                        |
-| EMP_OTHER            | Other Services (except Public   Administration) Religious employment                                                                                    |
-| EMP_PUBADM           | Public Administration   employment                                                                                                                      |
-| EMP_TOTAL            | Total employment                                                                                                                                        |
-| ENROLLK_8            | Grade School K-8 enrollment                                                                                                                             |
-| ENROLL9_12           | Grade School 9-12 enrollment                                                                                                                            |
-| ENROLLCOLL           | Major College enrollment                                                                                                                                |
-| ENROLLCOOT           | Other College enrollment                                                                                                                                |
-| ENROLLADSC           | Adult School enrollment                                                                                                                                 |
-| universitySqFtClass  | Major university square   footage classrooms, which is export for use by the major university student   tour destination choice model                   |
-| universitySqFtOffice | Major university square   footage office, which is export for use by the major university student tour   destination choice model                       |
-| universitySqFtRec    | Major university square   footage recreation, which is export for use by the major university student   tour destination choice model                   |
-| ECH_DIST             | Elementary school district                                                                                                                              |
-| HCH_DIST             | High school district                                                                                                                                    |
-| SCHDIST_NA           | School district name                                                                                                                                    |
-| SCHDIST              | School district code                                                                                                                                    |
-| HOTELRMTOT           | Total number of hotel rooms                                                                                                                             |
-| PARKAREA             | Parking model code:                                                                                                                                     |
-|                      | 1 - Trips with destinations in this MAZ may choose to park in a different   MAZ, parking charges apply (downtown)                                       |
-|                      | 2 - Trips with destinations in parkarea 1 may choose to park in this MAZ,   parking charges might apply (1/4 mile buffer around downtown)               |
-|                      | 3 - Only trips with destinations in this MAZ may park here, parking   charges apply (outside downtown paid parking, only show cost no capacity   issue) |
-|                      | 4 - Only trips with destinations in this MAZ may park here, parking   charges do not apply (outside downtown, free parking)                             |
-| HSTALLSOTH           | Number of stalls allowing   hourly parking for trips with destinations in other MAZs                                                                    |
-| HSTALLSSAM           | Number of stalls allowing   hourly parking for trips with destinations in the same MAZ                                                                  |
-| HPARKCOST            | Average cost of parking for   one hour in hourly stalls in this MAZ, dollars                                                                            |
-| NUMFREEHRS           | Number of hours of free   parking allowed before parking charges begin in hourly stalls                                                                 |
-| DSTALLSOTH           | Stalls allowing daily parking   for trips with destinations in other MAZs                                                                               |
-| DSTALLSSAM           | Stalls allowing daily parking   for trips with destinations in the same MAZ                                                                             |
-| DPARKCOST            | Average cost of parking for   one day in daily stalls, dollars                                                                                          |
-| MSTALLSOTH           | Stalls allowing monthly   parking for trips with destinations in other MAZs                                                                             |
-| MSTALLSSAM           | Stalls allowing monthly   parking for trips with destinations in the same MAZ                                                                           |
-| MPARKCOST            | Average cost of parking for   one day in monthly stalls, amortized over 22 workdays, dollars                                                            |
-| HH                   | Number of households                                                                                                                                    |
-| POP                  | Total population. This field   is used for calculating the zone buffer measures.                                                                        |
-| HHP                  | Total household population   (exclude GQ pop) This field is used in CT-RAMP.                                                                            |
-| WRK_EXT_PR           | Probability of working outside   the region                                                                                                             |
-| TERMTIME             | Terminal time                                                                                                                                           |
-| PARKACRES            | Park acres                                                                                                                                              |
-| AreaMi2              | VISUM’s zone polygon area   attribute, which is used for density calculations                                                                           |
-
-[Go to Top](Inputs#networks-and-zones)
-
-### Lineroute Attributes
-
-| Field    | Description    |
-|---------------|---------------------------------|
-| EA_Headway    | EA period headway in seconds    |
-| AM_Headway    | AM period headway in seconds    |
-| MD_Headway    | MD period headway in seconds    |
-| PM_Headway    | PM period headway in seconds    |
-| EV_Headway    | EV period headway in seconds    |
-
-### TAZ (ZONE) Attributes
-
-| Field    | Description    |
-|----------|--------------------------------|
-| No    | 1-7 external; 100+ internal    |
-
-### TAP (STOPAREA) Attributes
-
-| Field    | Description    |
-|-----------|---------------------------------------------|
-| No    | TAP number. From 1 to N (number of TAPs)    |
-| CanPnr    | 1 for park and ride available; 0 if not    |
-
-### Time-of-Day Periods and Link Capacities
-
-| Time-of-Day    | Description    | Hourly   Factor    | VISUM   Network Object    |
-|----------------|----------------|--------------------|---------------------------|
-| EA    | 3:00-7:00    | 4    | Network\TOD_FACTOR_EA    |
-| AM    | 7:00-8:30    | 1.5    | Network\TOD_FACTOR_AM    |
-| MD    | 8:30-16:30    | 8    | Network\TOD_FACTOR_MD    |
-| PM    | 16:30-18:30    | 2    | Network\TOD_FACTOR_PM    |
-| EV    | 18:30-27:00    | 8.5    | Network\TOD_FACTOR_EV    |
-
-In addition to the version file, two additional network related files are included in the inputs folder:
-
-1. Fares.csv – OD fares in the form FROMFAREZONE, TOFAREZONE, FARE (cents)
-2. linkSpeeds.csv – link congested speeds lookup table in the form PLANNO (facility type), SPEED (free flow speed), TOD (time-of-day), TODSPEED (congested speed)
-
-[Go to Top](Inputs#networks-and-zones)
-
-## Population Synthesizer
-
-The primary input for a scenario is the SOABM.ver VISUM master version file. This file contains the multiple zone systems, all zonal attributes, the highway network, and the transit network. The population synthesizer outputs the synthetic household and person files that are required for running the SOABM. These [tables](Inputs#popsyn-households) are below. The definitions for other PUMS variables can be found in the [2007-2011 ACS PUMS data dictionary](https://usa.ipums.org/usa/resources/codebooks/DataDict0711.pdf)
-
-### PopSyn Households File Example
-![](wiki_images/figure15.jpg)
-
-### PopSyn Households
-
-| Field     | Description     | Key     |
-|----------------|------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------|
-| tempId    | Unexpanded household ID    |  |
-| REGION    | META Geography code in   which HH is located    |  |
-| PUMA    | PUMA Geography code in   which HH is located    |         |
-| taz    | HH TAZ    |         |
-| maz    | HH MAZ; this will be   updated by the zoneChecker and the initial field will be copied to   maz_initial    |         |
-| finalPumsId    | HH ID generated during   population synthesis    |         |
-| finalweight    | HH weight generated during population synthesis    |  |
-| serialno    | Unique housing PUMS   record identifier    |  |
-| gqflag    | Dummy variable for gq population    | 0: general population   1: non-institutional gq population    |
-| gqtype    | Type of GQ record    | 0: general population   1: university gq record (placeholder)   2: military gq record (placeholder)   4: other civilian non-institutional gq record    |
-| htype    | Housing type    | 1: Single-family   2: Multi-family   3: Mobile-home   4: Duplex   999: GQ - Not applicable    |
-| nwrkrs_esr    | Number of workers in the   household    |         |
-| hhincAdj    | Household income adjusted   to 2010$s    |         |
-| hhchild    |         | 1: No children   2: One or more children   999: GQ - Not applicable    |
-| n    | Index of record within an   expanded household set. Ranges from 1 to finalweight    |         |
-| hhid    | Unique household ID    |         |
-| *    | Other PUMS HH fields    |         |
-
-### PopSyn Persons File Example
-![](wiki_images/figure16.jpg)
-
-### PopSyn Persons
-
-| Field     | Description     |     Key     |
-|----------------|-------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| tempId    | Unexpanded   household ID    |  |
-| REGION    | META   Geography code in which HH is located    |  |
-| PUMA    | PUMA   Geography code in which HH is located    |  |
-| taz    | HH TAZ     |  |
-| maz    | HH MAZ     |  |
-| WGTP    | PUMS housing   weight    |         |
-| finalPumsId    | Person   ID generated during population synthesis    |  |
-| finalweight    | HH   weight generated during population synthesis    |  |
-| serialno    | Unique   housing PUMS record identifier    |  |
-| sporder    | Person   number within HH    |  |
-| employed    | Is   person employed (based on ESR)    | 0: not employed   1: employed    |
-| soc    | Unified   2 digit soc codes (derived from multi-year pums SOC codes)    |  |
-| occp    | Occupation   code for this person    | 1: Management, Business, Science, and Arts   2: White Collar Service Occupations   3: Blue Collar Service Occupations   4: Sales and Office Support   5: Natural Resources, Construction, and Maintenance   6: Production, Transportation, and Material Moving   999: Not in labor force    |
-| gqflag    | Dummy   variable for gq population    | 0: general population   1: non-institutional gq population    |
-| gqtype    | Type of   GQ record    | 0:   general population   1: university gq record (placeholder)   2: military gq record (placeholder)   4: other civilian non-institutional gq record    |
-| n    | Index   of record within an expanded household set. Ranges from 1 to finalweight    |  |
-| perid    | Unique   person ID    |  |
-| hhid    | Unique   household ID    |  |
-| *    | Other   PUMS Person fields    |  |
-| majoruni    | Major   university student required for major university model    | 0=no;   1=yes    |
-
-## CVM and External Model
-
-The CVM and SWIM external model require a number of additional unique inputs, as described in the [tables](Inputs#cvm-specific-inputs) below.
-
-### CVM Specific Inputs 
-
-| File    | Description    |
-|-------------------------------|--------------------------------------------------------|
-| nonWorkAttr.csv    | Non-work trip attraction rates    |
-| nonWorkFriction.csv    | Non-work distribution friction factors    |
-| nonWorkProd_IntraTrips.csv    | Non-work trip production rates    |
-| TOD_Car.csv    | Time-of-day factors for car    |
-| TOD_MUTruck.csv    | Time-of-day factors for multi-unit trucks    |
-| TOD_Periods.csv    | Time-of-day factors for periods for demand matrices    |
-| TOD_SUTruck.csv    | Time-of-day factors for single unit trucks    |
-| workAttr.csv    | Work trip attraction rates    |
-| workFriction.csv    | Work distribution friction factors    |
-| workProd_IntraTrips.csv    | Work trip production rates    |
-
-### Swim External Model Specific Inputs
-
-| File    | Description    |
-|-----------------------------------|-------------------------------------------------------------------------|
-| swimControls.RData    | R data object of various SWIM external model settings     |
-| SWIM_JEMnR_TAZ_CW.csv    | SWIM zone to SOABM zone crosswalk     |
-| select_link_1_2010_outputs.zip    | SWIM assignment select link results at each SOABM external   station    |
-| selectLinks.csv    | Select link locations    |
-
-[Go to Top](Inputs#networks-and-zones)
-
 ## OR-RAMP Properties File
 
 OR-RAMP is controlled by a Java properties file. The table below identifies, describes, and provides an example for each of the variables expected to be in the properties file. After initially configuring the travel model, only a handful of these properties will be modified for a typical scenario analysis. The primary use for many of the properties is to facilitate software execution when calibrating the travel model and/or to locate and fix errors. Comments preceded with a pound (#) sign are ignored when reading in the properties file. 
@@ -337,7 +51,7 @@ OR-RAMP is controlled by a Java properties file. The table below identifies, des
 | Core model run properties                                              | Model.Random.Seed                                                 | Integer                    | 1                                                                    | Starting value for model random seed number (added to household IDs to   create unique random number for each household)                                                                                                                                                               |
 | Core model run: Accessibility                                          | acc.read.input.file                                               | Boolean                    | FALSE                                                                | Read the accessibilities as input instead of running the module                                                                                                                                                                                                                        |
 | Core model run: JPPF                                                   | distributed.task.packet.size                                      | Integer                    | 200                                                                  | JPPF distributed task packet size                                                                                                                                                                                                                                                      |
-| Core model run: HH Manager                                             | RunModel.RestartWithHhServer                                      | String                     | none                                                                 | model can be restarted with certain files already generated…..values   include 'none' (run whole model), 'uwsl', 'ao', 'stf'                                                                                                                                                           |
+| Core model run: HH Manager                                             | RunModel.RestartWithHhServer                                      | String                     | none                                                                 | model can be restarted with certain files already generated�..values   include 'none' (run whole model), 'uwsl', 'ao', 'stf'                                                                                                                                                           |
 | Core model run: Pre AO (2.1)                                           | RunModel.PreAutoOwnership                                         | Boolean                    | TRUE                                                                 | True or False whether to run this model component                                                                                                                                                                                                                                      |
 | Core model run: Work/school location   (2.2)                           | RunModel.UsualWorkAndSchoolLocationChoice                         | Boolean                    | TRUE                                                                 | True or False whether to run this model component                                                                                                                                                                                                                                      |
 | Core model run: Final AO (3.2)                                         | RunModel.AutoOwnership                                            | Boolean                    | TRUE                                                                 | True or False whether to run this model component                                                                                                                                                                                                                                      |
@@ -762,7 +476,7 @@ double[] exampleModeChoiceUtilities = exampleUec.solve(indexValues, exampleModeC
 In this example, the origin and destination of the traveler are being set in the Index Values object, which contains the index values used in the zone- and matrix-file indexing described in the UtilitySheet page. The person attributes are being set in the DMU object, which is an instance of the ExampleModeChoiceDMU class described above. The last argument is a boolean array (availFlag) which lets the solve method know which of the alternatives should be solved for; the availability flags can be used to speed up calculations but are not strictly necessary. The availability flag array is dimensioned by the number of alternatives and can be set to all true as a default.
 
 The UEC solve method returns an array of doubles dimensioned to the number of alternatives specified in the UtilitySheet. The array contains the sumproduct of each of the formulas and coefficients for each alternative, which is the utility for each alternative. This array can then be used with a logit model object to first compute alternative probabilities and then simulate choices.
-For a more thorough review of the UECs, refer to MTC’s excellent travel model [wiki](http://analytics.mtc.ca.gov/foswiki/Main/UtilityExpressionCalculator) 
+For a more thorough review of the UECs, refer to MTC�s excellent travel model [wiki](http://analytics.mtc.ca.gov/foswiki/Main/UtilityExpressionCalculator) 
 
 [Go to Top](Inputs#networks-and-zones)
 
@@ -819,7 +533,7 @@ For a more thorough review of the UECs, refer to MTC’s excellent travel model 
 
 If UniversityParkingLotChoiceModel.RunModel is set to true in the OR-RAMP properties, then the major university parking lot choice model will be run. The model only works if the MAZ data has square footage of major university space and the person file indicates which students are major university students. Note that in case this feature of the model is used, the enrollment should be zero for any MAZs that make up the major university, since the attraction of students to the university is controlled by the major university indicator field in the synthetic population person file rather than enrollment at the university. Also required is an input csv file containing number of spaces by MAZ and space type along with terminal times from the center of the lot to the edge. Informal lots are on-street spaces in non-university zones, to allow parking in a nearby neighborhood.   
 
-The model will choose a parking lot MAZ for each worker and student who travel to any of the university zones (the MAZs with university square footage) for work or university tours by auto tour mode. It will insert the parking lot as the first and last on-campus stop on their tour, which will be identified by a “Parking” purpose in the trip output file for the lot location. The model will also output a parking demand file (property Results.universityParkingDataFile) and an unmet demand file containing demand for parking that cannot be accommodated by available parking supply (UniversityParkingLotChoiceModel.UnmetParkingDemand.file).
+The model will choose a parking lot MAZ for each worker and student who travel to any of the university zones (the MAZs with university square footage) for work or university tours by auto tour mode. It will insert the parking lot as the first and last on-campus stop on their tour, which will be identified by a �Parking� purpose in the trip output file for the lot location. The model will also output a parking demand file (property Results.universityParkingDataFile) and an unmet demand file containing demand for parking that cannot be accommodated by available parking supply (UniversityParkingLotChoiceModel.UnmetParkingDemand.file).
 
 ### Parking Lots for Major Universities 
 
@@ -845,4 +559,4 @@ The various costs input into the model are summarized in [costs](Inputs#costs-1)
 | Link toll    | VISUM master version file SOABM.ver link attributes Toll_PrTSys(Dseg)    | 0 dollars    |
 | Auto operating cost    | Orramp.properties file for reference in the OR-RAMP UECs    | aoc.fuel =13.5   aoc.maintenance =6.3    |
 
-[Go to Top](Inputs#networks-and-zones)
+[Go to Top](CTRAMP#OR-RAMP-Properties-File)
