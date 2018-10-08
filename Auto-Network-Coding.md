@@ -23,7 +23,7 @@ The following specific link attributes must be coded onto the network for the vo
  - AUX_LANES: The number of auxiliary lanes on freeways 
  - MEDIAN: Type of median
 
-In addition to link attributes, a number of intersection (node) attributes must be reviewed and properly coded in order to properly capture intersection capacities.  Please see [Intersection Coding](https://github.com/RSGInc/SOABM/wiki/VDF-Specific-Network-Coding#intersection-coding) below for specific details.  For additional information on how the VDF is calculating delay, please see the [VDF Definition](https://github.com/RSGInc/SOABM/wiki/soabm-volume-delay-function-definition) page.
+In addition to link attributes, a number of intersection (node) attributes must be reviewed and properly coded in order to properly capture intersection capacities.  Please see [Intersection Coding](https://github.com/RSGInc/SOABM/wiki/Auto-Network-Coding#intersection-coding) below for specific details.  For additional information on how the VDF is calculating delay, please see the [VDF Definition](https://github.com/RSGInc/SOABM/wiki/soabm-volume-delay-function-definition) page.
 
 The following section describes how to code various aspects of the auto network.
 
@@ -55,7 +55,7 @@ Intersection edits focus on the Node and Turns Visum network elements. The follo
  - Lane lengths (signalized intersections only)
  - Intersection Configurations (signalized intersections only)
 
-In addition, some intersections require special attention due to separated through links. These intersections are addressed with [Main Nodes](https://github.com/RSGInc/SOABM/wiki/VDF-Specific-Network-Coding#main-nodes), as discussed in a following section.
+In addition, some intersections require special attention due to separated through links. These intersections are addressed with [Main Nodes](https://github.com/RSGInc/SOABM/wiki/Auto-Network-Coding#main-nodes), as discussed in a following section.
 
 ### Intersection Control Type
 
@@ -132,4 +132,13 @@ After editing the auto or non-motorized network, it is a good idea to check netw
 ### Network Shortest Path Search Check
 ![](wiki_images/figure27.jpg)
 
-2018-10-01
+The highway network is shown in below, with a detailed view of Medford and Grants Pass also shown.  
+
+![](wiki_images/figure9.jpg)
+VISUM HIGHWAY NETWORK
+
+![](wiki_images/figure10.jpg)
+MEDFORD HIGHWAY NETWORK
+
+![](wiki_images/figure11.jpg)
+GRANTS PASS HIGHWAY NETWORK

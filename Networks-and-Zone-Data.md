@@ -1,7 +1,7 @@
 The primary input for a scenario is the SOABM.ver VISUM master version file.  This file contains the multiple zone systems, all zonal attributes, the highway network, and the transit network.  Note that all dollar inputs are in $2010. 
 The version file uses the following VISUM network objects:
 1. Nodes – network nodes, with the attributes required in [Node Attributes](Networks-and-Zone-Data#Node-Attributes).
-2. Main Nodes - network nodes representing intersections at arterials coded as one-way streets. See [VDF Coding](https://github.com/RSGInc/SOABM/wiki/VDF-Specific-Network-Coding) for details.
+2. Main Nodes - network nodes representing intersections at arterials coded as one-way streets. See [VDF Coding](https://github.com/RSGInc/SOABM/wiki/auto-Network-Coding) for details.
 3. Links – network links, with the attributes required in [Link Attributes](Networks-and-Zone-Data#link-attributes). See [VDF Definition](https://github.com/RSGInc/SOABM/wiki/soabm-volume-delay-function-definition) for how link attributes are used in the volume-delay function. 
 4. Turns – network turns, with no required attributes except for setting TSysSet=empty for prohibited turns.
 5. Zones – TAZS, with the attributes required in [TAZ (ZONE) Attributes](Networks-and-Zone-Data#taz-zone-attributes).  TAZs in SOABM are only for use auto skims and assignment and therefore do not contain land use data.  External TAZs are numbered 1-99 and internal TAZs are 100+.  Note that MAZ's are smaller than TAZs, but are stored in Main Zones instead of zones because MAZs don't require connectors, and TAZs do.
@@ -25,12 +25,12 @@ The version file uses the following VISUM network objects:
 | ControlType       | The type of Control at the Intersection, available options:
 |                   | unknown - this is the default setting and is used for all local intersections and shaping nodes. The large majority of nodes are left as unknown.
 |                   | Uncontrolled - currently uncontrolled is used in a similar way as unknown, but ideally the network would be cleaned to a point where the Uncontrolled label was only used for intersection known to have no control (so the default should remain unknown, unless the intersection is specifically uncontrolled.
-|                   | Two-way stop - the user needs to ensure that the major flow is properly set (see [VDF Network Coding](https://github.com/RSGInc/SOABM/wiki/vdf-specific-network-coding) for more details).
+|                   | Two-way stop - the user needs to ensure that the major flow is properly set (see [VDF Network Coding](https://github.com/RSGInc/SOABM/wiki/auto-network-coding) for more details).
 |                   | Two-way yield - current very few exist on the network.  Only use in known locations of a yield sign.  As with Two-way stops, the major flow needs to be review and properly set.
-|                   | Signalized - all signalized intersections need to be coded properly, with the major flow reviewed and a number of other details as specified in [VDF Network Coding](https://github.com/RSGInc/SOABM/wiki/vdf-specific-network-coding). 
+|                   | Signalized - all signalized intersections need to be coded properly, with the major flow reviewed and a number of other details as specified in [VDF Network Coding](https://github.com/RSGInc/SOABM/wiki/auto-network-coding). 
 |                   | All-way stop - All all-way stops should be captured, no other additional detail is needed at all-way stops.
 |                   | Roundabout - current not used, but it's hoped that roundabouts will get a unique congestion treatment with further development.  So this intersections with roundabout should be faithfully coded.  Roundabouts drawn with more than one node should be aggregated using a main node.
-|                   | Note that all controlled intersections drawn with more than one node should be aggregated using a main node (see [VDF Network Coding](https://github.com/RSGInc/SOABM/wiki/vdf-specific-network-coding) for more details).                                                                                                                                                                             
+|                   | Note that all controlled intersections drawn with more than one node should be aggregated using a main node (see [VDF Network Coding](https://github.com/RSGInc/SOABM/wiki/auto-network-coding) for more details).                                                                                                                                                                             
 
 ### Link Attributes
 

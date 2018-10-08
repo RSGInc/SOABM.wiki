@@ -11,6 +11,15 @@ There are several inter-related components that are used to represent transit ac
  
 Before attempting to edit transit networks, it is important to understand how transit skimming and assignment works in the SOABM. Unlike many trip-based models, the SOABM uses Transit Access Points (TAPs) as 'dummy' zone centroids for transit skims. TAPs are centroids that represent one or more transit stops. For the SOABM model, all stops were used as TAPs since there were less than 500 total stops in the transit network. However, TAPs do not necessarily have to be coded uniquely for each stop; one TAP can be connected to multiple stops.
 
+The VISUM stop model (shown below) is used as follows: 1) stop points – transit stop locations, 2) stop areas – TAPs, and 3) stops – groups of stop areas for virtual transferring.  
+
+Transit walk transferring is also allowed by the assignment and skimming procedures if desired.  
+
+Since Stop Areas are converted to VISUM zones for TAP skimming and assignment, a stop area to nearest network node connector is built on-the-fly.  
+
+![](wiki_images/figure12.jpg)
+FIGURE 4 - VISUM STOP MODEL
+
 Transit skims are built between TAPs instead of TAZs, and transit walk and drive times are automatically calculated by Python scripts between each MAZ and TAP within a certain distance. Three sets of transit skims are built:
 
  - Set 1: 'Local only': This TAP set only includes local bus
@@ -78,4 +87,10 @@ TAPs must be coded by the user in addition to the transit route, according to th
 4) Line Routes should be reviewed to ensure that they correctly cross (access) the Stops (TAPs) along their route.  Riders can only access the transit line at the TAP, so if the line misses the TAP, that area won't have access to the line, even if it goes through there area.
 5) When adding new Stops (TAPs), special care is needed to ensure that the sequential numbering of the Stop Areas is retained (no gaps in the numbering; 454 Stop Areas, means that the next Stop Area is numbered 455, not 456, 500, or some other number).
 
-2018-10-01
+The Grants Pass and Medford transit networks are shown below.  
+
+![](wiki_images/figure13.jpg)
+GRANTS PASS TRANSIT NETWORK
+
+![](wiki_images/figure14.jpg)
+MEDFORD TRANSIT NETWORK

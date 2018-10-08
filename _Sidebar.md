@@ -3,7 +3,7 @@
 ## Guides
   * [[Getting Started]]
   * [[Networks and Zone Data]]
-  * [VDF Network Coding](vdf-specific-network-coding)
+  * [Auto Network Coding](auto-network-coding)
   * [VDF Definition](soabm-volume-delay-function-definition)
   * [Transit Network Coding](transit-network-coding)
   * [Non-motorized Network Coding](non-motorized-network-coding)

@@ -95,11 +95,11 @@ The first set of skims created are the TAZ (auto) skims. The TAZ skims are creat
    2. Set time-of-day link capacity based on number of lanes (LANES_[TOD], capacity per lane (LANECAP), and time-of-day (NETWORK\TOD_FACTOR_[TOD])
    3. Saves V0PrT to FFSPEED so it can be used in subsequent iterations of skimming.
    4. Set the time-of-day link speed [TOD]_SPEED using the [linkSpeeds.csv input file](https://github.com/RSGInc/SOABMTest/tree/master/inputs), which looks up a time-of-day speed based on link PLANNO (facility type), SPEED (free flow speed), and TOD (time-of-day).
-   5. Calculates and output skims in OMX format, as defined in [TAZ Skim Matrices](Model-#taz-skim-matrices---taz_skim_dseg-_todomx).  
+   5. Calculates and output skims in OMX format, as defined in [TAZ Skim Matrices](Model-Outputs#taz-skim-matrices---taz_skim_dseg-_todomx).  
    6. The procedures define the link generalized cost by demand segment and volume-delay functions under Calculate + Procedures + General Procedure Settings + PrT Settings + Impedance & Volume-delay functions as:
       * GenCost = 1 * Tcur_PrTSys([DSEG]) + (3600/[VOT]) * Toll_PrTSys([DSEG])
       * VOT = Value-of-time, currently $25/hour; The value is coded as 144 since 3600/25 = 144.
-      * VDF = BPR(0.2, 10); connectors have fixed travel times
+      * VDF = [Modified BPR](soabm-volume-delay-function-definition); connectors have fixed travel times
 
 4) Save the version file, which includes the skims, to outputs\networks\taz_skim_[TOD] _speed.ver
 5) Creates the TAZ to TAP drive access time information for drive transit impedance. The procedure gets the SOV time, distance, and toll skims, as well as the list of TAPs with CANPNR=1 (true). It then assigns each TAP centroid to the nearest TAZ centroid. This information is written to the outputs/skims/tap_data.csv file required by CT-RAMP. The final step is to loop through all TAZs and TAPs with CANPNR=1 and write data for the interchanges that are within the max distance. The procedure has a different max distance by transit sub-mode, which is currently set to 4 miles for local bus.  The results are written to outputs/skims/drive_taz_tap.csv. See [Taps Input File](Model-Outputs#taps-input-file-for-or-ramp---tap_datacsv) and [TAZ to near TAPs](Model-Outputs#taz-to-near-taps-impedances-for-drive-transit---drive_taz_tapcsv) for more information on the output files.
@@ -192,7 +192,7 @@ The OR-RAMP model flow chart is shown in [Activity-Based Model](activity-based-m
 * [MAZ to MAZ distance by non-motorized mode](Model-Outputs#maz-to-maz-distances-bike-and-walk---maz2maz_bikewalkcsv) – outputs/skims/maz2maz_[walk|bike].csv
 * [TAP to MAZ distance by non-motorized mode](Model-Outputs#tap-to-maz-distances-bike-and-walk---tap2maz_bikewalkcsv) – outputs/skims/tap2maz_[walk|bike].csv
 * [Drive TAZ to TAP impedances for transit auto access/egress](Model-Outputs#taz-to-near-taps-impedances-for-drive-transit---drive_taz_tapcsv) – outputs/skims/drive_taz_tap.csv
-* [Model parameters/coefficients](Inputs#uec-files-1) – uec/*.*
+* [Model parameters/coefficients](Activity-Based-Model#uec-files) – uec/*.*
 
 The key outputs of OR-RAMP are:
 * [Individual tour file (one record per individual tour)](Model-Outputs#individual-tours-file---indivtourdata_iterationcsv) - outputs/other/indivTourData_[iteration].csv
@@ -248,30 +248,30 @@ The next step in the model is to assign the trip demand matrices to the network 
 
 The TAZ skims are created by calling the taz_skim entry point in the SOABM.py Python script. The taz_skim call of the script does the following by time-of-day:
 
-7) Starts VISUM via the Python win32 COM server
-8) Loads the outputs/networks/taz_skim_[TOD]_speed.ver version file created earlier
-9) Loads and run the TAZ skimming procedures stored in config/visum/taz_skim_[TOD].par.  The procedures do the following:
+1) Starts VISUM via the Python win32 COM server
+2) Loads the outputs/networks/taz_skim_[TOD]_speed.ver version file created earlier
+3) Loads and run the TAZ skimming procedures stored in config/visum/taz_skim_[TOD].par.  The procedures do the following:
    1. Set time-of-day link number of lanes based on the generic number of lanes
    2. Set time-of-day link capacity based on number of lanes (LANES_[TOD], capacity per lane (LANECAP), and time-of-day (NETWORK\TOD_FACTOR_[TOD])
    3. Set link speed using FFSPEED set earlier as V0PrT
    4. Runs equilibrium assignment with a relative gap of 10-4, 100 iterations, and warm starting
    5. Calculates and output skims in OMX format, as defined in [TAZ Skims Matrices](Model-Outputs#taz-skim-matrices---taz_skim_dseg-_todomx).  
    6. The settings are the same as the previous skimming procedures
-10) Save the version file, which includes the skims and assignment paths, to outputs\networks\taz_skim_[TOD] _speed.ver
-11) Creates the same TAZ to TAP drive access time information file as before
-12) Closes VISUM
+4) Save the version file, which includes the skims and assignment paths, to outputs\networks\taz_skim_[TOD] _speed.ver
+5) Creates the same TAZ to TAP drive access time information file as before
+6) Closes VISUM
 
 ### TAP SKIMS
 The TAP skims are created by calling the tap_skim entry point in the SOABM.py Python script.  The tap_skim call of the script does the following by time-of-day and skim set:
 
-10) Starts VISUM via the Python win32 COM server
-11) Loads the outputs/networks/taz-skim-[TOD]-speed.ver version file and writes the link speeds to a CSV file for updating the transit run times - outputs/networks/taz-skim-[TOD]-speed-linkspeeds.csv. The link speed used in the VCur_PrTSys(HOV3Toll) attribute (see [TAZ Assignment Speeds](Model-Outputs#taz-assignment-speeds-for-transit-assignment---taz-skim-tod-_speed-linkspeedscsv)).
-12) Loads the outputs/networks/tap_skim_initial_speed_set[SETID].ver version file created earlier and loads the link speeds written out earlier into the link V0PrT attribute in order to set the transit runtimes as a function of the highway congested link times.
-13) Loads and runs the config/visum/tap_skim_[TOD].par procedure file to calculate the transit run and dwell times and skims using the same function as before.  This time it assigns trips as opposed to using a very small number of trips for one OD pair.
-14) Writes the skims to OMX files using the [config/visum/tap_skim_[TOD]_set[SETID].par file](https://github.com/RSGInc/SOABM/tree/master/template/config/visum). The skims are defined in [Tap Skim Matrices](Model-Outputs#tap-skim-matrices---tap_skim_tod-_setsetidomx).
-15) Save the version file, which includes the skims, to outputs/networks/tap_skim_[TOD]_speed_set[SETID].ver
-16) Revises skims across skim sets that have duplicate levels-of-service like before.
-17) Closes VISUM
+1) Starts VISUM via the Python win32 COM server
+2) Loads the outputs/networks/taz-skim-[TOD]-speed.ver version file and writes the link speeds to a CSV file for updating the transit run times - outputs/networks/taz-skim-[TOD]-speed-linkspeeds.csv. The link speed used in the VCur_PrTSys(HOV3Toll) attribute (see [TAZ Assignment Speeds](Model-Outputs#taz-assignment-speeds-for-transit-assignment---taz-skim-tod-_speed-linkspeedscsv)).
+3) Loads the outputs/networks/tap_skim_initial_speed_set[SETID].ver version file created earlier and loads the link speeds written out earlier into the link V0PrT attribute in order to set the transit runtimes as a function of the highway congested link times.
+4) Loads and runs the config/visum/tap_skim_[TOD].par procedure file to calculate the transit run and dwell times and skims using the same function as before.  This time it assigns trips as opposed to using a very small number of trips for one OD pair.
+5) Writes the skims to OMX files using the [config/visum/tap_skim_[TOD]_set[SETID].par file](https://github.com/RSGInc/SOABM/tree/master/template/config/visum). The skims are defined in [Tap Skim Matrices](Model-Outputs#tap-skim-matrices---tap_skim_tod-_setsetidomx).
+6) Save the version file, which includes the skims, to outputs/networks/tap_skim_[TOD]_speed_set[SETID].ver
+7) Revises skims across skim sets that have duplicate levels-of-service like before.
+8) Closes VISUM
 
 ## Step 9 – Check for Completion
  
