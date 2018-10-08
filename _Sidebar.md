@@ -13,19 +13,11 @@
   * [Commercial Vehicle Model](CVM)
   * [External Model](external-model)
   * [[Shadow Pricing Mechanism]]
-### [[Model Outputs]]
-  * [VISUM Export Data](Model-Outputs#visum-export-data)
-  * [CVM and External Model](Model-Outputs#cvm-and-external-model)
-  * [Skims](Model-Outputs#skims)
-  * [Trip Lists](Model-Outputs#trip-lists)
-  * [Demand Matrices](Model-Outputs#demand-matrices)
-  * [Assignments](Model-Outputs#assignments)
-  * [Other CT-RAMP Outputs](Model-Outputs#other-ct-ramp-outputs)
-  * [Model Logging/Trace Results](Other#model-loggingtrace-results)
 ### [[Model Description]]
   * [Model Steps](Model-Steps)
   * [Activity-based Model](activity-based-model)
- ### Appendix
+  * [Model Outputs](Model-Outputs)
+### Appendix
   * [Methodology for Developing TAZ Boundaries](Model-Development#methodology-for-developing-taz-boundaries)
   * [Methodology for Developing MAZ Boundaries](Model-Development#methodology-for-developing-maz-boundaries)
   * [Methodology for Developing TAPS](Model-Development#methodology-for-developing-taps)

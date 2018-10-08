@@ -10,10 +10,10 @@ OR-RAMP MODEL FLOW
 1. Population Synthesis  
 A synthetic population is created that samples households and persons from Census Public Use Microdata Sample (PUMS) or American Community Survey (ACS) data.  
 2. Long-Term Models
-1. 1. Usual Workplace/School Location Choice:  This model component chooses the usual workplace for each worker in the synthetic population, and the school location for each student.  
+1.1. Usual Workplace/School Location Choice:  This model component chooses the usual workplace for each worker in the synthetic population, and the school location for each student.  
 3. Medium-Term Mobility Models
-3.1 Free Parking Eligibility:  This model component determines the free parking eligibility status of each worker who works in a parking-constrained area (a zone with daily parking costs).  The choices are fully reimbursed, partially reimbursed, or not reimbursed.  Workers who are partially reimbursed draw the percent of daily parking reimbursement from a distribution.
-3.2 Car Ownership: This model component chooses the number of autos owned by each household.
+3.1. Free Parking Eligibility:  This model component determines the free parking eligibility status of each worker who works in a parking-constrained area (a zone with daily parking costs).  The choices are fully reimbursed, partially reimbursed, or not reimbursed.  Workers who are partially reimbursed draw the percent of daily parking reimbursement from a distribution.
+3.2. Car Ownership: This model component chooses the number of autos owned by each household.
 4. Daily Models
 4.1. Coordinated Daily Activity Pattern Model:  This model chooses the main activity\travel pattern for each household member. The alternatives are Mandatory (at least one work\school tour), Non-mandatory (no mandatory tours but at least one non-mandatory tour) or Stay-at-Home.  The model also predicts the presence or absence of fully-joint tours.
 4.2. Mandatory Tour Models

@@ -183,10 +183,10 @@ For SOABM, all three processes are run on the same machine.  OR-RAMP can be setu
 
 The OR-RAMP model flow chart is shown in [Activity-Based Model](activity-based-model).  The model starts with long-term and mobility choice models such as auto ownership and usual work and school location choice.  Next, the model simulates a typical day of travel for each individual in the region.  It starts with day pattern – whether a person stays at home on the simulation day, makes mandatory travel (work and/or school), and/or non-mandatory travel. For each type of travel, it then generates tours and assigns all the required attributes – purpose, destination, time-of-day, and mode.  After generating tours, each tour is processed to assign the number of stops along the tour, their purpose, location, and time-of-day.  These stops are then processed as trips to assign mode and parking location.  Finally, trips are aggregated into demand matrices for assignment at the TAZ and TAP level in VISUM.
 
-[OR-RAMP Properties File](Inputs#or-ramp-properties-file) presents the properties in the OR-RAMP properties file.  The following are the key inputs to model:
-* [MAZ data](Outputs#network-and-zone-data) – inputs/maz_data_export.csv
-* [Population synthesizer households](Inputs#popsyn-households) – inputs/households.csv
-* [Population synthesizer persons](Inputs#popsyn-persons) – inputs/persons_sorted_uni.csv
+[OR-RAMP Properties File](activity-based-model#or-ramp-properties-file) presents the properties in the OR-RAMP properties file.  The following are the key inputs to model:
+* [MAZ data](Model-Outputs#visum-export-data) – inputs/maz_data_export.csv
+* [Population synthesizer households](Running-the-Population-Synthesizer#household-file-format) – inputs/households.csv
+* [Population synthesizer persons](Running-the-Population-Synthesizer#person-file-format) – inputs/persons_sorted_uni.csv
 * [TAZ skims by mode and period](Outputs#taz-skim-matrices---taz_skim_dseg-_todomx) – outputs/skims/taz_skim_[MODE]_[TOD].omx
 * [TAP skims by period and set ID](Outputs#tap-skim-matrices---tap_skim_tod-_setsetidomx) – outputs/skims/tap_skim_[TOD]_set[SETID].omx
 * [MAZ to MAZ distance by non-motorized mode](Outputs#maz-to-maz-distances-bike-and-walk---maz2maz_bikewalkcsv) – outputs/skims/maz2maz_[walk|bike].csv
