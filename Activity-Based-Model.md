@@ -1,11 +1,11 @@
 ## Activity-Based Model Components
 
-The OR-RAMP model flow chart is shown in Figure 6. The model starts with long-term and mobility choice models such as auto ownership and usual work and school location choice.  Next, the model simulates a typical day of travel for each individual in the region.  It starts with day pattern – whether a person stays at home on the simulation day, makes mandatory travel (work and/or school), and/or non-mandatory travel.  For each type of travel, it then generates tours and 
+The OR-RAMP model flow chart is shown in the figure below. The model starts with long-term and mobility choice models such as auto ownership and usual work and school location choice.  Next, the model simulates a typical day of travel for each individual in the region.  It starts with day pattern – whether a person stays at home on the simulation day, makes mandatory travel (work and/or school), and/or non-mandatory travel.  For each type of travel, it then generates tours and assigns all the required attributes – purpose, destination, time-of-day, and mode.  After generating tours, each tour is processed to assign the number of stops along the tour, their purpose, location, and time-of-day.  These stops are then processed as trips to assign mode and parking location.  Finally, trips are aggregated into demand matrices for assignment at the TAZ and TAP level in VISUM. Each model component is described briefly below.  
 
 ![](wiki_images/figure6.jpg)
-FIGURE 6 - OR-RAMP MODEL FLOW
 
-assigns all the required attributes – purpose, destination, time-of-day, and mode.  After generating tours, each tour is processed to assign the number of stops along the tour, their purpose, location, and time-of-day.  These stops are then processed as trips to assign mode and parking location.  Finally, trips are aggregated into demand matrices for assignment at the TAZ and TAP level in VISUM. Each model component is described briefly below.  
+OR-RAMP MODEL FLOW
+
 
 1. Population Synthesis  
 A synthetic population is created that samples households and persons from Census Public Use Microdata Sample (PUMS) or American Community Survey (ACS) data.  
@@ -49,8 +49,9 @@ A synthetic population is created that samples households and persons from Censu
 7.	Emissions Calculator (not implemented):
 7.1.	VMT Allocation Model:  Predicts vehicle-miles of travel on each household vehicle 
  
-As shown in Figure 7, the CT-RAMP software for the microsimulation components of the model relies on the Common Modeling Framework (CMF), a collection of Java libraries specifically designed for the implementation of disaggregate travel demand models.  The OR-RAMP ABM utilizes the CT-RAMP Java package, which contains model logic, choice model structure, and model flow, while utility equations and model inputs and outputs specific to OR-RAMP are contained in Utility Expression Calculator (UEC) files.  These Excel-based files open up the models so the model parameters (in particular, all coefficients of choice utilities for each variable), input filenames with all population, employment, land-use, and level-of-service data, etc. can be easily accessed which helps prevent errors and makes the model equations more accessible.  The CT-RAMP package is in the ABM setup.
+As shown in the figure below, the CT-RAMP software for the microsimulation components of the model relies on the Common Modeling Framework (CMF), a collection of Java libraries specifically designed for the implementation of disaggregate travel demand models.  The OR-RAMP ABM utilizes the CT-RAMP Java package, which contains model logic, choice model structure, and model flow, while utility equations and model inputs and outputs specific to OR-RAMP are contained in Utility Expression Calculator (UEC) files.  These Excel-based files open up the models so the model parameters (in particular, all coefficients of choice utilities for each variable), input filenames with all population, employment, land-use, and level-of-service data, etc. can be easily accessed which helps prevent errors and makes the model equations more accessible.  The CT-RAMP package is in the ABM setup.
 
+![](wiki_images/figure7.jpg)
 
 ## OR-RAMP Properties File
 
