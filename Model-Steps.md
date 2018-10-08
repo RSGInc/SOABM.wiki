@@ -29,7 +29,7 @@ The first step in the model process is to build the TAZ, TAP, and MAZ networks f
 The first network created is the TAZ network, which is used for auto skims. This network is created using the taz_initial entry point in the [SOABM.py Python script](https://github.com/RSGInc/SOABM/blob/master/template/scripts/SOABM.py). The taz_initial call of the script does the following:
 1) Starts VISUM via the Python win32 COM server
 2) Loads the inputs/SOABM.ver master version file
-3) Codes TAZs connectors. Coding TAZ connectors starts by finding all candidate nodes, which are network nodes that serve arterial and collector link facility types (see [Link Attributes](Inputs#link-attributes)). Next, the procedure creates a TAZ connector for up to the four closest candidate nodes and calculates the travel time at 25 mph. The final step is to go back through the set of connectors generated and remove any that are too close to one another. Connectors are deemed too close if their network nodes are within 500 feet of one another. This procedure generated a reasonable set of TAZ connectors that ODOT further edited. As a result of the manual revisions to the connectors, the codeTAZConnectors() function that implements this step is currently commented out in the script.
+3) Codes TAZs connectors. Coding TAZ connectors starts by finding all candidate nodes, which are network nodes that serve arterial and collector link facility types (see [Link Attributes](Networks-and-Zone-Data#link-attributes)). Next, the procedure creates a TAZ connector for up to the four closest candidate nodes and calculates the travel time at 25 mph. The final step is to go back through the set of connectors generated and remove any that are too close to one another. Connectors are deemed too close if their network nodes are within 500 feet of one another. This procedure generated a reasonable set of TAZ connectors that ODOT further edited. As a result of the manual revisions to the connectors, the codeTAZConnectors() function that implements this step is currently commented out in the script.
 4) Save the version file for TAZ skimming to [outputs\networks\taz_skim_initial.ver](https://github.com/RSGInc/SOABM/tree/master/template/outputs/networks)
 5) Closes VISUM
 
@@ -42,7 +42,7 @@ The second network created is the TAP network, which is used for transit skims f
 3) Assigns VISUM stops areas (TAPs) to transit access nodes so trips can get from TAPs to the network. The results are essentially transit access connectors. The procedure selects all candidate network nodes (all links except for freeways and ramps) and then assigns each stop area to the closest candidate node by setting the StopArea’s NodeNo attribute.  
 4) Switches the VISUM Zone objects from TAZs to TAPs.  The initial SOABM version file has Zones coded as TAZs and transit stop areas coded as TAPs. In order to generate TAP to TAP skims, the procedure deletes the TAZ zones and creates TAP zones. Each stop area X and Y is used to create a new zone X and Y centroid. Then a zone connector is created to the previously defined transit access node. The travel time is calculated at 3 mph.  
 5) Save the version file for TAP skimming to outputs\networks\tap_skim_initial.ver
-6) Creates the TAP lines file – outputs\skims\tapLines.csv.  The [TAP lines file](Outputs#tap-lines-csv-file-for-or-ramp---taplinescsv) contains a list of the line routes served at each TAP (stop area). This file is used by CT-RAMP to trim the available set of boarding and alighting stops to consider when doing transit virtual path building.  Only stops that are further away and serve new lines are considered when building walk-transit paths. 
+6) Creates the TAP lines file – outputs\skims\tapLines.csv.  The [TAP lines file](Model-Outputs#tap-lines-csv-file-for-or-ramp---taplinescsv) contains a list of the line routes served at each TAP (stop area). This file is used by CT-RAMP to trim the available set of boarding and alighting stops to consider when doing transit virtual path building.  Only stops that are further away and serve new lines are considered when building walk-transit paths. 
 7) Creates the fare matrix – outputs\skims\fare.omx. Fares are modeled as TAP to TAP OD and assigned using the StopArea FAREZONE attribute and the input [fares.csv file](https://github.com/RSGInc/SOABMTest/tree/master/inputs). Each StopArea is coded as either Grants Pass or Rogue Valley. The fares.csv file includes fares by OD in the form of FROMFAREZONE, TOFAREZONE, and FARE.  
 8) Closes VISUM
 
@@ -66,12 +66,12 @@ The third network created is the MAZ network, which is used to calculate non-mot
 7) Save the version file for MAZ skimming to outputs\networks\maz_skim_initial.ver
 8) Creates the CT-RAMP sub-model destination alternative files in the output folder.   
 
-   1. ParkLocationAlts.csv – Alt, MAZ, ParkArea type (see [Park Location Alternatives](Outputs#park-locations-alternatives-for-or-ramp---parklocationaltscsv))
-   2. DestinationChoiceAlternatives.csv -  Alt, MAZ, TAZ (see [Destination Choice Alternatives](Outputs#destination-choice-alternatives-for-or-ramp---destinationchoicealternativescsv))
-   3. SoaTazDistAlternatives.csv – Alt, TAZ (see [Sample of Alternatives](Outputs#sample-of-alternatives-taz-distances-alternatives-for-or-ramp---soatazdistalternativescsv))
-   4. ParkLocationSampleAlts.csv – Alt, MAZ (see [Park Location Sampling](Outputs#park-location-sampling-alternatives-for-or-ramp---parklocationsamplealtscsv))
+   1. ParkLocationAlts.csv – Alt, MAZ, ParkArea type (see [Park Location Alternatives](Model-Outputs#park-locations-alternatives-for-or-ramp---parklocationaltscsv))
+   2. DestinationChoiceAlternatives.csv -  Alt, MAZ, TAZ (see [Destination Choice Alternatives](Model-Outputs#destination-choice-alternatives-for-or-ramp---destinationchoicealternativescsv))
+   3. SoaTazDistAlternatives.csv – Alt, TAZ (see [Sample of Alternatives](Model-Outputs#sample-of-alternatives-taz-distances-alternatives-for-or-ramp---soatazdistalternativescsv))
+   4. ParkLocationSampleAlts.csv – Alt, MAZ (see [Park Location Sampling](Model-Outputs#park-location-sampling-alternatives-for-or-ramp---parklocationsamplealtscsv))
 
-9) Writes the MAZ land use data output file to inputs\maz_data_export.csv.  This is the key land use input file to CT-RAMP and contains the fields in [MAZ Data File Export](Outputs#maz-data-file-export-from-visum--inputsmaz_data_exportcsv).
+9) Writes the MAZ land use data output file to inputs\maz_data_export.csv.  This is the key land use input file to CT-RAMP and contains the fields in [MAZ Data File Export](Model-Outputs#maz-data-file-export-from-visum--inputsmaz_data_exportcsv).
 10) Closes VISUM
 
 [Go to Top](Model-Steps#model-flow)
@@ -95,14 +95,14 @@ The first set of skims created are the TAZ (auto) skims. The TAZ skims are creat
    2. Set time-of-day link capacity based on number of lanes (LANES_[TOD], capacity per lane (LANECAP), and time-of-day (NETWORK\TOD_FACTOR_[TOD])
    3. Saves V0PrT to FFSPEED so it can be used in subsequent iterations of skimming.
    4. Set the time-of-day link speed [TOD]_SPEED using the [linkSpeeds.csv input file](https://github.com/RSGInc/SOABMTest/tree/master/inputs), which looks up a time-of-day speed based on link PLANNO (facility type), SPEED (free flow speed), and TOD (time-of-day).
-   5. Calculates and output skims in OMX format, as defined in [TAZ Skim Matrices](Outputs#taz-skim-matrices---taz_skim_dseg-_todomx).  
+   5. Calculates and output skims in OMX format, as defined in [TAZ Skim Matrices](Model-#taz-skim-matrices---taz_skim_dseg-_todomx).  
    6. The procedures define the link generalized cost by demand segment and volume-delay functions under Calculate + Procedures + General Procedure Settings + PrT Settings + Impedance & Volume-delay functions as:
       * GenCost = 1 * Tcur_PrTSys([DSEG]) + (3600/[VOT]) * Toll_PrTSys([DSEG])
       * VOT = Value-of-time, currently $25/hour; The value is coded as 144 since 3600/25 = 144.
       * VDF = BPR(0.2, 10); connectors have fixed travel times
 
 4) Save the version file, which includes the skims, to outputs\networks\taz_skim_[TOD] _speed.ver
-5) Creates the TAZ to TAP drive access time information for drive transit impedance. The procedure gets the SOV time, distance, and toll skims, as well as the list of TAPs with CANPNR=1 (true). It then assigns each TAP centroid to the nearest TAZ centroid. This information is written to the outputs/skims/tap_data.csv file required by CT-RAMP. The final step is to loop through all TAZs and TAPs with CANPNR=1 and write data for the interchanges that are within the max distance. The procedure has a different max distance by transit sub-mode, which is currently set to 4 miles for local bus.  The results are written to outputs/skims/drive_taz_tap.csv. See [Taps Input File](Outputs#taps-input-file-for-or-ramp---tap_datacsv) and [TAZ to near TAPs](Outputs#taz-to-near-taps-impedances-for-drive-transit---drive_taz_tapcsv) for more information on the output files.
+5) Creates the TAZ to TAP drive access time information for drive transit impedance. The procedure gets the SOV time, distance, and toll skims, as well as the list of TAPs with CANPNR=1 (true). It then assigns each TAP centroid to the nearest TAZ centroid. This information is written to the outputs/skims/tap_data.csv file required by CT-RAMP. The final step is to loop through all TAZs and TAPs with CANPNR=1 and write data for the interchanges that are within the max distance. The procedure has a different max distance by transit sub-mode, which is currently set to 4 miles for local bus.  The results are written to outputs/skims/drive_taz_tap.csv. See [Taps Input File](Model-Outputs#taps-input-file-for-or-ramp---tap_datacsv) and [TAZ to near TAPs](Model-Outputs#taz-to-near-taps-impedances-for-drive-transit---drive_taz_tapcsv) for more information on the output files.
 6) Closes VISUM
 
 ### MAZ SKIMS
@@ -111,13 +111,13 @@ The second set of “skims” created are the MAZ (non-motorized) skims. The MAZ
 
 1) Starts VISUM via the Python win32 COM server
 2) Loads the outputs/networks/maz_skim_initial.ver version file
-3) Creates the MAZ to TAP output files – outputs/skims/tap2maz_[walk|bike].csv (see [TAP to MAZ DIstances](Outputs#tap-to-maz-distances-bike-and-walk---tap2maz_bikewalkcsv)). The procedure loops by TAP node and runs the VISUM Isochrone procedure to code the travel distance from the TAP node to all network elements (including MAZ centroids). The setting by mode are:
+3) Creates the MAZ to TAP output files – outputs/skims/tap2maz_[walk|bike].csv (see [TAP to MAZ DIstances](Model-Outputs#tap-to-maz-distances-bike-and-walk---tap2maz_bikewalkcsv)). The procedure loops by TAP node and runs the VISUM Isochrone procedure to code the travel distance from the TAP node to all network elements (including MAZ centroids). The setting by mode are:
 
    1. Walk - 3 mph and 2 miles max
    2. Bike – 10 mph and 5 miles max 
 
 4) Loads and run the MAZ to MAZ skimming procedures stored in [config/visum/maz_skim_[walk|bike].par](https://github.com/RSGInc/SOABM/tree/master/template/config/visum). The output distance skim is stored in the version file. The walk network is all links with walk in the TSysSet. The bike network is all links with bike in the TSysSet.
-5) Creates the nearby MAZ file by looping through cells in the MAZ to MAZ skim matrix and writing to the output CSV file all OD pairs less than the maximum distances. The output file is outputs/skims/maz2maz_[walk|bike].csv (as defined in [MAZ to MAZ Distances](Outputs#maz-to-maz-distances-bike-and-walk---maz2maz_bikewalkcsv)).
+5) Creates the nearby MAZ file by looping through cells in the MAZ to MAZ skim matrix and writing to the output CSV file all OD pairs less than the maximum distances. The output file is outputs/skims/maz2maz_[walk|bike].csv (as defined in [MAZ to MAZ Distances](Model-Outputs#maz-to-maz-distances-bike-and-walk---maz2maz_bikewalkcsv)).
 6) Save the version [file], which includes the swalkkims, to outputs\networks\maz_skim_[walk|bike].ver
 7) Closes VISUM
 
@@ -126,7 +126,7 @@ The second set of “skims” created are the MAZ (non-motorized) skims. The MAZ
 The third set of skims created are the TAP (transit stop-to-stop) skims. The TAP skims are created by calling the tap_skim_speed entry point in the SOABM.py Python script. The tap_skim_speed call of the script does the following by time-of-day and skim set:
 
 1) Starts VISUM via the Python win32 COM server
-2) Loads the outputs/networks/taz-skim-[TOD]_speed.ver version file and writes the link speeds to a CSV file for updating the transit run times - outputs/networks/taz-skim-[TOD]-speed_linkspeeds.csv. The link speed used in the VCur_PrTSys(HOV3Toll) attribute (see [TAZ Assignment Speeds](Outputs#taz-assignment-speeds-for-transit-assignment---taz_skim_tod-_speed_linkspeedscsv)).
+2) Loads the outputs/networks/taz-skim-[TOD]_speed.ver version file and writes the link speeds to a CSV file for updating the transit run times - outputs/networks/taz-skim-[TOD]-speed_linkspeeds.csv. The link speed used in the VCur_PrTSys(HOV3Toll) attribute (see [TAZ Assignment Speeds](Model-Outputs#taz-assignment-speeds-for-transit-assignment---taz_skim_tod-_speed_linkspeedscsv)).
 3) Loads the outputs/networks/tap_skim_initial.ver version file and loads the link speeds written out earlier into the link V0PrT attribute in order to set the transit runtimes as a function of the highway congested link times.  
 4) Loads and runs the [config/visum/tap_skim_speed_[TOD].par procedure file](https://github.com/RSGInc/SOABM/tree/master/template/config/visum) to calculate the transit run and dwell times and skims. The transit run and dwell time functions, plus the path-finding settings are below:
 
@@ -141,7 +141,7 @@ The third set of skims created are the TAP (transit stop-to-stop) skims. The TAP
    9. Transit walk links are permitted and max walk time is set to 30 minutes 
    10. Uses 0.0001 for one OD pair in order to trick VISUM to run assignment and skimming
 
-5) Writes the skims to OMX files using the config/visum/tap_skim_[TOD]_set[SETID].par file. The skims are defined in [TAP Skim Matrices](Outputs#tap-skim-matrices---tap_skim_tod-_setsetidomx).
+5) Writes the skims to OMX files using the config/visum/tap_skim_[TOD]_set[SETID].par file. The skims are defined in [TAP Skim Matrices](Model-Outputs#tap-skim-matrices---tap_skim_tod-_setsetidomx).
 6) Save the version file, which includes the skims, to outputs/networks/tap_skim_[TOD]_speed_set[SETID].ver
 7) Updates the fare matrix created in the skimming procedure (which is 0) with the custom fare matrix created earlier – outputs\skims\fare.omx
 8) Revises skims across skim sets with duplicate levels-of-service in order to avoid CT-RAMP seeing duplicate service.  This is done by setting all skims to 0 if the total time in an OD pair (IVT+OWT+TWT+WKT) is the same across skim sets.  This is done only in the OMX files and not in the skims in the VISUM version files.
@@ -155,11 +155,11 @@ The next step in the model is to run the zone checker and updater. This script i
 
 ## Step 4 – Run The Commercial Vehicle Model
 
-The next step in the model is to run the [commercial vehicle model](CVM) (CVM). The CVM model is run via RSCRIPT and is called by running the [scripts\cvm.R script](https://github.com/RSGInc/SOABM/blob/master/template/scripts/cvm.R). The CVM model input and output files are described in [CVM Outputs](Outputs#cvm-outputs). The CVM is a trip-based truck model that produces trips by car, single-unit truck, and multi-unit truck by time-of-day.
+The next step in the model is to run the [commercial vehicle model](CVM) (CVM). The CVM model is run via RSCRIPT and is called by running the [scripts\cvm.R script](https://github.com/RSGInc/SOABM/blob/master/template/scripts/cvm.R). The CVM model input and output files are described in [CVM Outputs](Model-Outputs#cvm-outputs). The CVM is a trip-based truck model that produces trips by car, single-unit truck, and multi-unit truck by time-of-day.
 
 ## Step 5 – Run The External Model
 
-The next step in the model is to run the SWIM [external model](external-model). The SWIM external model is run via RSCRIPT and is called by running the [scripts\externalModel_SWIM.R script](https://github.com/RSGInc/SOABM/blob/master/template/scripts/externalModel_SWIM.r). The SWIM external model input and output files are described in [Swim](Outputs#swim-external-model-outputs). The SWIM external model, based on the Oregon statewide integrated model runs select link analysis in the SWIM assignment at each SOABM external station in order to build traversal matrices by mode and time-of-day for the SOABM external flows (as shown for example in [Swim Flows](#swim-flows-entering-southern-oregon-at-station-1-i-5-north)).
+The next step in the model is to run the SWIM [external model](external-model). The SWIM external model is run via RSCRIPT and is called by running the [scripts\externalModel_SWIM.R script](https://github.com/RSGInc/SOABM/blob/master/template/scripts/externalModel_SWIM.r). The SWIM external model input and output files are described in [Swim](Model-Outputs#swim-external-model-outputs). The SWIM external model, based on the Oregon statewide integrated model runs select link analysis in the SWIM assignment at each SOABM external station in order to build traversal matrices by mode and time-of-day for the SOABM external flows (as shown for example in [Swim Flows](#swim-flows-entering-southern-oregon-at-station-1-i-5-north)).
 
 ### Swim Flows Entering Southern Oregon at Station 1 (I-5 NORTH)
 ![](wiki_images/figure5.jpg)
@@ -187,18 +187,18 @@ The OR-RAMP model flow chart is shown in [Activity-Based Model](activity-based-m
 * [MAZ data](Model-Outputs#visum-export-data) – inputs/maz_data_export.csv
 * [Population synthesizer households](Running-the-Population-Synthesizer#household-file-format) – inputs/households.csv
 * [Population synthesizer persons](Running-the-Population-Synthesizer#person-file-format) – inputs/persons_sorted_uni.csv
-* [TAZ skims by mode and period](Outputs#taz-skim-matrices---taz_skim_dseg-_todomx) – outputs/skims/taz_skim_[MODE]_[TOD].omx
-* [TAP skims by period and set ID](Outputs#tap-skim-matrices---tap_skim_tod-_setsetidomx) – outputs/skims/tap_skim_[TOD]_set[SETID].omx
-* [MAZ to MAZ distance by non-motorized mode](Outputs#maz-to-maz-distances-bike-and-walk---maz2maz_bikewalkcsv) – outputs/skims/maz2maz_[walk|bike].csv
-* [TAP to MAZ distance by non-motorized mode](Outputs#tap-to-maz-distances-bike-and-walk---tap2maz_bikewalkcsv) – outputs/skims/tap2maz_[walk|bike].csv
-* [Drive TAZ to TAP impedances for transit auto access/egress](Outputs#taz-to-near-taps-impedances-for-drive-transit---drive_taz_tapcsv) – outputs/skims/drive_taz_tap.csv
+* [TAZ skims by mode and period](Model-Outputs#taz-skim-matrices---taz_skim_[dseg]-_[tod].omx)-–-outputs/skims/taz_skim_[MODE]_[TOD].omx
+* [TAP skims by period and set ID](Model-Outputs#tap-skim-matrices---tap_skim_tod-_setsetidomx) – outputs/skims/tap_skim_[TOD]_set[SETID].omx
+* [MAZ to MAZ distance by non-motorized mode](Model-Outputs#maz-to-maz-distances-bike-and-walk---maz2maz_bikewalkcsv) – outputs/skims/maz2maz_[walk|bike].csv
+* [TAP to MAZ distance by non-motorized mode](Model-Outputs#tap-to-maz-distances-bike-and-walk---tap2maz_bikewalkcsv) – outputs/skims/tap2maz_[walk|bike].csv
+* [Drive TAZ to TAP impedances for transit auto access/egress](Model-Outputs#taz-to-near-taps-impedances-for-drive-transit---drive_taz_tapcsv) – outputs/skims/drive_taz_tap.csv
 * [Model parameters/coefficients](Inputs#uec-files-1) – uec/*.*
 
 The key outputs of OR-RAMP are:
-* [Individual tour file (one record per individual tour)](Outputs#individual-tours-file---indivtourdata_iterationcsv) - outputs/other/indivTourData_[iteration].csv
-* [Individual trip file (one record per individual trip)](Outputs#individual-trips-file---indivtripdata_iterationcsv) - outputs/other/indivTripData_[iteration].csv
-* [Joint tour file  (one record per joint tour, including all participants)](Outputs#joint-tours-file---jointtourdata_iterationcsv)- outputs/other/jointTourData_[iteration].csv
-* [Joint trip file (one record per joint trip, including all participants)](Outputs#joint-trips-file---jointtripdata_iterationcsv)- outputs/other/jointTripData_[iteration].csv
+* [Individual tour file (one record per individual tour)](Model-Outputs#individual-tours-file---indivtourdata_iterationcsv) - outputs/other/indivTourData_[iteration].csv
+* [Individual trip file (one record per individual trip)](Model-Outputs#individual-trips-file---indivtripdata_iterationcsv) - outputs/other/indivTripData_[iteration].csv
+* [Joint tour file  (one record per joint tour, including all participants)](Model-Outputs#joint-tours-file---jointtourdata_iterationcsv)- outputs/other/jointTourData_[iteration].csv
+* [Joint trip file (one record per joint trip, including all participants)](Model-Outputs#joint-trips-file---jointtripdata_iterationcsv)- outputs/other/jointTripData_[iteration].csv
 
 [Go to Top](Model-Steps#model-flow)
 
@@ -255,7 +255,7 @@ The TAZ skims are created by calling the taz_skim entry point in the SOABM.py Py
    2. Set time-of-day link capacity based on number of lanes (LANES_[TOD], capacity per lane (LANECAP), and time-of-day (NETWORK\TOD_FACTOR_[TOD])
    3. Set link speed using FFSPEED set earlier as V0PrT
    4. Runs equilibrium assignment with a relative gap of 10-4, 100 iterations, and warm starting
-   5. Calculates and output skims in OMX format, as defined in [TAZ Skims Matrices](Outputs#taz-skim-matrices---taz_skim_dseg-_todomx).  
+   5. Calculates and output skims in OMX format, as defined in [TAZ Skims Matrices](Model-Outputs#taz-skim-matrices---taz_skim_dseg-_todomx).  
    6. The settings are the same as the previous skimming procedures
 10) Save the version file, which includes the skims and assignment paths, to outputs\networks\taz_skim_[TOD] _speed.ver
 11) Creates the same TAZ to TAP drive access time information file as before
@@ -265,10 +265,10 @@ The TAZ skims are created by calling the taz_skim entry point in the SOABM.py Py
 The TAP skims are created by calling the tap_skim entry point in the SOABM.py Python script.  The tap_skim call of the script does the following by time-of-day and skim set:
 
 10) Starts VISUM via the Python win32 COM server
-11) Loads the outputs/networks/taz-skim-[TOD]-speed.ver version file and writes the link speeds to a CSV file for updating the transit run times - outputs/networks/taz-skim-[TOD]-speed-linkspeeds.csv. The link speed used in the VCur_PrTSys(HOV3Toll) attribute (see [TAZ Assignment Speeds](Outputs#taz-assignment-speeds-for-transit-assignment---taz-skim-tod-_speed-linkspeedscsv)).
+11) Loads the outputs/networks/taz-skim-[TOD]-speed.ver version file and writes the link speeds to a CSV file for updating the transit run times - outputs/networks/taz-skim-[TOD]-speed-linkspeeds.csv. The link speed used in the VCur_PrTSys(HOV3Toll) attribute (see [TAZ Assignment Speeds](Model-Outputs#taz-assignment-speeds-for-transit-assignment---taz-skim-tod-_speed-linkspeedscsv)).
 12) Loads the outputs/networks/tap_skim_initial_speed_set[SETID].ver version file created earlier and loads the link speeds written out earlier into the link V0PrT attribute in order to set the transit runtimes as a function of the highway congested link times.
 13) Loads and runs the config/visum/tap_skim_[TOD].par procedure file to calculate the transit run and dwell times and skims using the same function as before.  This time it assigns trips as opposed to using a very small number of trips for one OD pair.
-14) Writes the skims to OMX files using the [config/visum/tap_skim_[TOD]_set[SETID].par file](https://github.com/RSGInc/SOABM/tree/master/template/config/visum). The skims are defined in [Tap Skim Matrices](Outputs#tap-skim-matrices---tap_skim_tod-_setsetidomx).
+14) Writes the skims to OMX files using the [config/visum/tap_skim_[TOD]_set[SETID].par file](https://github.com/RSGInc/SOABM/tree/master/template/config/visum). The skims are defined in [Tap Skim Matrices](Model-Outputs#tap-skim-matrices---tap_skim_tod-_setsetidomx).
 15) Save the version file, which includes the skims, to outputs/networks/tap_skim_[TOD]_speed_set[SETID].ver
 16) Revises skims across skim sets that have duplicate levels-of-service like before.
 17) Closes VISUM
