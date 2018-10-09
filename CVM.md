@@ -4,7 +4,7 @@ The CVM is a 3-step (generation, distribution and time-of-day choice) model.  Tr
 
 ## Inputs
 
-| Parameter                 | Description                           | Sample Value                                                                                                 |
+| Input                     | Description                           | Location                                                                                                |
 |---------------------------|---------------------------------------|-------------------------|
 | tazFileName               | TAZ data w/  employment data          | inputs/cvm/TAZ.csv                                                                                           |
 | nonWorkProductionFileName | Production rates for non-work trips   | inputs/cvm/nonWorkProd_IntraTrips.csv                                                                       |

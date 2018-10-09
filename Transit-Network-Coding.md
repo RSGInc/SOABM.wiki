@@ -44,7 +44,7 @@ To code a new route in the transit network, follow these steps:
   - Open your scenario version file
   - Select Lines from the Network Table of Contents and Insert object (i.e. the plus sign) in the Network Editor
   - Click on the map to create a Line, set the Name, and set the Transport System (probably Bus)
-  - Click on the map to create a Line Route, select the new Line, and set the Name.  Use the default Direction since lines are coded round-trip (i.e. not split by direction).
+  - Click on the map to create a Line Route, select the new Line, and set the Name.  Currently all routes are coded as round-trip; if coding a new route using this convention, use default Direction.
   - Edit the course of the line route by clicking-and-dragging from the start node to intermediate nodes to the final node.  Make sure to check the Parameters for settings related to routing through closed links, turns, not active stops, etc.  Remember that Line Routes are coded through Stop Points, which are connected to Stop Areas, which are connected to Nodes.  The model TAPs are VISUM Stop Areas.  
   - After editing the line route, switch to select mode (i.e. the arrow) in the Network Editor and select the new line route.
     - Click on the Items and Time Profile tab and make sure there is a Time Profile (i.e. this tab is populated with run and dwell times between stops).  These should be calculated based on link travel times for the transit mode and can be updated as needed.
@@ -62,13 +62,15 @@ To delete a transit route, use the select mode (i.e. the arrow) in the Network E
 
 Line routes code the sequence of links and stop points for each line.  The lines are currently coded as round trip line routes due to the Google transit import.  Line routes can be coded by direction if desired.
 
+The user must code the Transport System for each route. The available Transport Systems for transit lines are Bus (Bus), Commuter Rail (ComRail), Express Bus (ExpBus), and Light Rail (LightRail).
+
 Line routes must be coded with a headway attribute for each time period. The headway needs to be coded in seconds. If the line is not available in a time period, then set the headway to a very large number such as 99999. 
 
-Transit line run and dwell times are set using congested link travel times.  In cases where auto assignment is not possible, line route travel time based on auto assignment time is also not possible.  In this case, such as transit lines with dedicated right-of-way (i.e. links), run and dwell time must be set manually for the line route.  To check, or set, the transit route run and dwell times, do the following:
+Transit line run and dwell times are set automatically using congested link travel times.  **In cases where the transit line is coded on a non-auto link (e.g. fixed-guideway transit)**, the run and dwell time must be set manually for the line route.  To check, or set, the transit route run and dwell times, do the following:
 
 1. Set Lines as the active network objects
 2. Switch the dialog to Line Routes and double click the line route of interest
-3. Switch to the Items and time profiles tab as shown in Figure 28 below.  
+3. Switch to the Items and time profiles tab as shown in the figure below.  
 4. Make sure the Board, Alight, Stop time, and Run time values are as expected.  It is important to do this after the Set Run and Dwell Times procedure is run by the TAP skimming and assignment procedures since it updates these values.  
 
 ### Line Route Run and Dwell Times
@@ -77,7 +79,7 @@ Transit line run and dwell times are set using congested link travel times.  In 
 
 ### Stop Area (TAP) Coding
 
-TAPs must be coded with the attributes listed in [TAP (STOPAREA) Attributes](Networks-and-Zone-Data#tap-stoparea-attributes). TAPs are numbered from 1 to X, with X equal to the number of TAPs. The Stop area ID is used as the TAP ID in SOABM. There can be multiple stop points per stop area in VISUM.  Note that the SOABM has multiple cases where stop points for different lines are at the same point, and these duplicate stop points are captured in a single stop area (TAP).
+TAPs must be coded with the attributes listed in [TAP (STOPAREA) Attributes](Networks-and-Zone-Data#tap-stoparea-attributes). TAPs must be numbered sequentially from 1 to X, with X equal to the number of TAPs. The Stop area ID is used as the TAP ID in SOABM. There can be multiple stop points per stop area in VISUM.  Note that the SOABM has multiple cases where stop points for different lines are at the same point, and these duplicate stop points are captured in a single stop area (TAP).
 
 TAPs must be coded by the user in addition to the transit route, according to the following guidelines:
 

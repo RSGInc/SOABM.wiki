@@ -26,6 +26,39 @@ The required network variables for the VDF are calculated in the ```prepVDFData`
   - vdf_unc_sig_delay - uncongested signal delay
   - vdf_int_cap - intersection capacity
   - TYPENO - planNo
+  
+## Capacity Calculations
+
+The following formulas are used for capacity calculations:
+
+Freeway mid-link capacity per hour = (ml * mlc + al * alvph)
+
+Where:
+    ml 	is the number of mixed-flow lanes
+   	mlc	is the capacity per lane per hour
+   	al	is the number of auxiliary lanes
+   	alvph is the auxiliary lane vehicles per hour
+   
+Street mid-link capacity = ln * cpl - 300 - 200(m == 0)
+
+Where:
+
+    ln	is the number of mid-block lanes on link
+    cpl	is the capacity per lane per hour 
+    m	is a median code indicator (0 indicates no median)       
+      
+Intersection approach capacity = gc(fc,xfc) * (tl * tlvph + (rl + ll) * tlf(fc)) 
+Where
+   	tl 	is the number of through lanes at approach
+   	tlvph is the capacity of through lanes per hour
+    gc	is the green-to-cycle time ratio
+   	fc	is the functional class of street
+  	xfc 	is the intersecting functional class
+   	r1	is the number of right turn lanes
+ 	  ll 	is the number of left turn lanes
+    tlf 	is the per lane turn lane capacity that varies by functional classification
+
+As noted above, all of the per-lane capacities, cycle lengths, and green time ratios are stored in ```inputs/vdf_lookup_table.csv```. Other inputs to the function are network attributes.
 
 ## Building the VDF
 

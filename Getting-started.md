@@ -77,6 +77,7 @@ root/scenario_name/
   outputs/ – other model outputs – skims, trip lists, matrices, etc.
   scripts/ – VISUM skimming, OMX reader/writer, external model, CVM
   uec/ – ORRAMP utility expression calculator (UEC) model parameter files
+  visualizer/ - ORRAMP visualization tool
 ```
 
 ## Running the Model

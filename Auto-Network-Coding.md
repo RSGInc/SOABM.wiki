@@ -37,6 +37,8 @@ The following section describes how to code various aspects of the auto network.
  	- 2 = Striped Median (Hatched painted median shadow, etc.)
  	- 3 = Two-Way-Left Turn Lane (TWLTL)
 
+Currently, the volume-delay function does not differentiate between the different median treatments; it only matters whether there is a median or not.
+
 Examples of each of the four median treatments are shown below.
 
 ![](wiki_images/medianTypes.jpg)
@@ -105,7 +107,7 @@ All movements are allowed by default when they do not conflict with another allo
 
 In several locations throughout the SOABM network, links are separated by direction at intersections. This situation typically occurs on major arterials with raised medians. In these locations, the Visum “Main Node” network elements are used to consolidate the signalized intersections to the appropriate movements required for the VDF functions. The figure below shows an example of how to apply a main node to an intersection with links separated by direction of traffic flow.
 
-![](wiki_images/mainNodesEx.jpg)
+![](wiki_images/mainNodeEx.jpg)
 
 Overall, Main Node coding should follow the same guidelines as outlined for regular node intersections, using the Visum “ControlType” attribute to indicated signalized intersections, and adding turn lanes and modifying movements in the Main Node junction editor. However, Main Nodes do have added complexity. Some key editing guidelines include:
  
