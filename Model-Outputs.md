@@ -90,7 +90,7 @@ A number of initial output files are created before running OR-RAMP. These outpu
 | TONODE    | Link to node no    |
 | V0PRT    | Free flow speed for transit runtimes    |
 
-### TAPS Input File for OR-RAMP - TAP_DATA.CSV
+### TAPS Input File for OR-RAMP - skims\tap_data.csv
 
 | Field    | Description    |
 |-------------|----------------------------------------------|
@@ -99,14 +99,14 @@ A number of initial output files are created before running OR-RAMP. These outpu
 | LOTID    | Parking lot ID, which is currently set to the TAP ID by tazsToTapsForDriveAccess() in SOABM.py    |
 | CAPACITY    | Parking lot capacity, which is currently set to 1 by tazsToTapsForDriveAccess() in SOABM.py    |
 
-### TAP Lines CSV File for OR-RAMP - TAPLINES.CSV
+### TAP Lines CSV File for OR-RAMP - skims\taplines.csv
 
 | Name    | Units/Description    |
 |----------|-----------------------------------------|
 | TAP    | TAP number    |
 | LINES    | Space delimited list of lines served    |
 
-### Park Locations Alternatives for OR-RAMP - PARKLOCATIONALTS.CSV
+### Park Locations Alternatives for OR-RAMP - other\parklocations.csv
 
 | Name    | Units/Description    |
 |-------------|-----------------------------------------------------|
@@ -114,7 +114,14 @@ A number of initial output files are created before running OR-RAMP. These outpu
 | MGRA    | MAZ    |
 | PARKAREA    | Park area type, which is set to 4 for all zones    |
 
-### Destination Choice Alternatives for OR-RAMP - DESTINATIONCHOICEALTERNATIVES.CSV
+### Park Location Sampling Alternatives for OR-RAMP - other\ParkLocationSampleAlts.csv
+
+| Name    | Units/Description    |
+|---------|-----------------------|
+| A    | Alternative number    |
+| MGRA    | MAZ    |
+
+### Destination Choice Alternatives for OR-RAMP - other\DestinationChoiceAlternatives.csv
 
 | Name    | Units/Description    |
 |---------|-----------------------|
@@ -122,19 +129,12 @@ A number of initial output files are created before running OR-RAMP. These outpu
 | MGRA    | MAZ    |
 | DEST    | TAZ    |
 
-### Sample of Alternatives TAZ Distances Alternatives for OR-RAMP - SOATAZDISTALTERNATIVES.CSV
+### Sample of Alternatives TAZ Distances Alternatives for OR-RAMP - other\SoaTazDistAlternatives.csv
 
 | Name    | Units/Description    |
 |---------|-----------------------|
 | A    | Alternative number    |
 | DEST    | TAZ    |
-
-### Park Location Sampling Alternatives for OR-RAMP - PARKLOCATIONSAMPLEALTS.CSV
-
-| Name    | Units/Description    |
-|---------|-----------------------|
-| A    | Alternative number    |
-| MGRA    | MAZ    |
 
 [Go to Top](Model-Outputs#network-and-zone-data)
 
@@ -158,7 +158,7 @@ The CVM and SWIM external model both output OMX trip matrices for import into VI
 
 SOABM produces multiple types of network LOS indicators, often called skim matrices.  The following skims are output.  
 
-### TAP Skim Matrices - TAP_SKIM_[TOD] _SET[SETID].OMX
+### TAP Skim Matrices - skims\tap_skim_[TOD]_set[SETID].omx
 
 | Skim    | Description    | Skim Number    |
 |--------------------|-----------------------------------|----------------|
@@ -173,7 +173,7 @@ SOABM produces multiple types of network LOS indicators, often called skim matri
 | IVTT(ExpBus)    | In-Vehicle Time Tsys ExpBus    | 9    |
 | IVTT(LightRail)    | In-Vehicle Time Tsys LightRail    | 10    |
 
-### MAZ TO MAZ Distances (Bike and Walk) - MAZ2MAZ_[BIKE|WALK].CSV
+### MAZ TO MAZ Distances (Bike and Walk) - skims\maz2maz_[Bike|Walk].csv
 
 
 | Name    | Units/Description    |
@@ -182,7 +182,7 @@ SOABM produces multiple types of network LOS indicators, often called skim matri
 | DMAZ    | Destination MAZ    |
 | DISTMILES    | Network distance in miles    |
 
-### TAP to MAZ Distances (Bike and Walk) - TAP2MAZ_[BIKE|WALK].CSV
+### TAP to MAZ Distances (Bike and Walk) - skims\tap2maz_[Bike|Walk].CSV
 
 | Name    | Units/Description    |
 |--------------|------------------------------|
@@ -190,7 +190,7 @@ SOABM produces multiple types of network LOS indicators, often called skim matri
 | MAZ    | MAZ ID    |
 | DISTMILES    | Network distance in miles    |
 
-### TAZ to NEAR TAPS Impedances for Drive Transit - DRIVE_TAZ_TAP.CSV
+### TAZ to NEAR TAPS Impedances for Drive Transit - skims\drive_taz_tap.csv
 
 | Field    | Description    |
 |-----------|-------------------|
@@ -205,7 +205,7 @@ SOABM produces multiple types of network LOS indicators, often called skim matri
 | DTOLL    | Drive toll    |
 | WDIST    | Walk distance    |
 
-### TAZ Skim Matrices - TAZ_SKIM_[DSEG] _[TOD].OMX
+### TAZ Skim Matrices - skims\taz_skim_[DSEG]_[TOD].omx
 
 | Transport Systems    | Demand Segment    | Skims    | Skim Numbers    |
 |----------------------|-------------------|----------------------------|----------------------|
