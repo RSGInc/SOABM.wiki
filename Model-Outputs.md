@@ -463,8 +463,8 @@ The output demand matrices from a run are shown in [Demand Matrices in OMX Forma
 
 The TAZ and TAP level assignment results are stored in VISUM version files. The version files store the assignment paths so select-link, select-line, and other on-the-fly analyses can be performed. The assigned version files are:
 
-* TAZ - taz_skim_[tod]_speed.ver (see [TAZ Assignment Results](Model-Outputs#taz-assignment-results))
-* TAP - tap_skim_[tod]_speed_set[setid].ver (see [TAP Assignment Results](Model-Outputs#taz-assignment-results))
+* TAZ - networks\taz_skim_[tod]_speed.ver (see [TAZ Assignment Results](Model-Outputs#taz-assignment-results))
+* TAP - networks\tap_skim_[tod]_speed_set[setid].ver (see [TAP Assignment Results](Model-Outputs#taz-assignment-results))
 []() lists commonly used VISUM assignment attributes.
 
 ### TAZ Assignment Results
