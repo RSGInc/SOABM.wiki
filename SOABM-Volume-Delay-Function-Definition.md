@@ -12,7 +12,7 @@ where:
   - Cl is mid-link capacity
   - Ci is intersection capacity, which is a function of intersection geometry and g\c ratio for the approach
   - g/c is green time ratio for the approach for signalized intersections, or some factor representing the g/c ratio for other
-  - c is the cycle length in minutes
+  - c is the cycle length in seconds
   - P is a factor representing progression for coordinated signals, or lack of progression for uncoordinated signals
   - αl, βl, αi, βi are parameters calibrated to result in monotonically increasing congestion with respect to increases in volume for link (l) and intersection (i) components
 
