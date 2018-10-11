@@ -13,7 +13,7 @@
   * [Commercial Vehicle Model](CVM)
   * [External Model](external-model)
   * [[Shadow Pricing Mechanism]]
-### [[Model Description]]
+### Model Description
   * [Model Steps](Model-Steps)
   * [Activity-based Model](activity-based-model)
   * [Model Outputs](Model-Outputs)
