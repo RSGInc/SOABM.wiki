@@ -99,7 +99,7 @@ If the amount of RAM or the number of processing threads for CT-RAMP needs to be
 ## Creating and Running a new Scenario
 
 To create and run a new model scenario (run), do the following:  
-1. On initial checkout, expand the dependencies.zip to a folder called dependencies. This includes installs of Java, Python, and R.  Every scenario is contained within its own folder, with a unique name. The folder name is the same as the scenario name. The dependencies folder must be next to the scenario folder since it is referenced in the RunModel.bat via ..\dependencies.
+1. On initial checkout, expand the dependencies.zip to a folder called dependencies. This includes installs of Java, Python, and R.  Every scenario is contained within its own folder, with a unique name. The folder name is the same as the scenario name. The dependencies folder must be next to the scenario folder since it is referenced in the RunModel.bat via ..\dependencies.  **Note this is only on initial checkout, so once the dependencies folder is established on a machine, it is used for all the ABM scenarios for that given model.**
 2. If running the population synthesizer, refer to [Running the Population Synthesizer](Running-the-Population-Synthesizer).  It only needs to be run once for each land use scenario.
 3. Ensure all required inputs are in the inputs folder.
 4. Edit the necessary input files for the scenario:
