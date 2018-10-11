@@ -18,7 +18,7 @@ The subsequent sections describe these steps in detail.
 
 ## Step 0 – Set Properties and Empty Outputs Folder
 
-Before running any modeling procedures, software paths and scenario properties are set for the model run. These settings are automatically determined in the latest version of the script and are logged to the console.  This allows a model setup (i.e. scenario) to be easily copied from one scenario to another, and from one machine to another.  The outputs folder and the subfolders are emptied to ensure model steps do not run with old input files.
+Before running any modeling procedures, software paths and scenario properties are set for the model run. These settings are automatically determined and are logged to the console. Meaning that the user doesn't need to change any file or directory pointers, those are all recalculated on the fly.  This allows a model setup (i.e. scenario) to be easily copied from one scenario to another, and from one machine to another.  The outputs folder and the subfolders are emptied to ensure model steps do not run with old input files.
 
 ## Step 1 – Build Networks for Skimming
  
