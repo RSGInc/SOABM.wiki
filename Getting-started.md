@@ -53,7 +53,7 @@ On initial checkout/download, the user will need to:
   - Ensure that the [ODOT VDF](soabm-volume-delay-function-definition) files get copied to the user-defined DLL folder. Note that the DLL is copied by the RunModel.bat file to the AppData/Roaming directory of the current Windows session, so the user shouldn't need to copy anything by hand for this step.  The user just needs to be aware that this is a critical step that must occur, and if the model produces assignments that run too long or don't make sense, it might be due to this step not properly copying the VDF files.
 
 ## File Structure
-The scenario directory should have a file structure as shown below (all paths relative to the installation location):
+The [scenario directory](https://github.com/RSGInc/SOABM/tree/master/template) should have a file structure as shown below (all paths relative to the installation location):
 
 ### Template Model Directory
 ![](wiki_images/figure3.jpg)
