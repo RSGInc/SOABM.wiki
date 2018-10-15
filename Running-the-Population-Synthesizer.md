@@ -1,6 +1,6 @@
 ### Introduction to Population Synthesis
 
-The population synthesizer software [PopulationSim](https://rsginc.github.io/populationsim/) is used to generate a synthetic population for SOABM. You should review the PopulationSim wiki before attempting to modify or use the tool. 
+The population synthesizer software [PopulationSim](https://rsginc.github.io/populationsim/) is used to generate a synthetic population for SOABM. Users need to review the PopulationSim wiki before attempting to modify or use the tool. 
 
 PopulationSim for the 2010 SOABM has been set up to use the following constraints (controls):
 
