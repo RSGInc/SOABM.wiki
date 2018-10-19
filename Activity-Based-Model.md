@@ -202,7 +202,6 @@ OR-RAMP is controlled by a Java properties file. The table below identifies, des
 
 |  Property   | Data Type  | Example | Purpose |  
 |--------|--------------|-------------|----------------------|
-
 | occ3plus.purpose.Work   | Float        | 3.5  | Specify 3+ occupancy multiplier for trip table creation for Work Purpose   |
 | occ3plus.purpose.University    | Float        | 3.5 | Specify 3+ occupancy multiplier for trip table creation for University Purpose  |
 | occ3plus.purpose.School   | Float     | 3.5    | Specify 3+ occupancy multiplier for trip table creation for School Purpose |
