@@ -14,5 +14,3 @@ The SWIM external model, based on the [Oregon statewide integrated model](https:
 ## Outputs
   - externalOD_ZnZnTdMd.RData - Trip tables by time-of-day and purpose for debugging
   - externalOD.omx - External trip table for assignment
-
-2018-10-01
