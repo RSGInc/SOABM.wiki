@@ -250,7 +250,7 @@ The TAZ skims are created by calling the taz_skim entry point in the SOABM.py Py
 
 1) Starts VISUM via the Python win32 COM server
 2) Loads the outputs/networks/taz_skim_[TOD]_speed.ver version file created earlier
-3) Loads and run the TAZ skimming procedures stored in config/visum/taz_skim_[TOD].par.  The procedures do the following:
+3) Loads and run the TAZ skimming procedures stored in config/visum/taz_skim_[TOD].xml.  The procedures do the following:
    1. Set time-of-day link number of lanes based on the generic number of lanes
    2. Set time-of-day link capacity based on number of lanes (LANES_[TOD], capacity per lane (LANECAP), and time-of-day (NETWORK\TOD_FACTOR_[TOD])
    3. Set link speed using FFSPEED set earlier as V0PrT
@@ -268,15 +268,13 @@ The TAP skims are created by calling the tap_skim entry point in the SOABM.py Py
 2) Loads the outputs/networks/taz-skim-[TOD]-speed.ver version file and writes the link speeds to a CSV file for updating the transit run times - outputs/networks/taz-skim-[TOD]-speed-linkspeeds.csv. The link speed used in the VCur_PrTSys(HOV3Toll) attribute (see [TAZ Assignment Speeds](Model-Outputs#taz-assignment-speeds-for-transit-assignment---taz-skim-tod-_speed-linkspeedscsv)).
 3) Loads the outputs/networks/tap_skim_initial_speed_set[SETID].ver version file created earlier and loads the link speeds written out earlier into the link V0PrT attribute in order to set the transit runtimes as a function of the highway congested link times.
 4) Loads and runs the config/visum/tap_skim_[TOD].par procedure file to calculate the transit run and dwell times and skims using the same function as before.  This time it assigns trips as opposed to using a very small number of trips for one OD pair.
-5) Writes the skims to OMX files using the [config/visum/tap_skim_[TOD]_set[SETID].par file](https://github.com/RSGInc/SOABM/tree/master/template/config/visum). The skims are defined in [Tap Skim Matrices](Model-Outputs#tap-skim-matrices---tap_skim_tod-_setsetidomx).
+5) Writes the skims to OMX files using the [config/visum/tap_skim_[TOD]_set[SETID].xml file](https://github.com/RSGInc/SOABM/tree/master/template/config/visum). The skims are defined in [Tap Skim Matrices](Model-Outputs#tap-skim-matrices---tap_skim_tod-_setsetidomx).
 6) Save the version file, which includes the skims, to outputs/networks/tap_skim_[TOD]_speed_set[SETID].ver
 7) Revises skims across skim sets that have duplicate levels-of-service like before.
 8) Closes VISUM
 
 ## Step 9 – Check for Completion
  
-The final step is to check for model completion.  If the max number of overall model iterations (loops) has not been completed, then the model returns to the start of the feedback loop, runs CT-RAMP with the new set of skim matrices and then runs assignment and skimming as well.  Once the max number of iterations has been completed, then model run is finished.
+The final step is to check for model completion.  If the max number of overall model iterations (loops) has not been completed, then the model returns to the start of the feedback loop, runs CT-RAMP with the new set of skim matrices and then runs assignment and skimming as well.  Once the max number of iterations has been completed, then model run is finished, and the output summary [visualizer](Analyzing-Model-Outputs) is generated.
 
 [Go to Top](Model-Steps#model-flow)
-
-2018-10-01
