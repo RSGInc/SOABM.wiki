@@ -62,7 +62,7 @@ MAZ is the smallest spatial unit of analysis in the ABM and is intended to model
 
 ## Procedure to Create MAZs
 
-Creation of MAZ is a partially automated and a partially manual process. For creating a MAZ layer, the Census Block layer and the TAZ layer for the region are required.
+This section describes the process of using census data to help create and define MAZ boundaries, which can have advantages since most the base year population data will be most readily available from census.  This process of creation of MAZ is a partially automated and a partially manual process. For creating a MAZ layer, the Census Block layer and the TAZ layer for the region are required.
 
 1. The Census block layer needs to be reviewed for small and irregular polygons. These should either be dissolved into adjacent blocks or when necessary the boundaries should be edited.
 2. Clip the edited block layer by the TAZ layer.
