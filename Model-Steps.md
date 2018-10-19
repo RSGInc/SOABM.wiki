@@ -76,7 +76,7 @@ The third network created is the MAZ network, which is used to calculate non-mot
 
 [Go to Top](Model-Steps#model-flow)
 
-## Step 2 – Create Skims Using TomTom Speeds
+## Step 2 – Create Skims 
 
 The next step in the model is to create skims using the TomTom link speed data.  As shown in [TomTom Data Integration](#tomtom-data-integration) below, the VISUM master version file includes TomTom link speeds by time-of-day (TOD).
 
