@@ -89,7 +89,7 @@ The first set of skims created are the TAZ (auto) skims. The TAZ skims are creat
 
 1) Starts VISUM via the Python win32 COM server
 2) Loads the outputs/networks/taz_skim_initial.ver version file
-3) Loads and run the TAZ skimming procedures stored in config/visum/taz_skim_[TOD]_speed.par. The procedures do the following:
+3) Loads and run the TAZ skimming procedures stored in config/visum/taz_skim_[TOD]_speed.xml. The procedures do the following:
 
    1. Set time-of-day link number of lanes based on the generic number of lanes
    2. Set time-of-day link capacity based on number of lanes (LANES_[TOD], capacity per lane (LANECAP), and time-of-day (NETWORK\TOD_FACTOR_[TOD])
