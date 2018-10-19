@@ -43,5 +43,3 @@ Some common checks to perform after a new model run include:
   1. If the MAZ data file was changed without changing the synthetic population, total resident model tours and trips will probably not change much. However, trip lengths, trips by time-of-day, trips by mode, VMT and assignment results may change. Are these changes consistent with the MAZ data changes?
   2. If the network was changed, are the changes in link volumes and/or transit boardings consistent with the network change?
   3. If the synthetic population changed, are the total households and persons on the overview page consistent with the intended synthetic population change? Are the changes in total tours and trips consistent with the change in households and persons?   
-
-2018-10-01
