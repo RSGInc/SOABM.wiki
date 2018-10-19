@@ -284,7 +284,7 @@ OR-RAMP is controlled by a Java properties file. The table below identifies, des
 | Results.UsualWorkAnd SchoolLocationChoice  | String | output/wsLocResults.csv   | usual work and school location output file name and location - Work/school location (2.2)  |
 | read.uwsl.results   | Boolean  | FALSE    | Read in the old uwsl results?  - Work/school location (2.2) |
 | read.uwsl.filename   | String   | output/wsLocResults_1.csv   | old uwsl result file name and location to read in - Work/school location (2.2) |
-| workSchoolSegments.definitions   | String | workSchoolSegments.definitions | Work school segment definitions file  - Work/school location (2.2) |
+| workSchoolSegments. definitions   | String | workSchoolSegments.definitions | Work school segment definitions file  - Work/school location (2.2) |
 
 [Go to Top](Activity-Based-Model#activity-cased-model-components)
 
