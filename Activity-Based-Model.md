@@ -494,41 +494,6 @@ OR-RAMP is controlled by a Java properties file. The table below identifies, des
 
 [Go to Top](Activity-Based-Model#activity-cased-model-components)
 
-## Model Logging/Trace Results
-
-CT-RAMP writes a series of log files to the logs folder during a model run.  These log files are extremely useful for understanding the model as well as for debugging a model run. The key log files in the logs folder are:
-
-* event.log - the main overall process log file
-* event_hh.log - the household data manager 
-* event_mtx.log - the matrix data manager
-* event-nodeX.log - each remote node if applicable
-* There are also model component specific log files such as event-ao.log for the auto ownership model.
-
-In addition to writing log files, CT-RAMP can trace model calculations for a user specified household.  To trace results for household 2949465 for example, set the following in the orramp.properties file:
-
-Debug.Trace.HouseholdIdList = 2949465
-
-This tells CT-RAMP to write out all calculations for every person in household 2949465, including the results of the UEC calculations for each model.  
-
-[Household Trace Results](#household-trace-results) below contains a sample of the household trace results. The first screenshot shows a sample of the trace results for the relevant chooser - person number 1 in the traced household.  As is shown below in the first image, key attributes of the household and person are traced such as:
-
-* hhIncomeInDollars - household income
-* hhSize – household size
-* hhWorkers - number of workers
-* homeTaz - home TAZ
-* persAge - person age
-
-As is shown in the second image, which is the auto ownership model trace for household 2949465, the value of the coefficient for each alternative times the value of each expression is logged.  The dimensions of this output are:
-
-* The header contains the household ID traced - HHID_2949465
-* The 111 expression rows by five alternatives (0, 1, 2, 3, 4+ autos) correspond with the expressions and alternatives in the auto ownership UEC file
-* Each row is an expression and each column is the coefficient times the value for the alternative
-
-### Household Trace Results
-![](wiki_images/figure26.jpg)
-
-[Go to Top](Activity-Based-Model#activity-cased-model-components)
-
 ## UEC Files
  
 The utility expression files (UEC) listed in [UEC Files](Inputs#uec-files-1) are required by CT-RAMP and are stored in the UEC folder. The open source Utility Expression Calculator (UEC) Java package originally written by Parsons Brinckerhoff locates input variables and specify utility equations that describe each discrete choice model. The input variables and specifications are defined and stored in a Microsoft Excel workbook. The use of Excel greatly enhances the flexibility and transparency of the model system -- utility coefficients, model structures, etc, can be edited via Excel (rather than via difficult to follow text files or source code). An example UEC is shown in [UEC Example](#uec-example).
@@ -624,36 +589,5 @@ For a more thorough review of the UECs, refer to MTC’s excellent travel model 
 | Trip mode (6.1) | TripModeChoice.xls  | Trip mode choice model |
 | Skimming (6.3) | WalkTransitDriveSkims.xls  | Walk transit drive skim lookup UEC |
 | Skimming (6.3) | WalkTransitWalkSkims.xls | Walk transit walk skim lookup UEC |
-
-
-## Major University Model Parking Lots (Optional)
-
-If UniversityParkingLotChoiceModel.RunModel is set to true in the OR-RAMP properties, then the major university parking lot choice model will be run. The model only works if the MAZ data has square footage of major university space and the person file indicates which students are major university students. Note that in case this feature of the model is used, the enrollment should be zero for any MAZs that make up the major university, since the attraction of students to the university is controlled by the major university indicator field in the synthetic population person file rather than enrollment at the university. Also required is an input csv file containing number of spaces by MAZ and space type along with terminal times from the center of the lot to the edge. Informal lots are on-street spaces in non-university zones, to allow parking in a nearby neighborhood.   
-
-The model will choose a parking lot MAZ for each worker and student who travel to any of the university zones (the MAZs with university square footage) for work or university tours by auto tour mode. It will insert the parking lot as the first and last on-campus stop on their tour, which will be identified by a “Parking” purpose in the trip output file for the lot location. The model will also output a parking demand file (property Results.universityParkingDataFile) and an unmet demand file containing demand for parking that cannot be accommodated by available parking supply (UniversityParkingLotChoiceModel.UnmetParkingDemand.file).
-
-### Parking Lots for Major Universities 
-
-| Field     | Description     | Example     |
-|-----------------|--------------------------------------------|-----------------|
-| MAZ    | Park MAZ    | 813    |
-| informalLot    | Is informal lot    | 0 or 1    |
-| spaceType    | 0=faculty\staff, 1=students, 2=visitors    | 0, 1, or 2    |
-| Spaces    | Number of parking spaces    | 100    |
-| terminalTime    | Terminal time    | 1.5 minutes     |
-
-## Costs
-
-The various costs input into the model are summarized in [costs](Inputs#costs-1) below. All costs are for year 2010; model users can use a CPI adjustment for translating costs from other years to 2010 values for consistency.
-
-### Costs 
-
-| Cost (Year 2010)     | File      | Current Settings     |
-|-------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------|
-|    Value-of-time for assignment     | Assignment and skimming procedure file + General Procedure Settings + PrT Settings +   Impedance + Impedance function by demand segment    | 25 dollars per hour      144 seconds per dollar = 3600 / 25    |
-| Transit fare matrix    | VISUM Python script SOABM.py createTapFareMatrix()    |    100,   200 cents (GP, RV)    |
-| Parking costs    | VISUM master version file SOABM.ver MAZ attributes HPARKCOST, DPARKCOST, MPARKCOST    | 0 dollars    |
-| Link toll    | VISUM master version file SOABM.ver link attributes Toll_PrTSys(Dseg)    | 0 dollars    |
-| Auto operating cost    | Orramp.properties file for reference in the OR-RAMP UECs    | aoc.fuel =13.5   aoc.maintenance =6.3    |
 
 [Go to Top](Activity-Based-Model#activity-cased-model-components)
