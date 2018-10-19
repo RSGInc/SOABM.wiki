@@ -155,7 +155,7 @@ The next step in the model is to run the zone checker and updater. This script i
 
 ## Step 4 – Run The Commercial Vehicle Model
 
-The next step in the model is to run the [commercial vehicle model](CVM) (CVM). The CVM model is run via RSCRIPT and is called by running the [scripts\cvm.R script](https://github.com/RSGInc/SOABM/blob/master/template/scripts/cvm.R). The CVM model input and output files are described in [CVM Outputs](Model-Outputs#cvm-outputs). The CVM is a trip-based truck model that produces trips by car, single-unit truck, and multi-unit truck by time-of-day.
+The next step in the model is to run the [commercial vehicle model](CVM) (CVM). The CVM model is run via RSCRIPT and is called by running the [scripts\cvm.R script](https://github.com/RSGInc/SOABM/blob/master/template/scripts/cvm.R). The CVM model input and output files are described in [CVM Outputs](Model-Outputs#cvm-outputs). The CVM is a trip-based commercial vehicle model that produces trips by car, single-unit truck, and multi-unit truck by time-of-day.
 
 ## Step 5 – Run The External Model
 
