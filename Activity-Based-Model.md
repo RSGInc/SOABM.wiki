@@ -98,6 +98,8 @@ In this example, the origin and destination of the traveler are being set in the
 The UEC solve method returns an array of doubles dimensioned to the number of alternatives specified in the UtilitySheet. The array contains the sumproduct of each of the formulas and coefficients for each alternative, which is the utility for each alternative. This array can then be used with a logit model object to first compute alternative probabilities and then simulate choices.
 For a more thorough review of the UECs, refer to MTC’s excellent travel model [wiki](http://analytics.mtc.ca.gov/foswiki/Main/UtilityExpressionCalculator) 
 
+See [beloew](Activity-Based-Model#properties-file---core-model-uecs) for a detailed listing of properties files related to the UECs.
+
 [Go to Top](Activity-Based-Model#activity-cased-model-components)
 
 ### UEC Files
