@@ -31,5 +31,3 @@ All transit access and egress calculations and ultimate transit paths from origi
 ![](wiki_images/figure2.jpg)
 
 [Go to Top](#southern-oregon-activity-based-travel-demand-model)
-
-2018-10-01
