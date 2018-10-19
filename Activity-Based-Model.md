@@ -12,15 +12,15 @@ A synthetic population is created that samples households and persons from Censu
 2. Long-Term Models
     * 2.1. Usual Workplace/School Location Choice:  This model component chooses the usual workplace for each worker in the synthetic population, and the school location for each student.  
 3. Medium-Term Mobility Models
-  * 3.1. Free Parking Eligibility:  This model component determines the free parking eligibility status of each worker who works in a parking-constrained area (a zone with daily parking costs).  The choices are fully reimbursed, partially reimbursed, or not reimbursed.  Workers who are partially reimbursed draw the percent of daily parking reimbursement from a distribution.
-  * 3.2. Car Ownership: This model component chooses the number of autos owned by each household.
+    * 3.1. Free Parking Eligibility:  This model component determines the free parking eligibility status of each worker who works in a parking-constrained area (a zone with daily parking costs).  The choices are fully reimbursed, partially reimbursed, or not reimbursed.  Workers who are partially reimbursed draw the percent of daily parking reimbursement from a distribution.
+    * 3.2. Car Ownership: This model component chooses the number of autos owned by each household.
 4. Daily Models
-4.1. Coordinated Daily Activity Pattern Model:  This model chooses the main activity\travel pattern for each household member. The alternatives are Mandatory (at least one work\school tour), Non-mandatory (no mandatory tours but at least one non-mandatory tour) or Stay-at-Home.  The model also predicts the presence or absence of fully-joint tours.
-4.2. Mandatory Tour Models
-4.2.1. Mandatory Tour Frequency Model:  This model selects the number (1 or 2) and purpose of mandatory tours for each worker and student assigned a mandatory activity pattern from model 4.1.  
-4.2.2.	 Mandatory Tour Time-of-Day Choice Model:  This model schedules work and school tours into half-hourly time periods.
-4.2.3.	Mandatory Tour Escort Model: This model determines whether school children are escorted to/from school, and if so, which adult household member escorts the child.  It generates escort tours for non-working adult chauffeurs and inserts a stop on tours for working adult chauffeurs.
-4.2.4.	Mandatory Tour Mode Choice Model:  This model selects the tour mode for each work, university and school tour. 
+    * 4.1. Coordinated Daily Activity Pattern Model:  This model chooses the main activity\travel pattern for each household member. The alternatives are Mandatory (at least one work\school tour), Non-mandatory (no mandatory tours but at least one non-mandatory tour) or Stay-at-Home.  The model also predicts the presence or absence of fully-joint tours.
+    * 4.2. Mandatory Tour Models
+        * 4.2.1. Mandatory Tour Frequency Model:  This model selects the number (1 or 2) and purpose of mandatory tours for each worker and student assigned a mandatory activity pattern from model 4.1.  
+        * 4.2.2. Mandatory Tour Time-of-Day Choice Model:  This model schedules work and school tours into half-hourly time periods.
+        * 4.2.3. Mandatory Tour Escort Model: This model determines whether school children are escorted to/from school, and if so, which adult household member escorts the child.  It generates escort tours for non-working adult chauffeurs and inserts a stop on tours for working adult chauffeurs.
+        * 4.2.4. Mandatory Tour Mode Choice Model:  This model selects the tour mode for each work, university and school tour. 
 4.2.5.	
 4.3.	Joint Tours 
 4.3.1.	Joint Tour Frequency Model:  This model determines the exact number (1 or 2) of joint tours, the purpose of each joint tour, and the composition (adults, children, mixed) of each joint tour.
