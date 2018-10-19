@@ -164,11 +164,11 @@ The next step in the model is to run the SWIM [external model](external-model). 
 ### Swim Flows Entering Southern Oregon at Station 1 (I-5 NORTH)
 ![](wiki_images/figure5.jpg)
 
-## Start Feedback Loop
+## Start Feedback Loop (Steps 6-8)
  
-This step starts the overall model feedback loop which runs up to iterations equal to %MAX_ITER%, set in Step 0. The feedback loop is used to equilibrate the person travel demand models and the network capacity models. First, the model generates estimates of person trips. The person trips and auxiliary trips (commercial trips and external trips) are then loaded onto the network. As a result, congestion occurs on select links and new OD travel times are calculated using the link volume-delay functions. After generating new travel time matrices, the person travel models are re-run and new destinations, modes, etc. are chosen and the trips re-loaded onto the network. This process is repeated until an acceptable level of convergence is achieved.
+This step starts the overall model feedback loop which runs up to iterations equal to %MAX_ITER%, set in Step 0 (at the beginning of this page). The feedback loop is used to equilibrate the person travel demand models and the network capacity models. First, the model generates estimates of person trips. The person trips and auxiliary trips (commercial trips and external trips) are then loaded onto the network. As a result, congestion occurs on select links and new OD travel times are calculated using the link volume-delay functions. After generating new travel time matrices, the person travel models are re-run and new destinations, modes, etc. are chosen and the trips re-loaded onto the network. This process is repeated until an acceptable level of convergence is achieved.
 
-The model makes use of assignment warm starting in order to smooth convergence. The [VISUM highway assignment procedure files](https://github.com/RSGInc/SOABM/tree/master/template/config/visum) - config/visum/taz_skim_[TOD].par - are set to use the existing paths in the version file if available as the starting point for assignment.
+The model makes use of assignment warm starting in order to smooth convergence. The [VISUM highway assignment procedure files](https://github.com/RSGInc/SOABM/tree/master/template/config/visum) - config/visum/taz_skim_[TOD].xml - are set to use the existing paths in the version file if available as the starting point for assignment.
 
 [Go to Top](Model-Steps#model-flow)
 
