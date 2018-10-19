@@ -22,32 +22,32 @@ A synthetic population is created that samples households and persons from Censu
         * 4.2.3. Mandatory Tour Escort Model: This model determines whether school children are escorted to/from school, and if so, which adult household member escorts the child.  It generates escort tours for non-working adult chauffeurs and inserts a stop on tours for working adult chauffeurs.
         * 4.2.4. Mandatory Tour Mode Choice Model:  This model selects the tour mode for each work, university and school tour. 
 4.2.5.	
-4.3.	Joint Tours 
-4.3.1.	Joint Tour Frequency Model:  This model determines the exact number (1 or 2) of joint tours, the purpose of each joint tour, and the composition (adults, children, mixed) of each joint tour.
-4.3.2.	Joint Tour Person Participation Model:  This model determines whether each household member participates in each joint tour.
-4.3.3.	Joint Tour Destination Choice Model: This model selects the primary destination zone for each joint tour.
-4.3.4.	Joint Tour Time-of-Day Choice Model:  This model selects the outbound and return time period for each joint tour.
-4.3.5.	Joint Tour Mode Choice Model:  This model selects the tour mode for each joint tour. 
-4.4.	Individual Non-Mandatory Tours 
-4.4.1.	Individual Non-mandatory Tour Frequency:  This model predicts the number (0-3+) and purpose of non-mandatory tours for each individual with either a mandatory or non-mandatory daily activity pattern.
-4.4.2.	Individual Non-Mandatory Tour Destination Choice Model: This model selects the primary destination zone for each individual non-mandatory tour.
-4.4.3.	Individual Non-Mandatory Tour Time-of-Day Choice Model:  This model selects the outbound and return time period for each individual non-mandatory tour.
-4.4.4.	Individual Non-Mandatory Tour Mode Choice Model:  This model selects the tour mode for each individual non-mandatory tour.
-4.5.	At-Work Sub-Tour Models
-4.5.1.	At-Work Sub-Tour Frequency Model:  This model selects the number (0-2) and purpose of at-work sub-tours (tours that begin and end at the workplace) for each work tour generated in model 4.2.1.
-4.5.2.	At-Work Sub-Tour Time-of-Day Choice Model:  This model selects the outbound and return time period for each at-work sub-tour.
-4.5.3.	At-Work Sub-Tour Mode Choice Model:  This model selects the tour mode for each at-work sub-tour. 
-4.5.4.	 At-Work Sub-Tour Destination Choice Model: This model selects the primary destination zone for each at-work sub-tour.  The primary destination is the ‘main’ destination of the tour.
+    * 4.3. Joint Tours 
+        * 4.3.1. Joint Tour Frequency Model:  This model determines the exact number (1 or 2) of joint tours, the purpose of each joint tour, and the composition (adults, children, mixed) of each joint tour.
+        * 4.3.2. Joint Tour Person Participation Model:  This model determines whether each household member participates in each joint tour.
+        * 4.3.3. Joint Tour Destination Choice Model: This model selects the primary destination zone for each joint tour.
+        * 4.3.4. Joint Tour Time-of-Day Choice Model:  This model selects the outbound and return time period for each joint tour.
+        * 4.3.5. Joint Tour Mode Choice Model:  This model selects the tour mode for each joint tour. 
+    * 4.4. Individual Non-Mandatory Tours 
+        * 4.4.1. Individual Non-mandatory Tour Frequency:  This model predicts the number (0-3+) and purpose of non-mandatory tours for each individual with either a mandatory or non-mandatory daily activity pattern.
+        * 4.4.2. Individual Non-Mandatory Tour Destination Choice Model: This model selects the primary destination zone for each individual non-mandatory tour.
+        * 4.4.3. Individual Non-Mandatory Tour Time-of-Day Choice Model:  This model selects the outbound and return time period for each individual non-mandatory tour.
+        * 4.4.4. Individual Non-Mandatory Tour Mode Choice Model:  This model selects the tour mode for each individual non-mandatory tour.
+    * 4.5. At-Work Sub-Tour Models
+        * 4.5.1. At-Work Sub-Tour Frequency Model:  This model selects the number (0-2) and purpose of at-work sub-tours (tours that begin and end at the workplace) for each work tour generated in model 4.2.1.
+        * 4.5.2. At-Work Sub-Tour Time-of-Day Choice Model:  This model selects the outbound and return time period for each at-work sub-tour.
+        * 4.5.3. At-Work Sub-Tour Mode Choice Model:  This model selects the tour mode for each at-work sub-tour. 
+        * 4.5.4. At-Work Sub-Tour Destination Choice Model: This model selects the primary destination zone for each at-work sub-tour.  The primary destination is the ‘main’ destination of the tour.
 5.	Tour level: 
-5.1.	Stop Frequency Model:  Predicts number of outbound (0-4) and inbound (0-4) stops on each tour
-5.2.	Stop Purpose Model: Predicts purpose of each intermediate stop on tour.  Intermediate stops are stops that are made on the tour between the tour origin (home or work) and the tour primary destination.
-5.3.	Stop Location Choice Model:  Predicts zone for each secondary stop on tour
-5.4.	Stop Departure Time Choice Model:  Predicts half-hour departure time period for each intermediate stop
+    * 5.1. Stop Frequency Model:  Predicts number of outbound (0-4) and inbound (0-4) stops on each tour
+    * 5.2. Stop Purpose Model: Predicts purpose of each intermediate stop on tour.  Intermediate stops are stops that are made on the tour between the tour origin (home or work) and the tour primary destination.
+    * 5.3. Stop Location Choice Model:  Predicts zone for each secondary stop on tour
+    * 5.4. Stop Departure Time Choice Model:  Predicts half-hour departure time period for each intermediate stop
 6.	Trip level:
-6.1.	Trip Mode Choice Model:  Predicts mode of each trip on each tour
-6.2.	Trip assignment:  Assignment of trips to network (VISUM)
-7.	Emissions Calculator (not implemented):
-7.1.	VMT Allocation Model:  Predicts vehicle-miles of travel on each household vehicle 
+    * 6.1. Trip Mode Choice Model:  Predicts mode of each trip on each tour
+    * 6.2. Trip assignment:  Assignment of trips to network (VISUM)
+7.	Emissions Calculator (not implemented or developed):
+    * 7.1. VMT Allocation Model:  Predicts vehicle-miles of travel on each household vehicle 
  
 As shown in the figure below, the CT-RAMP software for the microsimulation components of the model relies on the Common Modeling Framework (CMF), a collection of Java libraries specifically designed for the implementation of disaggregate travel demand models.  The OR-RAMP ABM utilizes the CT-RAMP Java package, which contains model logic, choice model structure, and model flow, while utility equations and model inputs and outputs specific to OR-RAMP are contained in Utility Expression Calculator (UEC) files.  These Excel-based files open up the models so the model parameters (in particular, all coefficients of choice utilities for each variable), input filenames with all population, employment, land-use, and level-of-service data, etc. can be easily accessed which helps prevent errors and makes the model equations more accessible.  The CT-RAMP package is in the ABM setup.
 
