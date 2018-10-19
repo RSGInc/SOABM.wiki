@@ -159,7 +159,7 @@ The next step in the model is to run the [commercial vehicle model](CVM) (CVM). 
 
 ## Step 5 – Run The External Model
 
-The next step in the model is to run the SWIM [external model](external-model). The SWIM external model is run via RSCRIPT and is called by running the [scripts\externalModel_SWIM.R script](https://github.com/RSGInc/SOABM/blob/master/template/scripts/externalModel_SWIM.r). The SWIM external model input and output files are described in [Swim](Model-Outputs#swim-external-model-outputs). The SWIM external model, based on the Oregon statewide integrated model runs select link analysis in the SWIM assignment at each SOABM external station in order to build traversal matrices by mode and time-of-day for the SOABM external flows (as shown for example in [Swim Flows](#swim-flows-entering-southern-oregon-at-station-1-i-5-north)).
+The next step in the model is to run the SWIM [external model](external-model). The SWIM external model is run via RSCRIPT and is called by running the [scripts\externalModel_SWIM.R script](https://github.com/RSGInc/SOABM/blob/master/template/scripts/externalModel_SWIM.r). The SWIM external model input and output files are described on the [External Model](external-model) page. The SWIM external model, based on the Oregon statewide integrated model runs select link analysis in the SWIM assignment at each SOABM external station in order to build traversal matrices by mode and time-of-day for the SOABM external flows (as shown for example in [Swim Flows](#swim-flows-entering-southern-oregon-at-station-1-i-5-north)).
 
 ### Swim Flows Entering Southern Oregon at Station 1 (I-5 NORTH)
 ![](wiki_images/figure5.jpg)
