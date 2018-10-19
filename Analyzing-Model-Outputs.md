@@ -54,7 +54,7 @@ CT-RAMP writes a series of log files to the logs folder during a model run.  The
 * event-nodeX.log - each remote node if applicable
 * There are also model component specific log files such as event-ao.log for the auto ownership model.
 
-In addition to writing log files, CT-RAMP can trace model calculations for a user specified household.  To trace results for household 2949465 for example, set the following in the orramp.properties file:
+In addition to writing log files, CT-RAMP can trace model calculations for a user specified household.  To trace results for household 2949465 for example, set the following in the [orramp.properties](Activity-Based-Model#properties-file---logging-and-debugging) file:
 
 Debug.Trace.HouseholdIdList = 2949465
 
