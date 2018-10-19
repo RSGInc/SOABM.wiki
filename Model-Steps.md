@@ -128,7 +128,7 @@ The third set of skims created are the TAP (transit stop-to-stop) skims. The TAP
 1) Starts VISUM via the Python win32 COM server
 2) Loads the outputs/networks/taz-skim-[TOD]_speed.ver version file and writes the link speeds to a CSV file for updating the transit run times - outputs/networks/taz-skim-[TOD]-speed_linkspeeds.csv. The link speed used in the VCur_PrTSys(HOV3Toll) attribute (see [TAZ Assignment Speeds](Model-Outputs#taz-assignment-speeds-for-transit-assignment---taz_skim_tod-_speed_linkspeedscsv)).
 3) Loads the outputs/networks/tap_skim_initial.ver version file and loads the link speeds written out earlier into the link V0PrT attribute in order to set the transit runtimes as a function of the highway congested link times.  
-4) Loads and runs the [config/visum/tap_skim_speed_[TOD].par procedure file](https://github.com/RSGInc/SOABM/tree/master/template/config/visum) to calculate the transit run and dwell times and skims. The transit run and dwell time functions, plus the path-finding settings are below:
+4) Loads and runs the [config/visum/tap_skim_speed_[TOD].xml](https://github.com/RSGInc/SOABM/tree/master/template/config/visum) procedure file to calculate the transit run and dwell times and skims. The transit run and dwell time functions, plus the path-finding settings are below:
 
    1. Link runtime for freeways = tCur / 0.9 
    2. Link runtime for other facilities = tCur / 0.75
