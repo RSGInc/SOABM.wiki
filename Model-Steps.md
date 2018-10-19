@@ -174,7 +174,7 @@ The model makes use of assignment warm starting in order to smooth convergence. 
 
 ## Step 6 – Run OR-RAMP ABM 
 
-OR-RAMP, the Oregon DOT version of CT-RAMP, is run in this model step. The procedure starts by instantiating three Java processes:
+OR-RAMP, the Oregon DOT version of CT-RAMP described in greater detail in [Activity Based Model](activity-based-model), is run in this model step. The procedure starts by instantiating three Java processes:
 1) Household data server to store all households and their persons, tours, and trips
 2) Matrix data server to store all the TAZ and TAP matrices required for the model
 3) The main model process that starts the model run, reads in the households, runs each household through the synthetic travel diary creation process, and then writes out tour and trip files for each household.
