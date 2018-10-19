@@ -123,7 +123,7 @@ For a more thorough review of the UECs, refer to MTC’s excellent travel model 
 | Accessibility | MandatoryAccess.xls                                              | Mandatory accessibilities model |
 | MTF (4.2.1) | MandatoryTourFrequency.xls                                       | Mandatory tour frequency model |
 | Non-mand freq (4.4.1) | NonMandatoryIndividual TourFrequency.xls                          | Non mandatory individual tour frequency model |
-| Non-mandatory destination (4.4.2) | NonMandatoryTlc Alternatives.csv                                  | Non mandatory TLC alternatives |
+| Non-mandatory destination (4.4.2) | NonMandatoryTlcAlternatives.csv                                  | Non mandatory TLC alternatives |
 | Free parking (3.1) | ParkingProvision.xls                                             | Free parking model |
 | Parking location (6.2) | ParkLocationAlts.csv                                             | Parking location alternatives |
 | Parking location (6.2) | ParkLocationChoice.xls                                           | Parking location choice model |
@@ -133,14 +133,14 @@ For a more thorough review of the UECs, refer to MTC’s excellent travel model 
 | Stop location (5.3) | SlcAlternatives.csv                                              | Stop location choice alternatives |
 | Stop location (5.3) | SlcSoaDistanceUtility.xls                                        | Stop location choice sample of alternatives distance utility model |
 | Stop location (5.3) | SlcSoaSize.xls                                                   | Stop location choice sample of alternatives size terms |
-| Stop departure (5.4) | StopDepartArrive Proportions.csv                                  | Stop departure and arrival proportions lookup file |
+| Stop departure (5.4) | StopDepartArriveProportions.csv                                  | Stop departure and arrival proportions lookup file |
 | Stop frequency (5.4) | StopFrequency.xls                                                | Stop frequency model |
 | Stop location (5.3) | StopLocationChoice.xls                                           | Stop location choice model |
 | Stop purpose (5.2) | StopPurposeLookup Proportions.csv                                 | Stop purpose lookup proportions lookup file |
 | TAZ distances | TazDistance.xls                                                  | TAZ distance lookup UEC |
 | DC (4.5.4, 4.3.3, 4.4.2) | TourDcSoaDistance.xls                                            | Tour destination choice sample of alternatives distance model |
 | DC (4.5.4, 4.3.3, 4.4.2) | TourDcSoaDistance NoSchoolSize.xls  | Tour destination choice sample of alternatives distance  for school purposes |
-| Tour TOD (4.2.2, 4.5.2, 4.3.4, 4.4.3) | TourDepartureAnd Duration.xls  | Tour departure and duration model |
+| Tour TOD (4.2.2, 4.5.2, 4.3.4, 4.4.3) | TourDepartureAndDuration.xls  | Tour departure and duration model |
 | DC (4.5.4, 4.3.3, 4.4.2) | TourDestinationChoice.xls  | Tour destination choice model |
 | Tour mode (4.2.4, 4.5.3, 4.3.5, 4.4.4) | TourModeChoice.xls  | Tour mode choice model |
 | Transponder | TransponderOwnership.xls  | Transponder ownership model |
