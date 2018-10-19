@@ -21,7 +21,6 @@ A synthetic population is created that samples households and persons from Censu
         * 4.2.2. Mandatory Tour Time-of-Day Choice Model:  This model schedules work and school tours into half-hourly time periods.
         * 4.2.3. Mandatory Tour Escort Model: This model determines whether school children are escorted to/from school, and if so, which adult household member escorts the child.  It generates escort tours for non-working adult chauffeurs and inserts a stop on tours for working adult chauffeurs.
         * 4.2.4. Mandatory Tour Mode Choice Model:  This model selects the tour mode for each work, university and school tour. 
-4.2.5.	
     * 4.3. Joint Tours 
         * 4.3.1. Joint Tour Frequency Model:  This model determines the exact number (1 or 2) of joint tours, the purpose of each joint tour, and the composition (adults, children, mixed) of each joint tour.
         * 4.3.2. Joint Tour Person Participation Model:  This model determines whether each household member participates in each joint tour.
