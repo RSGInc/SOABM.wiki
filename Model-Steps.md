@@ -116,9 +116,9 @@ The second set of “skims” created are the MAZ (non-motorized) skims. The MAZ
    1. Walk - 3 mph and 2 miles max
    2. Bike – 10 mph and 5 miles max 
 
-4) Loads and run the MAZ to MAZ skimming procedures stored in [config/visum/maz_skim_[walk|bike].par](https://github.com/RSGInc/SOABM/tree/master/template/config/visum). The output distance skim is stored in the version file. The walk network is all links with walk in the TSysSet. The bike network is all links with bike in the TSysSet.
+4) Loads and run the MAZ to MAZ skimming procedures stored in [config/visum/maz_skim_[walk|bike].xml](https://github.com/RSGInc/SOABM/tree/master/template/config/visum). The output distance skim is stored in the version file. The walk network is all links with walk in the TSysSet. The bike network is all links with bike in the TSysSet.
 5) Creates the nearby MAZ file by looping through cells in the MAZ to MAZ skim matrix and writing to the output CSV file all OD pairs less than the maximum distances. The output file is outputs/skims/maz2maz_[walk|bike].csv (as defined in [MAZ to MAZ Distances](Model-Outputs#maz-to-maz-distances-bike-and-walk---maz2maz_bikewalkcsv)).
-6) Save the version [file], which includes the swalkkims, to outputs\networks\maz_skim_[walk|bike].ver
+6) Save the version [file], which includes the walk skims, to outputs\networks\maz_skim_[walk|bike].ver
 7) Closes VISUM
 
 ### TAP SKIMS
