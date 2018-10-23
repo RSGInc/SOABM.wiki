@@ -11,7 +11,7 @@ There are several inter-related components that are used to represent transit ac
  
 Before attempting to edit transit networks, it is important to understand how transit skimming and assignment works in the SOABM. Unlike many trip-based models, the SOABM uses Transit Access Points (TAPs) as 'dummy' zone centroids for transit skims. TAPs are centroids that represent one or more transit stops. For the SOABM model, all stops were used as TAPs since there were less than 500 total stops in the transit network. However, TAPs do not necessarily have to be coded uniquely for each stop; one TAP can be connected to multiple stops.
 
-The VISUM stop model (shown below) is used as follows: 1) stop points – transit stop locations, 2) stop areas – TAPs, and 3) stops – groups of stop areas for virtual transferring.  
+The VISUM stop model (shown below) is used as follows: 1) stop points â€“ transit stop locations, 2) stop areas â€“ TAPs, and 3) stops â€“ groups of stop areas for virtual transferring.  
 
 Transit walk transferring is also allowed by the assignment and skimming procedures if desired.  
 
