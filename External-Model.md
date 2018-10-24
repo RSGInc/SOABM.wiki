@@ -8,32 +8,50 @@ It is very important to understand that SWIM is only providing trends, or travel
 * SWIM is a policy tool that requires that land use be modeled and integrated with transportation and the economy.  This means that SWIM is modeling more than just the transportation element that our urban trip based models capture.  SWIM is also modeling the land use that would accompany the given transportation and economic scenarios.  Because of this SWIM’s land use is not “set” or dictated like in the ABM (or JEMnR or OSUM).  The ABM requires that the dictated land use for a given scenario be adhered to.  This inconsistency explains the second reason why SWIM’s raw volumes / results cannot be fed directly into the urban models – because the land use doesn’t match.  Before SWIM’s trends can be used, the trip tables are first re-weighted by SWIM-to-local land use factors, so that the number of trips to a given zone represents the local measured or asserted land use, as opposed to the modeled land use in SWIM.
 * SWIM is a stochastic model, meaning that each run of SWIM will provide slightly different results.  To get a good “average” set of external trends, multiple sets of SWIM output need to be averaged together.
 
-All of these reasons explain why SWIM is used for trend information (that cannot be obtained from other sources), and while control totals are still needed in the SWIM external model process.  The following explains the volume control file and the other SWIM external model input files that are needed to use and operate the SWIM external model.
+All of these reasons explain why SWIM is used for trend information (that cannot be obtained from other sources), and while control totals are still needed in the SWIM external model process.  The following explains the volume control file and the other SWIM external model input files that are needed to use and operate the SWIM external model and the output files that can be used to diagnose the results of the external model and that are used as the external demand in the ABM.
 
 ## External Model Inputs 
-  - swimControls.RData - R data object of various SWIM external model settings  
   - select_link_1_2010_outputs.zip - [SL outputs](https://github.com/tlumip/tlumip/wiki/SL#outputs) 
-  - SWIM_JEMnR_TAZ_CW.csv - SWIM to local zone crosswalk
+  - swimControls.RData - R data object of various SWIM external model settings  
   - SelectLinks.csv - SWIM select link file with count data appended
-  - maz_data_export.csv - MAZ data export by VISUM for CT-RAMP
+  - SWIM_JEMnR_TAZ_CW.csv - SWIM to local zone crosswalk
   - TOD_Periods.csv - CVM Time-of-day periods
   - 2010 - Year
+  - maz_data_export.csv - MAZ data export by VISUM for CT-RAMP (not detailed below, for more information see [Model Outputs](https://github.com/RSGInc/SOABM/wiki/Model-Outputs#maz-data-file-export-from-visum--inputsmaz_data_exportcsv))
 
-### …_year_outputs.zip 
 
-This zip file is the resulting set of subarea trip tables obtained from the “cut” area in SWIM.  There could and should be multiple SWIM subsets, so that a good average can be obtained.  The person doing the SWIM cut will name this zip file.  The format of the name goes; “select_link” _ SWIM scenario name _ SWIM year pulled _ “outputs.zip”.  This is an example of a full file name – “select_link_Reference_2010_outputs.zip”, where “Reference” is the name of the SWIM scenario where the subset trip table was pulled and 2010 is scenario year (SWIM produces trip table data every 3 years, so a 2017 run might pull a 2016 SWIM trip table and a 2019 from the same scenario).  
+## External Model Outputs
+  - select_link_1_2010_outputs.RData
+  - externalOD_ZnZnTdMd.RData - Trip tables by time-of-day and purpose for debugging
+  - externalOD.omx - External trip table for assignment
+
+Each file is now described in more detail.  The following five files aren't altered by the user.  They are provided from the SWIM model or are internal files that represent adjusted versions of those provided SWIM files. The user just needs to provide them to the model as inputs and/or be aware of them, but doesn't need to edit or change them.
+
+### select_link_scenario_year_outputs.zip
+
+**An input file found in \inputs.**  This zip file is the resulting set of subarea trip tables obtained from the “cut” area in SWIM.  There could and should be multiple SWIM subsets, so that a good average can be obtained.  The person doing the SWIM cut will name this zip file.  The format of the name goes; “select_link” _ SWIM scenario name _ SWIM year pulled _ “outputs.zip”.  This is an example of a full file name – “select_link_Reference_2010_outputs.zip”, where “Reference” is the name of the SWIM scenario where the subset trip table was pulled and 2010 is scenario year (SWIM produces trip table data every 3 years, so a 2017 run might pull a 2016 SWIM trip table and a 2019 from the same scenario).  
 
 When the code is run three files which are variations of “_outputs” file are created:
 
-…_year_outputs.RData – This R dataset is an exact duplication of the csv tables kept in the zip file (described above), except in R format.  It can take a measurable amount of time to unzip the csv tables, so the first time the zip file is referenced the contained csv files are unzipped and stored in an R dataset, then each future run the code recognizes that the R dataset exists and skips the unzipping and reading process and just loads the R dataset.  The code looks for new zipped datasets with the “_outputs.zip” naming convention.  So if a new zipped data set is added to the “data” folder, the code will automatically create an R dataset copy and use the newly added datasets, along with any existing dataset to create the average trends.
+### select_link_scenario_year_outputs.RData
+ 
+**An output file found in \inputs.**  This R dataset is an exact duplication of the csv tables kept in the zip file (described above), except in R format.  It can take a measurable amount of time to unzip the csv tables, so the first time the zip file is referenced the contained csv files are unzipped and stored in an R dataset, then each future run the code recognizes that the R dataset exists and skips the unzipping and reading process and just loads the R dataset.  The code looks for new zipped datasets with the “_outputs.zip” naming convention.  So if a new zipped data set is added to the “data” folder, the code will automatically create an R dataset copy and use the newly added datasets, along with any existing dataset to create the average trends.
 
-externalPA_ZnZnTdMd.Rdata – This 4-D PA (Production – Attraction) array is a mid-step product of the SWIM external model (not an input).  This is a weighted and averaged PA array where all of SWIM’s trends have been averaged across scenarios (as provided), weighted to the local land use and distributed to the local zone structure (note that SWIM has much larger zone aggregations than the local model will have, so a disaggregation process is needed.  The Zone-to-Zone (ZnZn) PA matrices are provided by Time-of-day (Td) and Mode (Md).  For OSUM there are 25 time-of-day periods, 24 for each hour of the day and one daily summation.  The Mode dimension captures passenger vehicle travel and truck travel.  However, for OSUM the external model produces six “mode” categories, as purpose is combined with mode; five auto purposes (hbw, hbshp, hbro, hbsch, nhb), and just one truck purpose – truck.  This results in 25x6 (150) different “slices” of the PA matrix.  Currently, OSUM collapses the auto purposes, so that just mode information exists (auto and truck), and then utilizes the auto and truck patterns at each of the external stations for each period.  So 150 “slices” exist for the analyst to refer to, but OSUM only uses 50 (25x2) PA slices.
+### externalOD_ZnZnTdMd.Rdata 
 
-externalOD_ZnZnTdMd.Rdata – This is a 4-D OD (Origin – Destination) matrix, it is very similar to the PA matrix above, however, it has gone through the final step of adjustment process which is to factor SWIM trends to external station volume control totals by auto and truck.  This is the data that is ultimately used in OSUM.
+**An output file found in \outputs\other.** This 4-D OD (Origin – Destination) array is a mid-step product of the SWIM external model (not an input).  This is a weighted, averaged, and proportionally fit OD array where all of SWIM’s trends have been averaged across scenarios (as provided), weighted to the local land use, distributed to the local zone structure (note that SWIM has much larger zone aggregations than the local model will have, so a disaggregation process is needed), and then iteratively adjusted to match external station volume controls.  The Zone-to-Zone (ZnZn) OD matrices are provided by Time-of-day (Td) and Mode (Md).  For the ABM there are 7 time-of-day periods; EV1, EA, AM, MD, PM, EV2 and one daily summation (EV1 and EV2 are added to together to form EV).  The Mode dimension captures passenger vehicle travel and truck travel.  To simplify the external model produces nine “mode” categories, as purpose is combined with mode; eight auto purposes (hbcoll, hbo, hbr, hbs, hbsch, hbw, nhbnw, nhb), and just one truck purpose – truck.  This results in 7x9 (63) different “slices” of the OD matrix.  Currently, the ABM collapses the auto purposes, so that just mode information exists (auto and truck), and then utilizes the auto and truck patterns at each of the external stations for each period.  So the 63 “slices” exist for the analyst to refer to, but the ABM only uses 12 (6x2) OD slices.
 
-swimControls.Rdata – This file needs to match the SWIM dataset that was provided.  It provides OEA (population) and OED (employment) land use controls for the state for the base and future years (currently to 2040 – it would be extrapolated beyond that until further future projections are provided from OEA / OED).  These land use controls are necessary to adjust SWIM’s modeled land use to state consistent projections for the entire model area, not just the local model area.  Without this file, the user would have to generate population and employment controls for the entire state (as opposed to just the TAZ file for the local model), which would be an over burdensome task.  Hence the existence of this one file, for all Oregon urban model areas to use.
+### externalOD.omx 
 
-Those five files are exogenous or internal to the process.  The following inputs are ones that the user must create and/or manipulate to use or alter the external model (along with several output files that are copies of these input files that are written out from the code with additional internal calculation fields for assessing the model run):
+**An output file found in \outputs\trips.** This is basically a copy of externalOD_ZnZnTdMd.Rdata, but in OMX format, which is read by Java, as opposed to the Rdata format. This is the data (the demand matrices) that is ultimately used in ABM.
+
+### swimControls.Rdata 
+
+**An input file found in \inputs.** This file needs to match the SWIM version number that the SWIM dataset that was provided.  Meaning that if SWIM 2.5 was used to generate the select_link_scenario_year_outputs.zip file, then the swimControls.Rdata file needs to match SWIM 2.5 (ask the person who provided the select_link_scenario_year_outputs.zip file if the two are consistent).  This file provides OEA (population) and OED (employment) land use controls for the state and surrounding "Halo" region for the base and future years.  These land use controls are necessary to adjust SWIM’s modeled land use to state consistent projections for the entire model area, not just the local model area.  Without this file, the user would have to generate population and employment controls for the entire state (as opposed to just the TAZ file for the local model), which would be an over burdensome task.  Hence the existence of this one file, for all Oregon urban model areas to use.
+
+## Inputs that the User Creates or Alters
+
+The following inputs are ones that the user must create and/or manipulate to use or alter the external model (along with several output files that are copies of these input files that are written out from the code with additional internal calculation fields for assessing the model run):
 
 TOD_Periods.csv – This file is used to define all the periods in the model.  In the case of OSUM there are 24, one for each hour of the day.  This is a crosswalk between the local assignment periods and the full-day trip table in SWIM by minute.  The four fields in this file are “Period”, “StartTime”, “EndTime” and “Description”.  OSUM’s “hour_1” period starts at 0 ends at 59 and is described as “12am to 1am”.  The hour_24 period starts at 2300 ends at 2359 and is described as “11pm to 12am”.  Note that both OSUM and JEMNR have a “daily” assignment period, however the user should not specify this period.  The code assumes that a daily must be calculated and defines the “daily” to ensure that it is set up correctly.  The code defines daily as follows, “daily” 0 to 2359 “all times of the day”.  
 
@@ -105,9 +123,3 @@ Those are all the SWIM external model inputs and outputs contained in the “dat
 2.	The external station control volume years to the actual year being run.  If the years are not equal the growth rate will be used to adjust the external station volume controls to the year being run using the Growth Rate information provided with the external station input file – selectLinks.csv
 
 After setting all of these files and inputs the external model will run and provide the local model area with the external trip pattern information provided by the StateWide Integrated Model (SWIM).
-
-
-
-## Outputs
-  - externalOD_ZnZnTdMd.RData - Trip tables by time-of-day and purpose for debugging
-  - externalOD.omx - External trip table for assignment
