@@ -79,7 +79,7 @@ Transit line run and dwell times are set automatically using congested link trav
 
 ### Stop Area (TAP) Coding
 
-TAPs must be coded with the attributes listed in [TAP (STOPAREA) Attributes](Networks-and-Zone-Data#tap-stoparea-attributes). TAPs must be numbered sequentially from 1 to X, with X equal to the number of TAPs. The Stop area ID is used as the TAP ID in SOABM. There can be multiple stop points per stop area in VISUM.  Note that the SOABM has multiple cases where stop points for different lines are at the same point, and these duplicate stop points are captured in a single stop area (TAP).
+TAPs must be coded with the attributes listed in [TAP (STOPAREA) Attributes](Networks-and-Zone-Data#tap-stoparea-attributes). The Stop area ID is used as the TAP ID in SOABM. There can be multiple stop points per stop area in VISUM.  Note that the SOABM has multiple cases where stop points for different lines are at the same point, and these duplicate stop points are captured in a single stop area (TAP).
 
 TAPs must be coded by the user in addition to the transit route, according to the following guidelines:
 
@@ -87,7 +87,6 @@ TAPs must be coded by the user in addition to the transit route, according to th
 2) Multiple stops can be connected to the same TAP, but the analyst should differentiate TAPs serving 'premium' transit services (express bus, bus rapid transit, light rail, etc.) from other services.
 3) TAPs should be coded relatively close to actual stop locations, in order to accurately represent walk access from the MAZ to the transit stop.
 4) Line Routes should be reviewed to ensure that they correctly cross (access) the Stops (TAPs) along their route.  Riders can only access the transit line at the TAP, so if the line misses the TAP, that area won't have access to the line, even if it goes through there area.
-5) When adding new Stops (TAPs), special care is needed to ensure that the sequential numbering of the Stop Areas is retained (no gaps in the numbering; 454 Stop Areas, means that the next Stop Area is numbered 455, not 456, 500, or some other number).
 
 The Grants Pass and Medford transit networks are shown below.  
 
