@@ -1,6 +1,6 @@
 The non-motorized network is managed in the VISUM network as well.  The Bike and Walk transport systems are used for generating bike and walk network impedances.  The TransitWalk transport system is used for walk access to transit.  
 
-In order to code a link for walk, set the TSysSet to include Walk.  The walk distance between MAZs is calculated using link length.  Link walk time is calculated using the walk speed for the LinkType ([see Network + Link types] (https://github.com/RSGInc/SOABM/wiki/Networks-and-Zone-Data#link-attributes)).  
+In order to code a link for walk, set the TSysSet to include Walk.  The walk distance between MAZs is calculated using link length.  Link walk time is calculated using the walk speed for the LinkType [see Network + Link types] (https://github.com/RSGInc/SOABM/wiki/Networks-and-Zone-Data#link-attributes).  
 
 In order to code a link for bike, set the TSysSet to include Bike.  The bike distance between MAZs is calculated using link length.  Link bike time is calculated using the bike speed for the LinkType (see Network + Link types).  
 
