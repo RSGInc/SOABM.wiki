@@ -2,7 +2,7 @@
 
 The population synthesizer software [PopulationSim](https://rsginc.github.io/populationsim/) is used to generate a synthetic population for SOABM. Users need to review the PopulationSim wiki before attempting to modify or use the tool. 
 
-PopulationSim for the 2010 SOABM has been set up to use the following constraints (controls):
+PopulationSim for the 2010 SOABM has been set up to use the following constraints (controls) for generating synthetic population for the residential population:
 
  - Meta: 
    - Number of Persons by Age Group (0-5, 6-12, 13-15, 16-17, 18-24, 25-34, 35-44, 45-54, 55-64, 65-74, 75-84, 85+)
@@ -28,6 +28,14 @@ PopulationSim for the 2010 SOABM has been set up to use the following constraint
 | 6      | Production, Transportation, and Material Moving | 51, 53, 55                              |
 
  
+The final synthetic population should contain both residential and group quarters population. The residential and group quarter population are totally independent of each other and have separate controls. Therefore, the process of generating synthetic population is simplified by running PopulationSim separately for residential population and group quarter population. The final outputs from the two runs are combined in a post processing step to produce the final input synthetic population for SOABM. Following controls were used for generating the synthetic population for group quarter population:
+
+ - Meta: 
+   - Number of Persons in Group Quarters 
+ - MAZ: 
+   - Number of Group Quarter Households 
+   - Number of Group Quarter Households by Type (Major University, Other University, Military, Others)
+
 For future year scenarios, or scenarios in which the number of households needs to be changed for a significant portion of the region, all controls will need to be updated. For land-use scenarios in which households in only a few MAZs or TAZs need to be changed (e.g. traffic impact studies), the PopulationSim tool can be run in RePopulate mode which keeps the population unchanged for all zones except the select handful that have been identified to be updated.
 
 ### Creating a New Synthetic Population
