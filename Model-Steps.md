@@ -141,7 +141,7 @@ The third set of skims created are the TAP (transit stop-to-stop) skims. The TAP
    9. Transit walk links are permitted and max walk time is set to 30 minutes 
    10. Uses 0.0001 for one OD pair in order to trick VISUM to run assignment and skimming
    
-   <sup>*</sup> IVT: In-Vehicle Time
+   <sup>*</sup> IVT: In-Vehicle Time, WLK: Walk Time, OWT: Origin Wait Time, TWT: Transfer Wait Time, NTR: Number of Transfers
 
 5) Writes the skims to OMX files using the config/visum/tap_skim_[TOD]_set[SETID].par file. The skims are defined in [TAP Skim Matrices](Model-Outputs#tap-skim-matrices---tap_skim_tod-_setsetidomx).
 6) Save the version file, which includes the skims, to outputs/networks/tap_skim_[TOD]_speed_set[SETID].ver
