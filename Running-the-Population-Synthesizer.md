@@ -28,7 +28,7 @@ PopulationSim for the 2010 SOABM has been set up to use the following constraint
 | 6      | Production, Transportation, and Material Moving | 51, 53, 55                              |
 
  
-The final synthetic population should contain both residential and group quarters population. The residential and group quarter population are totally independent of each other and have separate controls. Therefore, the process of generating synthetic population is simplified by running PopulationSim separately for residential population and group quarter population. The final outputs from the two runs are combined in a post processing step to produce the final input synthetic population for SOABM. Following controls were used for generating the synthetic population for group quarter population:
+The final synthetic population should contain both residential and group quarters population. The residential and group quarter population are totally independent of each other and have separate controls. Therefore, the process of generating synthetic population is simplified by running PopulationSim separately for residential population and group quarter population. The final outputs from the two runs are combined in a post processing step to produce the final input synthetic population for SOABM. PopulationSim has been setup to use the following controls for generating the group quarter synthetic population for the 2010 SOABM:
 
  - Meta: 
    - Number of Persons in Group Quarters 
