@@ -135,11 +135,13 @@ The third set of skims created are the TAP (transit stop-to-stop) skims. The TAP
    3. Node dwell time = 120 seconds per mile traveled
    4. Path finding choice using ‘optimal strategies’
    5. Path finding weights for set 1 <sup>*</sup> = IVT=1, WLK=2, OWT=2, TWT=2, NTR=10min
-   6. Path finding weights for set 2 = IVT=1, WLK=2, OWT=2, TWT=2, NTR=20min
-   7. Path finding weights for set 3 = IVT=1, WLK=2, OWT=2, TWT=2, NTR=20min (same as set2 for now)
+   6. Path finding weights for set 2 <sup>*</sup> = IVT=1, WLK=2, OWT=2, TWT=2, NTR=20min
+   7. Path finding weights for set 3 <sup>*</sup> = IVT=1, WLK=2, OWT=2, TWT=2, NTR=20min (same as set2 for now)
    8. Headway attribute = LineRoute\[TOD]_HEADWAY (seconds)
    9. Transit walk links are permitted and max walk time is set to 30 minutes 
    10. Uses 0.0001 for one OD pair in order to trick VISUM to run assignment and skimming
+   
+   <sup>*</sup> IVT: In-Vehicle Time
 
 5) Writes the skims to OMX files using the config/visum/tap_skim_[TOD]_set[SETID].par file. The skims are defined in [TAP Skim Matrices](Model-Outputs#tap-skim-matrices---tap_skim_tod-_setsetidomx).
 6) Save the version file, which includes the skims, to outputs/networks/tap_skim_[TOD]_speed_set[SETID].ver
