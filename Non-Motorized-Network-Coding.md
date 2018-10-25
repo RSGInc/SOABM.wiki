@@ -2,7 +2,7 @@ The non-motorized network is managed in the VISUM network as well.  The Bike and
 
 In order to code a link for walk, set the TSysSet to include Walk.  The walk distance between MAZs is calculated using link length.  Link walk time is calculated using the walk speed for the LinkType ([see Network + Link types](https://github.com/RSGInc/SOABM/wiki/Networks-and-Zone-Data#link-attributes)).  
 
-In order to code a link for bike, set the TSysSet to include Bike.  The bike distance between MAZs is calculated using link length.  Link bike time is calculated using the bike speed for the LinkType (see Network + Link types).  
+In order to code a link for bike, set the TSysSet to include Bike.  The bike distance between MAZs is calculated using link length.  Link bike time is calculated using the bike speed for the LinkType ([see Network + Link types](https://github.com/RSGInc/SOABM/wiki/Networks-and-Zone-Data#link-attributes)).  
 
 Walk access/egress to transit is modeled with the TransitWalk transport system, which is available to the Transit mode when generating skims and assigning trips.  Since skimming and assignment is done from TAP to TAP, the actual walk access/egress transit connectors are quite short.  Short little connectors are created from each TAP zone centroid, which started as a StopArea centroid, to each StopArea’s network access node.  These connectors are automatically created by the skimming and assignment procedures and the travel time is calculated using the user defined walk speed.  
 
