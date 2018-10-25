@@ -42,7 +42,6 @@ For future year scenarios, or scenarios in which the number of households needs 
 
 In order to create an entirely new synthetic population, you must first update the data in the PopulationSim control files with new control totals. Note that each control, for each level of geography, must be consistent. In other words, total households at the TAZ level for any given control should match total households specified for all MAZs with the TAZ. Population controls should also be consistent with each other, and with household controls. For example, the total number of persons by age should be consistent with the total number of persons across all TAZs implied by the households by size distribution. The total persons by occupation should be consistent with the total implied workers by the Households by Workers Per Household distribution. Also, the controls on Households by Workers Per Household and Persons by Occupation should be consistent with the total employment in the input MAZ file for the given scenario. Either the workers per job ratio should be held constant from the base year or there should be a good reason why it would be different.
 
-BINNY ADD GROUP QUARTERS SETUP DESCRIPTION
 
 ### Update the Synthetic Population for a Subset of MAZs
 
