@@ -22,7 +22,7 @@ Before running any modeling procedures, software paths and scenario properties a
 
 ## Step 1 – Build Networks for Skimming
  
-The first step in the model process is to build the TAZ, TAP, and MAZ networks for skimming based on the input master [VISUM version file – SOABM.ver [RESTRICTED]](https://github.com/RSGInc/SOABMTest/tree/master/inputs).
+The first step in the model process is to build the TAZ, TAP, and MAZ networks for skimming based on the input master [VISUM version file – SOABM.ver [PRIVATE]](https://github.com/RSGInc/SOABMTest/tree/master/inputs).
 
 ### TAZ Network
 
@@ -43,7 +43,7 @@ The second network created is the TAP network, which is used for transit skims f
 4) Switches the VISUM Zone objects from TAZs to TAPs.  The initial SOABM version file has Zones coded as TAZs and transit stop areas coded as TAPs. In order to generate TAP to TAP skims, the procedure deletes the TAZ zones and creates TAP zones. Each stop area X and Y is used to create a new zone X and Y centroid. Then a zone connector is created to the previously defined transit access node. The travel time is calculated at 3 mph.  
 5) Save the version file for TAP skimming to outputs\networks\tap_skim_initial.ver
 6) Creates the TAP lines file – outputs\skims\tapLines.csv.  The [TAP lines file](Model-Outputs#tap-lines-csv-file-for-or-ramp---taplinescsv) contains a list of the line routes served at each TAP (stop area). This file is used by CT-RAMP to trim the available set of boarding and alighting stops to consider when doing transit virtual path building.  Only stops that are further away and serve new lines are considered when building walk-transit paths. 
-7) Creates the fare matrix – outputs\skims\fare.omx. Fares are modeled as TAP to TAP OD and assigned using the StopArea FAREZONE attribute and the input [fares.csv file](https://github.com/RSGInc/SOABMTest/tree/master/inputs). Each StopArea is coded as either Grants Pass or Rogue Valley. The fares.csv file includes fares by OD in the form of FROMFAREZONE, TOFAREZONE, and FARE.  
+7) Creates the fare matrix – outputs\skims\fare.omx. Fares are modeled as TAP to TAP OD and assigned using the StopArea FAREZONE attribute and the input [fares.csv file [PRIVATE]](https://github.com/RSGInc/SOABMTest/tree/master/inputs). Each StopArea is coded as either Grants Pass or Rogue Valley. The fares.csv file includes fares by OD in the form of FROMFAREZONE, TOFAREZONE, and FARE.  
 8) Closes VISUM
 
 ### MAZ Network
@@ -94,7 +94,7 @@ The first set of skims created are the TAZ (auto) skims. The TAZ skims are creat
    1. Set time-of-day link number of lanes based on the generic number of lanes
    2. Set time-of-day link capacity based on number of lanes (LANES_[TOD], capacity per lane (LANECAP), and time-of-day (NETWORK\TOD_FACTOR_[TOD])
    3. Saves V0PrT to FFSPEED so it can be used in subsequent iterations of skimming.
-   4. Set the time-of-day link speed [TOD]_SPEED using the [linkSpeeds.csv input file](https://github.com/RSGInc/SOABMTest/tree/master/inputs), which looks up a time-of-day speed based on link PLANNO (facility type), SPEED (free flow speed), and TOD (time-of-day).
+   4. Set the time-of-day link speed [TOD]_SPEED using the [linkSpeeds.csv input file [PRIVATE]](https://github.com/RSGInc/SOABMTest/tree/master/inputs), which looks up a time-of-day speed based on link PLANNO (facility type), SPEED (free flow speed), and TOD (time-of-day).
    5. Calculates and output skims in OMX format, as defined in [TAZ Skim Matrices](Model-Outputs#taz-skim-matrices---taz_skim_dseg-_todomx).  
    6. The procedures define the link generalized cost by demand segment and volume-delay functions under Calculate + Procedures + General Procedure Settings + PrT Settings + Impedance & Volume-delay functions as:
       * GenCost = 1 * Tcur_PrTSys([DSEG]) + (3600/[VOT]) * Toll_PrTSys([DSEG])
