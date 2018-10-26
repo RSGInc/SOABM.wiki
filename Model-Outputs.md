@@ -217,13 +217,13 @@ SOABM produces multiple types of network LOS indicators, often called skim matri
 
 | Transport Systems    | Demand Segment    | Skims    | Skim Numbers    |
 |----------------------|-------------------|----------------------------|----------------------|
-| SOV    | SOV    | TTO,TTC,DIS    | 1,2,3    |
-| SOVToll    | SOVToll    | TTO,TTC,DIS,AD1,TOL    | 4,5,6,7,8    |
-| HOV2    | HOV2    | TTO,TTC,DIS,AD2    | 9,10,11,12    |
-| HOV2Toll    | HOV2Toll    | TTO,TTC,DIS,AD1,AD2,TOL    | 13,14,15,16,17,18    |
-| HOV3    | HOV3    | TTO,TTC,DIS,AD3    | 19,20,21,22    |
-| HOV3Toll    | HOV3Toll    | TTO,TTC,DIS,AD1,AD3,TOL    | 23,24,25,26,27,28    |
-| Truck    | Truck    | TTO,TTC,DIS    | 29,30,31    |
+| SOV    | SOV    | TTO,TTC,DIS,Demand    | 1,2,3,100    |
+| SOVToll    | SOVToll    | TTO,TTC,DIS,AD1,TOL,Demand    | 4,5,6,7,8,104    |
+| HOV2    | HOV2    | TTO,TTC,DIS,AD2,Demand    | 9,10,11,12,101    |
+| HOV2Toll    | HOV2Toll    | TTO,TTC,DIS,AD1,AD2,TOL,Demand    | 13,14,15,16,17,18,105    |
+| HOV3    | HOV3    | TTO,TTC,DIS,AD3,Demand    | 19,20,21,22,102    |
+| HOV3Toll    | HOV3Toll    | TTO,TTC,DIS,AD1,AD3,TOL,Demand    | 23,24,25,26,27,28,106    |
+| Truck    | Truck    | TTO,TTC,DIS,Demand    | 29,30,31,103    |
 | TruckToll    | TruckToll    | TTO,TTC,DIS,AD1,TOL    | 32,33,34,35,36    |
 
 ### TAZ Skim Definitions
