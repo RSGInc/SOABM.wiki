@@ -296,25 +296,25 @@ OR-RAMP is controlled by a Java properties file. The table below identifies, des
 | Core model run: JPPF | distributed.task.packet.size  | Integer  | 200 | JPPF distributed task packet size  |
 | Core model run: HH Manager | RunModel.RestartWithHhServer | String   | none  | model can be restarted with certain files already generated…..values   include 'none' (run whole model), 'uwsl', 'ao', 'stf'  |
 | Core model run: Pre AO (2.1) | RunModel.PreAutoOwnership | Boolean  | TRUE | True or False whether to run this model component |
-| Core model run: Work/school location   (2.2) | RunModel.UsualWorkAndSchoolLocationChoice | Boolean  | TRUE | True or False whether to run this model component |
+| Core model run: Work/school location   (2.2) | RunModel.UsualWorkAndSchool LocationChoice | Boolean  | TRUE | True or False whether to run this model component |
 | Core model run: Final AO (3.2) | RunModel.AutoOwnership | Boolean  | TRUE | True or False whether to run this model component |
 | Core model run: Transponder Choice  | RunModel.TransponderChoice | Boolean  | TRUE | True or False whether to run this model component |
 | Core model run: Free parking | RunModel.FreeParking | Boolean  | TRUE | True or False whether to run this model component  |
-| Core model run: CDAP (4.1)  | RunModel.CoordinatedDailyActivityPattern | Boolean  | TRUE | True or False whether to   run this model component |
-| Core model run: MTF (4.2.1) | RunModel.IndividualMandatoryTourFrequency | Boolean  | TRUE | True or False whether to   run this model component |
+| Core model run: CDAP (4.1)  | RunModel.CoordinatedDaily ActivityPattern | Boolean  | TRUE | True or False whether to   run this model component |
+| Core model run: MTF (4.2.1) | RunModel.IndividualMandatory TourFrequency | Boolean  | TRUE | True or False whether to   run this model component |
 | Core model run: Mandatory tourmode (4.2.4) | RunModel.MandatoryTourModeChoice | Boolean  | TRUE | True or False whether to   run this model component |
 | Core model run: Mandatory TOD (4.2.2) | RunModel.MandatoryTourDepartureTimeAndDuration | Boolean  | TRUE  | True or False whether to   run this model component |
 | Core model run: JTF (4.3.1) | RunModel.JointTourFrequency | Boolean  | TRUE | True or False whether to run this model component |
 | Core model run: Joint destination (4.3.3) | RunModel.JointTourLocationChoice  | Boolean  | TRUE | True or False whether to run this model component |
-| Core model run: Joint TOD (4.3.4) | RunModel.JointTourDepartureTimeAndDuration | Boolean  | TRUE | True or False whether to run this model component |
+| Core model run: Joint TOD (4.3.4) | RunModel.JointTourDepartureTime AndDuration | Boolean  | TRUE | True or False whether to run this model component |
 | Core model run: Joint mode (4.3.5) | RunModel.JointTourModeChoice  | Boolean  | TRUE | True or False whether to run this model component |
-| Core model run: Indi non-mand freq   (4.4.1) | RunModel.IndividualNonMandatoryTourFrequency | Boolean  | TRUE | True or False whether to run this model component |
-| Core model run: Indi non-mand destination   (4.4.2) | RunModel.IndividualNonMandatoryTourLocationChoice | Boolean  | TRUE  | True or False whether to run this model component |
-| Core model run: Indi non-mand TOD (4.4.3) | RunModel.IndividualNonMandatoryTourDepartureTimeAndDuration | Boolean  | TRUE | True or False whether to run this model component |
-| Core model run: Indi non-mand mode   (4.4.4)  | RunModel.IndividualNonMandatoryTourModeChoice | Boolean | TRUE  | True or False whether to run this model component |
+| Core model run: Indi non-mand freq   (4.4.1) | RunModel.IndividualNonMandatory TourFrequency | Boolean  | TRUE | True or False whether to run this model component |
+| Core model run: Indi non-mand destination   (4.4.2) | RunModel.IndividualNonMandatory TourLocationChoice | Boolean  | TRUE  | True or False whether to run this model component |
+| Core model run: Indi non-mand TOD (4.4.3) | RunModel.IndividualNonMandatory TourDepartureTimeAndDuration | Boolean  | TRUE | True or False whether to run this model component |
+| Core model run: Indi non-mand mode   (4.4.4)  | RunModel.IndividualNonMandatory TourModeChoice | Boolean | TRUE  | True or False whether to run this model component |
 | Core model run: Atwork freq (4.5.1) | RunModel.AtWorkSubTourFrequency | Boolean  | TRUE | True or False whether to run this model component |
 | Core model run: Atwork destination   (4.5.4) | RunModel.AtWorkSubTourLocationChoice | Boolean  | TRUE | True or False whether to run this model component |
-| Core model run: Atwork TOD (4.5.2)  | RunModel.AtWorkSubTourDepartureTimeAndDuration| Boolean  | TRUE | True or False whether to run this model component |
+| Core model run: Atwork TOD (4.5.2)  | RunModel.AtWorkSubTourDeparture TimeAndDuration| Boolean  | TRUE | True or False whether to run this model component |
 | Core model run: Atwork mode (4.5.3) | RunModel.AtWorkSubTourModeChoice | Boolean  | TRUE | True or False whether to run this model component |
 | Core model run: Stop freq (5.1)  | RunModel.StopFrequency | Boolean  | TRUE | True or False whether to run this model component |
 | Core model run: Stop freq (5.3)  | RunModel.StopLocation | Boolean  | TRUE | True or False whether to run this model component |
@@ -324,8 +324,8 @@ OR-RAMP is controlled by a Java properties file. The table below identifies, des
 | Core model run: Usual workplace/school   (2.2) | uwsl.run.workLocChoice | Boolean  | TRUE | True or False whether to run this model component  |
 | Core model run: Usual workplace/school   (2.2) | uwsl.run.schoolLocChoice | Boolean  | TRUE | True or False whether to run this model component |
 | Core model run: Usual workplace/school   (2.2) | uwsl.write.results | Boolean  | TRUE | True of False whether to write out usual work and school location results |
-| Core model run: Usual workplace/school   (2.2) | uwsl.ShadowPricing.Work.MaximumIterations  | Integer  | 1 | maximum number of iterations for work shadow price |
-| Core model run: Usual workplace/school   (2.2) | uwsl.ShadowPricing.School.MaximumIterations | Integer  | 1 | maximum number of iterations for school shadow price |
+| Core model run: Usual workplace/school   (2.2) | uwsl.ShadowPricing.Work. MaximumIterations  | Integer  | 1 | maximum number of iterations for work shadow price |
+| Core model run: Usual workplace/school   (2.2) | uwsl.ShadowPricing.School. MaximumIterations | Integer  | 1 | maximum number of iterations for school shadow price |
 | Core model run: Usual workplace/school   (2.2) | uwsl.ShadowPricing.OutputFile   | String   | output/ShadowPricingOutput.csv | output file name for shadow price |
 | Core model run: Matrix manager  | RunModel.Clear.MatrixMgr.At.Start  | Boolean  | FALSE  | Clear matrix manager at the start of run? |
 
