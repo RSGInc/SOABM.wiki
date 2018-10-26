@@ -626,7 +626,7 @@ These properties are used for FTA New Starts applications.
 
 ### Properties File - Best Transit Path
 
-These properties are used by the Best Transit Path UEC for building TAP-TAP skims.
+The following properties are used by the Best Transit Path UEC for building TAP-TAP skims.
 
 | Property   | Data Type  | Example | Purpose |  
 |--------|--------------|-------------|----------------------|
