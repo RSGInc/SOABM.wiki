@@ -8,11 +8,13 @@ There are a large number of model outputs produced by the SOABM, described [here
  - Trip tables: Trip tables containing aggregate (IE/EI,EE, and Commercial Vehicle) and CT-RAMP results.
  - Log files: CT-RAMP report files that can be used for debugging in case of model crashes.
   
-In addition to these outputs, SOABM includes a Activity-based Model Visualization Tool that can be used to view CT-RAMP outputs and compare them to either base-year observed data or compare results to other scenarios. The two scenarios being compared are labelled as base and build within the tool system. The tool takes two sets of summary CSV files as inputs for the base and build runs. Figure 17 presents the directory structure of the Visualization Tool. 
+In addition to these outputs, SOABM includes a Activity-based Model Visualization Tool that can be used to view CT-RAMP outputs and compare them to either base-year observed data or compare results to other scenarios. The two scenarios being compared are labelled as base and build within the tool system. The tool takes two sets of summary CSV files as inputs for the base and build runs. The directory structure of the Visualization Tool is presented below. 
 
 ![](wiki_images/ABMVizDirectoryStructure.jpg)
 
-Each of the elements are described below:
+Each of the elements of the Visualization Tool setup are described in the table below:
+
+
 
 BINNY ADD DESCRIPTION OF HOW TO SET UP TOOL AND WHERE TO FIND THE HTML FILE.
 
