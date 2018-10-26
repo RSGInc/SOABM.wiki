@@ -28,4 +28,38 @@ The following table lists all the inputs required for running the CVM model.
 
 The following tables lists the Work and Non-Work production rates used in the SOABM CVM model.
 
+### Work Production Rates
+
+|Sector                                          |Car  |SU Truck|MU Truck|
+|------------------------------------------------|-----|--------|--------|
+|Agriculture, Forestry                           |0.146|0.104   |0.032   |
+|Mining                                          |0    |0       |0       |
+|Construction                                    |0.21 |0.072   |0.018   |
+|Manufacturing                                   |0.009|0.006   |0.001   |
+|Transportation, Communications, Public Utilities|0.042|0.055   |0.183   |
+|Wholesale                                       |0.087|0.037   |0.033   |
+|Retail                                          |0.043|0.012   |0.001   |
+|Financial                                       |0.045|0       |0       |
+|Service**                                       |0.117|0.004   |0.001   |
+|Health                                          |0.116|0       |0       |
+|Other Services                                  |0.115|0.005   |0.001   |
+|Government                                      |0.151|0.011   |0.01    |
+
+### Non-Work Production Rates
+
+|Sector                                          |Car  |SU Truck|MU Truck|
+|------------------------------------------------|-----|--------|--------|
+|Agriculture, Forestry                           |0.243|0.33    |0.048   |
+|Mining                                          |0    |0       |0       |
+|Construction                                    |0.2  |0.046   |0.024   |
+|Manufacturing                                   |0.011|0.009   |0.01    |
+|Transportation, Communications, Public Utilities|0.09 |0.055   |0.694   |
+|Wholesale                                       |0.272|0.191   |0.3     |
+|Retail                                          |0.058|0.016   |0.004   |
+|Financial                                       |0.075|0       |0       |
+|Service**                                       |0.269|0.006   |0       |
+|Health                                          |0.113|0.001   |0       |
+|Other Services                                  |0.342|0.009   |0       |
+|Government                                      |0.205|0.028   |0.003   |
+
 
