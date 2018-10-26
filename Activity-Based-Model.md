@@ -303,7 +303,7 @@ OR-RAMP is controlled by a Java properties file. The table below identifies, des
 | Core model run: CDAP (4.1)  | RunModel.CoordinatedDaily ActivityPattern | Boolean  | TRUE | True or False whether to   run this model component |
 | Core model run: MTF (4.2.1) | RunModel.IndividualMandatory TourFrequency | Boolean  | TRUE | True or False whether to   run this model component |
 | Core model run: Mandatory tourmode (4.2.4) | RunModel.MandatoryTourModeChoice | Boolean  | TRUE | True or False whether to   run this model component |
-| Core model run: Mandatory TOD (4.2.2) | RunModel.MandatoryTourDepartureTimeAndDuration | Boolean  | TRUE  | True or False whether to   run this model component |
+| Core model run: Mandatory TOD (4.2.2) | RunModel.MandatoryTourDeparture TimeAndDuration | Boolean  | TRUE  | True or False whether to   run this model component |
 | Core model run: JTF (4.3.1) | RunModel.JointTourFrequency | Boolean  | TRUE | True or False whether to run this model component |
 | Core model run: Joint destination (4.3.3) | RunModel.JointTourLocationChoice  | Boolean  | TRUE | True or False whether to run this model component |
 | Core model run: Joint TOD (4.3.4) | RunModel.JointTourDepartureTime AndDuration | Boolean  | TRUE | True or False whether to run this model component |
@@ -313,7 +313,7 @@ OR-RAMP is controlled by a Java properties file. The table below identifies, des
 | Core model run: Indi non-mand TOD (4.4.3) | RunModel.IndividualNonMandatory TourDepartureTimeAndDuration | Boolean  | TRUE | True or False whether to run this model component |
 | Core model run: Indi non-mand mode   (4.4.4)  | RunModel.IndividualNonMandatory TourModeChoice | Boolean | TRUE  | True or False whether to run this model component |
 | Core model run: Atwork freq (4.5.1) | RunModel.AtWorkSubTourFrequency | Boolean  | TRUE | True or False whether to run this model component |
-| Core model run: Atwork destination   (4.5.4) | RunModel.AtWorkSubTourLocationChoice | Boolean  | TRUE | True or False whether to run this model component |
+| Core model run: Atwork destination   (4.5.4) | RunModel.AtWorkSubTour LocationChoice | Boolean  | TRUE | True or False whether to run this model component |
 | Core model run: Atwork TOD (4.5.2)  | RunModel.AtWorkSubTourDeparture TimeAndDuration| Boolean  | TRUE | True or False whether to run this model component |
 | Core model run: Atwork mode (4.5.3) | RunModel.AtWorkSubTourModeChoice | Boolean  | TRUE | True or False whether to run this model component |
 | Core model run: Stop freq (5.1)  | RunModel.StopFrequency | Boolean  | TRUE | True or False whether to run this model component |
