@@ -467,6 +467,13 @@ The output demand matrices from a run are shown in [Demand Matrices in OMX Forma
 | cvmTrips.omx | CVM TAZ level matrices by mode   and time-of-day | CAR_[TOD],   SU_[TOD], MU_[TOD] |
 | externalOD.omx | External model TAZ level   matrices by mode and time-of-day | hbw_[TOD],   hbcoll_[TOD], hbsch_[TOD], hbo_[TOD], hbr_[TOD],   hbs_[TOD], nhbnw_[TOD], nhbw_[TOD], truck_[TOD] |
 
+# TAP Parks
+
+| File | Description |
+|------|-------------|
+|trips\tapParks.csv | List of TAPs by number of PNR parkings. |
+
+
 ## Assignments
 
 The TAZ and TAP level assignment results are stored in VISUM version files. The version files store the assignment paths so select-link, select-line, and other on-the-fly analyses can be performed. The assigned version files are:
