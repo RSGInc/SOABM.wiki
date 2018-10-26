@@ -290,7 +290,7 @@ OR-RAMP is controlled by a Java properties file. The table below identifies, des
 ### Properties File - Core model run properties
 
 | Module | Property   | Data Type  | Example | Purpose |  
-|----|-----|---------|---------|----------------------|
+|----|--------|--------------|-------------|----------------------|
 | Core model run properties   | Model.Random.Seed  | Integer  | 1 | Starting value for model random seed number (added to household IDs to   create unique random number for each household) |
 | Core model run: Accessibility | acc.read.input.file | Boolean  | FALSE | Read the accessibilities as input instead of running the module  |
 | Core model run: JPPF | distributed.task.packet.size  | Integer  | 200 | JPPF distributed task packet size  |
@@ -310,15 +310,15 @@ OR-RAMP is controlled by a Java properties file. The table below identifies, des
 | Core model run: Joint mode (4.3.5) | RunModel.JointTourModeChoice  | Boolean  | TRUE | True or False whether to run this model component |
 | Core model run: Indi non-mand freq   (4.4.1) | RunModel.IndividualNonMandatoryTourFrequency | Boolean  | TRUE | True or False whether to run this model component |
 | Core model run: Indi non-mand destination   (4.4.2) | RunModel.IndividualNonMandatoryTourLocationChoice | Boolean  | TRUE  | True or False whether to run this model component |
-| Core model run: Indi non-mand TOD (4.4.3) | RunModel.IndividualNonMandatoryTourDepartureTimeAndDuration  | Boolean  | TRUE | True or False whether to run this model component |
-| Core model run: Indi non-mand mode   (4.4.4)  | RunModel.IndividualNonMandatoryTourModeChoice | Boolean  | TRUE  | True or False whether to run this model component |
-| Core model run: Atwork freq (4.5.1) | RunModel.AtWorkSubTourFrequency   | Boolean  | TRUE | True or False whether to run this model component |
-| Core model run: Atwork destination   (4.5.4) | RunModel.AtWorkSubTourLocationChoice  | Boolean  | TRUE | True or False whether to run this model component |
-| Core model run: Atwork TOD (4.5.2)  | RunModel.AtWorkSubTourDepartureTimeAndDuration | Boolean  | TRUE | True or False whether to run this model component |
+| Core model run: Indi non-mand TOD (4.4.3) | RunModel.IndividualNonMandatoryTourDepartureTimeAndDuration | Boolean  | TRUE | True or False whether to run this model component |
+| Core model run: Indi non-mand mode   (4.4.4)  | RunModel.IndividualNonMandatoryTourModeChoice | Boolean | TRUE  | True or False whether to run this model component |
+| Core model run: Atwork freq (4.5.1) | RunModel.AtWorkSubTourFrequency | Boolean  | TRUE | True or False whether to run this model component |
+| Core model run: Atwork destination   (4.5.4) | RunModel.AtWorkSubTourLocationChoice | Boolean  | TRUE | True or False whether to run this model component |
+| Core model run: Atwork TOD (4.5.2)  | RunModel.AtWorkSubTourDepartureTimeAndDuration| Boolean  | TRUE | True or False whether to run this model component |
 | Core model run: Atwork mode (4.5.3) | RunModel.AtWorkSubTourModeChoice | Boolean  | TRUE | True or False whether to run this model component |
-| Core model run: Stop freq (5.1)  | RunModel.StopFrequency  | Boolean  | TRUE | True or False whether to run this model component |
-| Core model run: Stop freq (5.3)  | RunModel.StopLocation  | Boolean  | TRUE | True or False whether to run this model component |
-| Core model run: Usual workplace/school   (2.2)| uwsl.use.new.soa  | Boolean  | FALSE | true or false whether to use new soa for the work/school DC model |
+| Core model run: Stop freq (5.1)  | RunModel.StopFrequency | Boolean  | TRUE | True or False whether to run this model component |
+| Core model run: Stop freq (5.3)  | RunModel.StopLocation | Boolean  | TRUE | True or False whether to run this model component |
+| Core model run: Usual workplace/school   (2.2)| uwsl.use.new.soa | Boolean  | FALSE | true or false whether to use new soa for the work/school DC model |
 | Core model run: Non-mandatory destination   (4.3.3, 4.4.2) | nmdc.use.new.soa | Boolean  | FALSE | true or false whether to use new soa for the non-mandatory DC models |
 | Core model run: Stop location (5.3) | slc.use.new.soa | Boolean  | FALSE | true or false whether to use new soa for the stop location chocie models |
 | Core model run: Usual workplace/school   (2.2) | uwsl.run.workLocChoice | Boolean  | TRUE | True or False whether to run this model component  |
