@@ -173,6 +173,14 @@ SOABM produces multiple types of network LOS indicators, often called skim matri
 | IVTT(ExpBus)    | In-Vehicle Time Tsys ExpBus    | 9    |
 | IVTT(LightRail)    | In-Vehicle Time Tsys LightRail    | 10    |
 
+
+### TAP to TAP Fare Matrix - skims\fare.omx
+
+| Skim    | Description    | Skim Number    |
+|--------------------|-----------------------------------|----------------|
+| fare   | TAP-TAP fare in cents    | fare    |
+
+
 ### MAZ TO MAZ Distances (Bike and Walk) - skims\maz2maz_[Bike|Walk].csv
 
 
