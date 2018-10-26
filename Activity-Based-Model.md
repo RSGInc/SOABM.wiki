@@ -333,6 +333,8 @@ OR-RAMP is controlled by a Java properties file. The table below identifies, des
 
 ### Properties File - Summit Properties
 
+These properties are used for FTA New Starts applications.
+
 | Property   | Data Type  | Example | Purpose |  
 |--------|--------------|-------------|----------------------|
 | summit.output.directory     | String      | output/    | File location for Summit output |
