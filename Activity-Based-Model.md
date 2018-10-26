@@ -290,7 +290,7 @@ OR-RAMP is controlled by a Java properties file. The table below identifies, des
 ### Properties File - Core model run properties
 
 | Module | Property   | Data Type  | Example | Purpose |  
-|----|--------|--------------|-------------|----------------------|
+|----|-----|---------|---------|----------------------|
 | Core model run properties   | Model.Random.Seed  | Integer  | 1 | Starting value for model random seed number (added to household IDs to   create unique random number for each household) |
 | Core model run: Accessibility | acc.read.input.file | Boolean  | FALSE | Read the accessibilities as input instead of running the module  |
 | Core model run: JPPF | distributed.task.packet.size  | Integer  | 200 | JPPF distributed task packet size  |
