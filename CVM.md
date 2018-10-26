@@ -4,22 +4,23 @@ The CVM is a 3-step (generation, distribution and time-of-day choice) model.  Tr
 
 ## Inputs
 
-| Input                     | Description                           | Location                                                                                                |
-|---------------------------|---------------------------------------|-------------------------|
-| tazFileName               | TAZ data w/  employment data          | inputs/cvm/TAZ.csv                                                                                           |
-| nonWorkProductionFileName | Production rates for non-work trips   | inputs/cvm/nonWorkProd_IntraTrips.csv                                                                       |
-| workProductionFileName    | Production rates for work trips       | inputs/cvm/workProd_IntraTrips.csv                                                                          |
-| nonWorkAttractionFileName | Attraction rates for non-work trips   | inputs/cvm/nonWorkAttr.csv                                                                                  |
-| workAttractionFileName    | Attraction rates for work trips       | inputs/cvm/workAttr.csv                                                                                     |
-| nonWorkFrictionFileName   | Non-work friction factor params       | inputs/cvm/nonWorkFriction.csv                                                                              |
-| workFrictionFileName      | Work friction factor parameters       | inputs/cvm/workFriction.csv                                                                                 |
-| skimFileName              | R file with the distance/time skim    | inputs/RData/ivTimepeakdriveAlone.Rdata
-| timeSkimNum                | skim matrix number                   | 2                                                                                  
-| carTODFileName	    | TOD distribution of car trips	    | inputs/cvm/TOD_Car.csv  
-| suTODFileName             | TOD distribution of single-unit trips | inputs/cvm/TOD_SUTruck.csv                                                                                 
-| muTODFileName             | TOD distribution of multi-unit trips  | inputs/cvm/TOD_MUTruck.csv                                                                                 
-| balance_iter              | Maximum # of iterations in trip balancing  | 5                                                                                 
-
+| Input                     | Description                                | Location                                 |
+|---------------------------|--------------------------------------------|------------------------------------------|
+| TAZ data file             | TAZ level employment data                  | inputs/maz_data_export.csv               |
+| Non-Work Production Rates | Production rates for non-work trips        | config/cvm/nonWorkProd_IntraTrips.csv    |
+| Work Production Rates     | Production rates for work trips            | config/cvm/workProd_IntraTrips.csv       |
+| Non-Work Attraction Rates | Attraction rates for non-work trips        | config/cvm/nonWorkAttr.csv               |
+| Work Attraction Rates     | Attraction rates for work trips            | config/cvm/workAttr.csv                  |
+| Non-Work Friction Factors | Non-work friction factor parameters        | config/cvm/nonWorkFriction.csv           |
+| Work Friction Factors     | Work friction factor parameters            | config/cvm/workFriction.csv              |
+| Time Skim                 | R file with the distance/time skim         | outputs/skims/taz_skim_sov_pm.omx        |
+| Time Skim Index           | Skim matrix number in OMX file             | 2                                        |
+| TOD Specification         | Period thresholds and capacity factors     | config/cvm/TOD_Periods.csv               |
+| Car TOD Factors	        | TOD distribution of car trips	             | config/cvm/TOD_Car.csv                   |
+| SU Truck TOD Factors      | TOD distribution of single-unit trips      | config/cvm/TOD_SUTruck.csv               |
+| MU Truck TOD Factors      | TOD distribution of multi-unit trips       | config/cvm/TOD_MUTruck.csv               |
+| TOD Calibration Factors   | Global TOD-level adjustment factors        | config/cvm/TOD_CalibrationFactors.csv    |
+| Number of Iterations      | Maximum # of iterations in trip balancing  | 5                                        |
 ## Outputs 
 
 | Parameter | Description                                  | Sample Value |
