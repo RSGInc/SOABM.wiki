@@ -1,10 +1,10 @@
 # Oregon Commercial Vehicle Model (CVM)
 
-The CVM is a 3-step (generation, distribution and time-of-day choice) model.  Trip generation is achieved by cross-multiplying the production and attraction factors by the corresponding employment values for each TAZ. The distribution of trips between zone pairs is achieved through iterative application of the Gravity model.  In the final step of this model, trips are allocated based on the time-of-day distributions given in the input files. The user can specify TOD-level global adjustments factors for the CVM model. These global adjustments are applied to the final CVM trip tables for each mode (Car, SU-Truck and MU-Truck) and TOD. If no adjustments are needed, then these factors should be set to one for all TOD.
+The CVM is a 3-step (generation, distribution and time-of-day choice) model.  Trip generation is achieved by cross-multiplying the production and attraction factors by the corresponding employment values for each TAZ. The distribution of trips between zone pairs is achieved through iterative application of the Gravity model.  In the final step of this model, trips are allocated based on the time-of-day distributions given in the input files. The user can specify time-period specific global adjustments factors for the CVM model. These global adjustments are applied to the final CVM trip tables for each mode (Car, SU-Truck and MU-Truck) and time-period. If no adjustments are needed, then these factors should be set to one for all TOD. The inputs are described below and the output files are described in [CVM Outputs](https://github.com/RSGInc/SOABM/wiki/Model-Outputs#cvm-outputs).
 
 ## Inputs
 
-The following table lists all the inputs required for the SOABM CVM model.
+The following table lists all the inputs required for running the CVM model.
 
 | Input                     | Description                                | Location                                 |
 |---------------------------|--------------------------------------------|------------------------------------------|
@@ -24,11 +24,8 @@ The following table lists all the inputs required for the SOABM CVM model.
 | TOD Calibration Factors   | Global TOD-level adjustment factors        | config/cvm/TOD_CalibrationFactors.csv    |
 | Number of Iterations      | Maximum # of iterations in trip balancing  | 5                                        |
 
-## Outputs 
+## Production Rates 
 
-| Parameter | Description                                  | Sample Value |
-|-----------|----------------------------------------------|--------------|
-| carOut    | Prefix of car trip table files to be created | CAR        |
-| suOut     | Prefix of single-unit trip table files       | SU        |
-| muOut     | Prefix of multi-unit trip table files        | MU        |
-| omxFileName | OMX trip table file        | outputs/trips/cvmTrips.omx         |
+The following tables lists the Work and Non-Work production rates used in the SOABM CVM model.
+
+
