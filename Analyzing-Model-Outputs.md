@@ -23,11 +23,18 @@ Each of the elements of the Visualization Tool setup are described in the table 
 | Template directory     | this directory contains the template R markdown file which contains the source code to generate the HTML dashboard. A CSV file containing the list of all required summary files is also stored in this directory.|
 | generateDashboard.bat  | the main batch file which orchestrates the creation of HTML dashboard|
 
-The [generateDashboard.bat DOS batch file](https://github.com/RSGInc/SOABM/blob/master/template/visualizer/generateDashboard.bat) is called by the SOABM Python script to run the Visualization Tool at the end of each ABM run. The Visualization Tool can be configured by setting the following properties in the [RunModel.bat DOS batch file](https://github.com/RSGInc/SOABM/blob/master/template/RunModel.bat):
+The [generateDashboard.bat DOS batch file](https://github.com/RSGInc/SOABM/blob/master/template/visualizer/generateDashboard.bat) is called by the [RunModel.bat DOS batch file](https://github.com/RSGInc/SOABM/blob/master/template/RunModel.bat) to run the Visualization Tool at the end of each ABM run. The Visualization Tool can be configured by setting the following properties in the [RunModel.bat DOS batch file](https://github.com/RSGInc/SOABM/blob/master/template/RunModel.bat):
 
-All the properties are passed to this batch file such as paths to various directories, scenario names, output file name, sample rates for the model runs, etc. 
+|Setting            |Description                                                                 |Default Value                 |
+|-------------------|----------------------------------------------------------------------------|------------------------------|
+|BASE_SUMMARY_DIR   | location of summary file from the base scenario                            | inputs\OHAS_Census_Summaries |
+|BUILD_SUMMARY_DIR  | location of summary files from the build scenario                          | outputs\other\ABM_Summaries  |
+|BASE_SCENARIO_NAME | base scenario name                                                         | OHAS                         |
+|BUILD_SCENARIO_NAME| build scenario name                                                        | SOABM                        |
+|IS_BASE_SURVEY     | survey base indicator. Some labels are different for survey                | Yes                          |
+|BASE_SAMPLE_RATE   | Sample rate of the base scenario. Build sample rate is same as the ABM run | 1.0                          |
 
-It writes out all the properties into a parameters file. The batch file first calls the SummarizeABM.R script which processes the ABM outputs into the standard summaries (see next chapter for more details on data processing). Next, the Master.R script is called which renders the HTML dashboard.
+The generateDashboard.bat DOS batch file writes out all the properties into a parameters file. Next, the batch file calls the [SummarizeABM.R](https://github.com/RSGInc/SOABM/blob/master/template/visualizer/scripts/SummarizeABM.R) script which processes the ABM outputs into the standard CSV summaries which are input to the Visualization Tool. Finally, the Master.R script is called which renders the HTML dashboard.
 
 BINNY ADD DESCRIPTION OF HOW TO SET UP TOOL AND WHERE TO FIND THE HTML FILE.
 
