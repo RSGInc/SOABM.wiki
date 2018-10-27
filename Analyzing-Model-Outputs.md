@@ -27,7 +27,7 @@ The [generateDashboard.bat DOS batch file](https://github.com/RSGInc/SOABM/blob/
 
 |Setting            |Description                                                                 |Default Value                 |
 |-------------------|----------------------------------------------------------------------------|------------------------------|
-|BASE_SUMMARY_DIR   | location of summary file from the base scenario                            | inputs\OHAS_Census_Summaries |
+|BASE_SUMMARY_DIR   | location of summary files from the base scenario                            | inputs\OHAS_Census_Summaries |
 |BUILD_SUMMARY_DIR  | location of summary files from the build scenario                          | outputs\other\ABM_Summaries  |
 |BASE_SCENARIO_NAME | base scenario name                                                         | OHAS                         |
 |BUILD_SCENARIO_NAME| build scenario name                                                        | SOABM                        |
