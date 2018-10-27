@@ -34,9 +34,8 @@ The [generateDashboard.bat DOS batch file](https://github.com/RSGInc/SOABM/blob/
 |IS_BASE_SURVEY     | survey base indicator. Some labels are different for survey                | Yes                          |
 |BASE_SAMPLE_RATE   | Sample rate of the base scenario. Build sample rate is same as the ABM run | 1.0                          |
 
-The generateDashboard.bat DOS batch file writes out all the properties into a parameters file. Next, the batch file calls the [SummarizeABM.R](https://github.com/RSGInc/SOABM/blob/master/template/visualizer/scripts/SummarizeABM.R) script which processes the ABM outputs into the standard CSV summaries which are input to the Visualization Tool. Finally, the Master.R script is called which renders the HTML dashboard.
+The generateDashboard.bat DOS batch file writes out all the properties into a parameters file. Next, the batch file calls the [SummarizeABM.R](https://github.com/RSGInc/SOABM/blob/master/template/visualizer/scripts/SummarizeABM.R) script which processes the ABM outputs into the standard CSV summaries which are input to the Visualization Tool. Finally, the [Master.R](https://github.com/RSGInc/SOABM/blob/master/template/visualizer/scripts/Master.R) script is called which renders the HTML dashboard.
 
-BINNY ADD DESCRIPTION OF HOW TO SET UP TOOL AND WHERE TO FIND THE HTML FILE.
 
 To view the results, open the output HTML file with Google Chrome or Internet Explorer. When the tool is open, the Welcome Page appears:
 
