@@ -14,6 +14,14 @@ In addition to these outputs, SOABM includes a Activity-based Model Visualizatio
 
 Each of the elements of the Visualization Tool setup are described in the table below:
 
+| Directory/File         | Description                                                            |
+|------------------------|------------------------------------------------------------------------|
+| Data directory         | contains two sub-directories (base and build) which stores the CSV summaries files for the two scenarios |
+| Outputs directory      | the final HTML dashboard is created in this directory|
+| Scripts directory      | this directory contains all the R scripts – Master.R, _SYSTEMS_VARIABLES.R and SummarizeABM.R|
+| Runtime directory      | all the intermediate files are stored in this directory|
+| Template directory     | this directory contains the template R markdown file which contains the source code to generate the HTML dashboard. A CSV file containing the list of all required summary files is also stored in this directory.|
+
 
 
 BINNY ADD DESCRIPTION OF HOW TO SET UP TOOL AND WHERE TO FIND THE HTML FILE.
