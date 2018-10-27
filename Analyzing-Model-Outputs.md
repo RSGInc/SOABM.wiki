@@ -23,7 +23,7 @@ Each of the elements of the Visualization Tool setup are described in the table 
 | Template directory     | this directory contains the template R markdown file which contains the source code to generate the HTML dashboard. A CSV file containing the list of all required summary files is also stored in this directory.|
 | generateDashboard.bat  | the main batch file which orchestrates the creation of HTML dashboard|
 
-The generateDashboard.bat is called by the SOABM Python script to run the Visualization Tool at the end of an ABM run. The Visualization Tool can be configured by setting the following properties in the batch file:
+The [generateDashboard.bat DOS batch file](https://github.com/RSGInc/SOABM/blob/master/template/visualizer/generateDashboard.bat) is called by the SOABM Python script to run the Visualization Tool at the end of each ABM run. The Visualization Tool can be configured by setting the following properties in the [RunModel.bat DOS batch file](https://github.com/RSGInc/SOABM/blob/master/template/RunModel.bat):
 
 All the properties are passed to this batch file such as paths to various directories, scenario names, output file name, sample rates for the model runs, etc. 
 
