@@ -21,8 +21,13 @@ Each of the elements of the Visualization Tool setup are described in the table 
 | Scripts directory      | this directory contains all the R scripts – Master.R, _SYSTEMS_VARIABLES.R and SummarizeABM.R|
 | Runtime directory      | all the intermediate files are stored in this directory|
 | Template directory     | this directory contains the template R markdown file which contains the source code to generate the HTML dashboard. A CSV file containing the list of all required summary files is also stored in this directory.|
+| generateDashboard.bat  | the main batch file which orchestrates the creation of HTML dashboard|
 
+The generateDashboard.bat is called by the SOABM Python script to run the Visualization Tool at the end of an ABM run. The Visualization Tool can be configured by setting the following properties in the batch file:
 
+All the properties are passed to this batch file such as paths to various directories, scenario names, output file name, sample rates for the model runs, etc. 
+
+It writes out all the properties into a parameters file. The batch file first calls the SummarizeABM.R script which processes the ABM outputs into the standard summaries (see next chapter for more details on data processing). Next, the Master.R script is called which renders the HTML dashboard.
 
 BINNY ADD DESCRIPTION OF HOW TO SET UP TOOL AND WHERE TO FIND THE HTML FILE.
 
