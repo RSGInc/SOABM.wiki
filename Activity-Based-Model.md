@@ -53,7 +53,7 @@ As shown in the figure below, the CT-RAMP software for the microsimulation compo
 
 ## UEC Files
  
-The utility expression files (UEC) listed in [UEC Files](Inputs#uec-files-1) are required by CT-RAMP and are stored in the UEC folder. The open source Utility Expression Calculator (UEC) Java package originally written by Parsons Brinckerhoff locates input variables and specify utility equations that describe each discrete choice model. The input variables and specifications are defined and stored in a Microsoft Excel workbook. The use of Excel greatly enhances the flexibility and transparency of the model system -- utility coefficients, model structures, etc, can be edited via Excel (rather than via difficult to follow text files or source code). An example UEC is shown in [UEC Example](#uec-example).
+The utility expression files (UEC) listed in [UEC Files](activity-based-model#uec-files-1) are required by CT-RAMP and are stored in the UEC folder. The open source Utility Expression Calculator (UEC) Java package originally written by Parsons Brinckerhoff locates input variables and specify utility equations that describe each discrete choice model. The input variables and specifications are defined and stored in a Microsoft Excel workbook. The use of Excel greatly enhances the flexibility and transparency of the model system -- utility coefficients, model structures, etc, can be edited via Excel (rather than via difficult to follow text files or source code). An example UEC is shown in [UEC Example](#uec-example).
 
 ### UEC Example
 ![](wiki_images/figure17.jpg)
@@ -64,6 +64,8 @@ Each UEC workbook (i.e. Excel file) consists of at least two worksheets. One mus
 2. Next, variable names, or tokens, are defined for use in subsequent (moving down rows) utility equations; and,
 3. The final section defines the utility terms, typically a variable and a coefficient for each of the logit model's alternatives.
  
+**An important reminder** - The second (variables / tokens) and third (terms) sections of the utility sheets are numbered in the first (A) Column.  This numbering must be sequential and most to all sheets will have an excel forumal to help ensure this.  If adding or subtracting variables or terms the user must ensure that the reference numbering for each sheet beings at 1 and is kept sequential for all the variables and terms coded on the sheet.  If a blank row is inserted, all rows below the blank row are ignored by the code.
+
 The CT-RAMP Java code controls model flow, handles output files (e.g., trip tables, tour records), facilitates debugging, and allows for the UECs to access variables stored in memory (e.g., the results from upstream logit models).
 
 The basic steps required to use the UEC Java package are to instantiate the UEC object and to then solve the UEC object -- the solve method returns an array of utilities. An example UEC instantiation is as follows:
