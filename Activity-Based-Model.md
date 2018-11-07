@@ -64,7 +64,7 @@ Each UEC workbook (i.e. Excel file) consists of at least two worksheets. One mus
 2. Next, variable names, or tokens, are defined for use in subsequent (moving down rows) utility equations; and,
 3. The final section defines the utility terms, typically a variable and a coefficient for each of the logit model's alternatives.
  
-**An important reminder** - The second (variables / tokens) and third (terms) sections of the utility sheets are numbered in the first (A) Column.  This numbering must be sequential and most to all sheets will have an excel forumal to help ensure this.  If adding or subtracting variables or terms the user must ensure that the reference numbering for each sheet beings at 1 and is kept sequential for all the variables and terms coded on the sheet.  If a blank row is inserted, all rows below the blank row are ignored by the code.
+**An important reminder** - The second (variables / tokens) and third (terms) sections of the utility sheets are numbered in the first (A) Column.  This numbering must be sequential and most to all sheets will have an excel formula to help ensure this.  If adding or subtracting variables or terms the user must ensure that the reference numbering for each sheet beings at 1 and is kept sequential for all the variables and terms coded on the sheet.  If a blank row is inserted, all rows below the blank row are ignored by the code.
 
 The CT-RAMP Java code controls model flow, handles output files (e.g., trip tables, tour records), facilitates debugging, and allows for the UECs to access variables stored in memory (e.g., the results from upstream logit models).
 
