@@ -188,7 +188,8 @@ A simple example for developing an historic annual growth rate value following t
 2005 volume = 10,000; 2015 volume =15,000
 Divide = 1.5
 Subtract 1 = 0.5
-Divide by the number of years of time that covered the factor (in this case 10) = 0.5/10, or 0.05
+Divide by the number of years of time that covered the factor (in this case 10) 
+= 0.5/10, or 0.05
 = 5% linear annual growth rate
 ```
 
