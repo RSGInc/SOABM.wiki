@@ -177,7 +177,7 @@ The evaluated growth rate assumption scenarios should be documented for each ext
 
 ### Documentation of Model External Station Growth Rates
 |                         |           | Growth Rate Options ||| 2045 AWDT ||| 
-test                        |           | 1 | 2 | 3 | 1 | 2 | 3 |
+                       |           | 1 | 2 | 3 | 1 | 2 | 3 |
 External Station  | AWDT 2010 | Historic | SWIM | Projected Growth | Historic | SWIM | Projected Growth |
 |---------------|-------|---|---|---|---|---|---|
 | 1: 1-5 MP70 | 19,000 | 0.5% | 1.25% | 1% | 22,325 | 27,313 | 25,650 |
