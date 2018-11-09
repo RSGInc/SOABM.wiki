@@ -176,10 +176,10 @@ Some additional potential growth rates that might be considered, given significa
 The evaluated growth rate assumption scenarios should be documented for each external station (as in the Table below) with a justification for the chosen final “default” growth rate.  Documentation might also provide guidance for when to use alternative growth rates. For example, “If funding for the I-5 expansion is identified, then all future projects should use growth rate X for external station Y”.  The documentation and discussion should be part of the model peer review including specific local review and buy-in for the chosen “default” rate.  
 
 ### Documentation of Model External Station Growth Rates
-|                         |           | Growth Rate Options || 2045 AWDT ||  
+|                         |           | Growth Rate Options ||| 2045 AWDT |||  
 |                         |           | 1 | 2 | 3 | 1 | 2 | 3 |
 | External Station  | AWDT 2010 | Historic | SWIM | Projected Growth | Historic | SWIM | Projected Growth |
-|---------------|-------|:---:|:---:|---:|:---:|:---:|---:|
+|---------------|-------|---|---|---|---|---|---|
 | 1: 1-5 MP70 | 19,000 | 0.5% | 1.25% | 1% | 22,325 | 27,313 | 25,650 |
 
 
