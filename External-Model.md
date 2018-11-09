@@ -191,3 +191,5 @@ A simple example for developing an historic annual growth rate value following t
  = 5% linear annual growth rate```
 
 This formula (or assumption) is currently hard coded into the external model and therefore is a requirement if using the growth rate functionality in the external model.  If a different growth assumption is desired, the user's option would be to calculate the end year volumes outside of the external model and then use the developed future year volumes as volume inputs (AutoAWDT and TruckAWDT), along with setting the future year that those volumes were developed for (AWDT_YEAR).  Even if the user were to go this route and use an external process for developing the future year volumes, it would still be good practice to provide the linear growth rate assumption in the "GrowthRate" field, as that field will be used if the model year and the ADWT_YEAR values ever vary.
+
+[Go to Top](External-Model)
