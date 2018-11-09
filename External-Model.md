@@ -1,15 +1,5 @@
 The SWIM external model, based on the [Oregon statewide integrated model](https://github.com/tlumip/tlumip/wiki), runs select link analysis in the SWIM assignment at each SOABM external station in order to build traversal matrices by mode and time-of-day for the SOABM external flows.  See the SWIM [Select Link](https://github.com/tlumip/tlumip/wiki/SL) module for more information. 
 
-|             |          Grouping           ||
-First Header  | Second Header | Third Header |
- ------------ | :-----------: | -----------: |
-Content       |          *Long Cell*        ||
-Content       |   **Cell**    |         Cell |
-
-New section   |     More      |         Data |
-And more      | With an escaped '\|'         ||  
-[Prototype table]
-
 The SWIM External Model was originally developed for JEMnR (Joint Estimated Model in R, used for the MPO areas, which ODOT operates).  The concept is that a given urban model area is “cut” out of the larger StateWide Integrated Model (SWIM) area.  The trends from SWIM provide the best source of information for how passenger cars and long-distance freight travel to, from, and through the “cut” area.  When a “cut” boundary is created, the "select link" (SL) process is run in SWIM to create a subset of the full SWIM car and truck tables.  The subset includes all the trip ends that travel in, to, from, or through the cut area.  This provides the basis for the trends for the external model for the given local urban model, the “cut” area.
 
 It is very important to understand that SWIM is only providing trends, or travel distributions.  It is not providing raw results or volumes that would be fed directly into the local model.  There are several reasons why raw SWIM output is not used:
@@ -185,20 +175,15 @@ Some additional potential growth rates that might be considered, given significa
 
 The evaluated growth rate assumption scenarios should be documented for each external station (as in the Table below) with a justification for the chosen final “default” growth rate.  Documentation might also provide guidance for when to use alternative growth rates. For example, “If funding for the I-5 expansion is identified, then all future projects should use growth rate X for external station Y”.  The documentation and discussion should be part of the model peer review including specific local review and buy-in for the chosen “default” rate.  
 
-### Documentation of Model External Station Growth Rates
-|                         |           | Growth Rate Options ||| 2045 AWDT ||| 
-| External Station  | AWDT 2010 | Historic | SWIM | Projected Growth | Historic | SWIM | Projected Growth |
-|---------------|-------|---|---|---|---|---|---|
-| 1: 1-5 MP70 | 19,000 | 0.5% | 1.25% | 1% | 22,325 | 27,313 | 25,650 |
-
-|                       |           | 1 | 2 | 3 | 1 | 2 | 3 |
-
-
-|                         |           | Growth Rate Options ||
-|                         |           | 1 | 2 | 3 |
+#### Documentation of Model External Station Growth Rates 
 | External Station  | AWDT 2010 | Historic | SWIM | Projected Growth |
-|---------------|-------|:---:|:---:|---:|
+|---------------|-------|---|---|---|
 | 1: 1-5 MP70 | 19,000 | 0.5% | 1.25% | 1% |
+
+#### 2045 Future Volumes Results
+| External Station  | AWDT 2010 | Historic | SWIM | Projected Growth
+|---------------|-------|---|---|---|
+| 1: 1-5 MP70 | 19,000 | 22,325 | 27,313 | 25,650 |
 
 From the Growth Rate field discussion and defintion above, the external model uses the following linear formula:
 ```(AutoAWDT and TruckAWDT) * (1 + (growth rate * (Model year – AWDT_YEAR field)))```
