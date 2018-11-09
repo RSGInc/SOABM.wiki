@@ -184,10 +184,10 @@ From the Growth Rate field discussion and defintion above, the external model us
 The future year of the given scenario (say 2045) is compared to the year of external count data (say 2010) to get the number of years of growth (35 yrs in this case).  The growth rate input is assumed to be annual and linear, so the growth rate is multiplied by the difference in years (a 2% growth rate over 35 years would equal 70%) that factor is than added to 1, or the base year volume (factor of 1.7 or 170%).  The growth factor is applied to the base year to grow it to the future year.
 
 A simple example for developing an historic annual growth rate value following the linear assumption used in the External model:
-2005 volume = 10,000; 2015 volume =15,000
-Divide = 1.5
-Subtract 1 = 0.5
-Divide by the number of years of time that covered the factor (in this case 10) = 0.5/10, or 0.05
-= 5% linear annual growth rate.
+ ```2005 volume = 10,000; 2015 volume =15,000
+ Divide = 1.5
+ Subtract 1 = 0.5
+ Divide by the number of years of time that covered the factor (in this case 10) = 0.5/10, or 0.05
+ = 5% linear annual growth rate```
 
 This formula (or assumption) is currently hard coded into the external model and therefore is a requirement if using the growth rate functionality in the external model.  If a different growth assumption is desired, the user's option would be to calculate the end year volumes outside of the external model and then use the developed future year volumes as volume inputs (AutoAWDT and TruckAWDT), along with setting the future year that those volumes were developed for (AWDT_YEAR).  Even if the user were to go this route and use an external process for developing the future year volumes, it would still be good practice to provide the linear growth rate assumption in the "GrowthRate" field, as that field will be used if the model year and the ADWT_YEAR values ever vary.
