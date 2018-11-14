@@ -1,4 +1,4 @@
-Land-use inputs to the model (households, employment estimates, school enrollment, park space, etc) is stored in the [MAZ (Mainzone) Attributes](Networks-and-Zone-Data#maz-mainzone-attributes) table. Editing this table is fairly straightforward; simply replace the existing value with a new value for the MAZs that you want to change.
+Land-use inputs to the model (households, employment estimates, school enrollment, park space, etc) is stored in the [Mainzone (MAZ) Attributes](Networks-and-Zone-Data#mainzone-maz-attributes) table. Editing this table is fairly straightforward; simply replace the existing value with a new value for the MAZs that you want to change.
 
 However, you should be aware of several requirements:
 
