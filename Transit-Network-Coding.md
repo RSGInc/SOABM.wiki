@@ -18,7 +18,6 @@ Transit walk transferring is also allowed by the assignment and skimming procedu
 Since Stop Areas are converted to VISUM zones for TAP skimming and assignment, a stop area to nearest network node connector is built on-the-fly.  
 
 ![](wiki_images/figure12.jpg) 
-
 FIGURE 4 - VISUM STOP MODEL
 
 Transit skims are built between TAPs instead of TAZs, and transit walk and drive times are automatically calculated by Python scripts between each MAZ and TAP within a certain distance. Three sets of transit skims are built:
