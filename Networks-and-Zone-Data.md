@@ -173,6 +173,16 @@ The version file uses the following VISUM network objects:
 |-----------|---------------------------------------------|
 | No        | TAP number. From 1 to N (number of TAPs)    |
 | CanPnr    | 1 for park and ride available; 0 if not     |
+| FAREZONE | Linked is inputs\fares.csv.  Any district identified in the from or to fare districts in "fares.csv" needs to be properly designated in the FAREZONE TAP attribute |
+
+### Example fares.csv table
+
+| FROMFAREZONE | TOFAREZONE | FARE |
+|--------------|------------|------|
+| GP           | GP         | 100  |
+| GP           | RV         | 200  |
+| RV           | GP         | 100  |
+| RV | RV | 200 |
 
 ### Lineroute Attributes
 
