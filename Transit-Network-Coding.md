@@ -1,4 +1,4 @@
-### Introduction to Transit in SOABM
+## Introduction to Transit in SOABM
 
 There are several inter-related components that are used to represent transit accessibility and level-of-service in SOABM.
 
