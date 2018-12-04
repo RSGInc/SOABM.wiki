@@ -65,9 +65,9 @@ If you are going to complete these steps it is assumed that you have already acq
 8. All of the defaults in the input tool can be kept as is.  However on the "Basic settings" tab, the user will need to choose if 
  - they intend to add the new lines in addition to the lines already coded on the ABM network (not making a change to the defaults), or
  - they want to fully replace all the lines in the ABM network with the new GTFS import, in which case the user would check the box for "Replace or delete active lines in the target network".  Note that the user can select specific lines to delete from the network, by pre-selecting (making active) specific lines to delete before going to the import tool and then choosing this option.
- - The other default that may need to be adjusted is under the "Transport systems" tab.  The transportation systems from the GTFS import version file may not align (be equal to) the transportation system options in the ABM.  If the two version files have different naming (categories) for the transportation systems, the linkage (correspondence table) between the two needs to be set on the "Transportation systems" tab.
+ - The other default that may need to be adjusted is under the "Transport systems" tab.  The transportation systems from the GTFS import version file may not align (be equal to) the [transportation system options](transit-network-coding#transit-transportation-systems) in the ABM.  If the two version files have different naming (categories) for the transportation systems, the linkage (correspondence table) between the two needs to be set on the "Transportation systems" tab.
 9. It's likely that warnings will generate after the import is started, those will need to be addressed accordingly and may require some iteration / testing.
-10. After the import is complete the new lines should be manually reviewed on the ABM network looking for important issues as discussed throughout this page, but one is important one of note is to ensure that lines properly stop at all desired TAPs as is discussed below.
+10. After the import is complete the new lines should be manually reviewed on the ABM network looking for important issues as discussed throughout this page, but one is important one of note is to ensure that lines properly stop at all desired TAPs as is discussed [below in TAP coding bullet 4](transit-network-coding#stop-area-tap-coding).
 
 ### Modifying an existing route
 
@@ -103,7 +103,6 @@ Transit line run and dwell times are set automatically using congested link trav
 
 ### Line Route Run and Dwell Times
 ![](wiki_images/figure28.jpg)
-### Transit TAP Coding
 
 ### Stop Area (TAP) Coding
 
