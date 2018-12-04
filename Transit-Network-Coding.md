@@ -81,7 +81,16 @@ To delete a transit route, use the select mode (i.e. the arrow) in the Network E
 
 Line routes code the sequence of links and stop points for each line.  The lines are currently coded as round trip line routes due to the Google transit import.  Line routes can be coded by direction if desired.
 
-The user must code the Transport System for each route. The available Transport Systems for transit lines are Bus (Bus), Commuter Rail (ComRail), Express Bus (ExpBus), and Light Rail (LightRail).
+The user must code the Transport System for each route. The available Transport Systems for transit lines are:
+
+### Transit Transportation Systems
+
+| Transportation System (TSys)     | Description   |
+|-------------------|------------------------------|
+| Bus             |  Bus - The most typical transit mode - fixed route transit   |
+| ComRail | Commuter Rail - heavy rail like Amtrak |
+| ExpBus  | Express Bus - a bus service, but perhaps a more premium or high value service than a typical bus route, might include Bus Rapid Transit (BRT) |
+| LightRail | Light Rail - a dedicated light rail line. Could also include a premium dedicated BRT route |
 
 Line routes must be coded with a headway attribute for each time period. The headway needs to be coded in seconds. If the line is not available in a time period, then set the headway to a very large number such as 99999.  To update route headways by time of day go to the "Line Routes" listing and the five headway attributes as listed [here](https://github.com/RSGInc/SOABM/wiki/Networks-and-Zone-Data#lineroute-attributes).
 
