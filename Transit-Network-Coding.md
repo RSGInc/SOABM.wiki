@@ -40,6 +40,8 @@ There are three steps to calculating transit utility in tour and trip mode choic
 
 If transit is chosen in the trip mode choice model, a TAP pair is selected from the best TAP pairs according to the probability of selection of each TAP Pair. The first boarding\last alighting TAP and the skim set that the TAP pair was selected from is written out to the trip file, and the trip is added to the appropriate matrix for transit assignment.
 
+## Adding or Editing Transit
+
 ### Adding a new transit route by hand
 
 To code a new route in the transit network, follow these steps:
@@ -51,8 +53,6 @@ To code a new route in the transit network, follow these steps:
   - After editing the line route, switch to select mode (i.e. the arrow) in the Network Editor and select the new line route.
     - Click on the Items and Time Profile tab and make sure there is a Time Profile (i.e. this tab is populated with run and dwell times between stops).  These should be calculated based on link travel times for the transit mode and can be updated as needed.
     - Click on the User-defined attributes: Line route and set the headway for each time period in seconds.
-
-## Adding or Editing Transit
 
 ### Adding a new transit route from GTFS
 
