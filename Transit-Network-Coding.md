@@ -65,7 +65,12 @@ Line routes code the sequence of links and stop points for each line.  The lines
 
 The user must code the Transport System for each route. The available Transport Systems for transit lines are Bus (Bus), Commuter Rail (ComRail), Express Bus (ExpBus), and Light Rail (LightRail).
 
-Line routes must be coded with a headway attribute for each time period. The headway needs to be coded in seconds. If the line is not available in a time period, then set the headway to a very large number such as 99999. 
+Line routes must be coded with a headway attribute for each time period. The headway needs to be coded in seconds. If the line is not available in a time period, then set the headway to a very large number such as 99999.  To update route headways by time of day go to the "Line Routes" listing and edit:
+ - EA_HEADWAY 
+ - AM_HEADWAY
+ - MD_HEADWAY
+ - PM_HEADWAY
+ - EV_HEADWAY
 
 Transit line run and dwell times are set automatically using congested link travel times.  **In cases where the transit line is coded on a non-auto link (e.g. fixed-guideway transit)**, the run and dwell time must be set manually for the line route.  To check, or set, the transit route run and dwell times, do the following:
 
