@@ -81,7 +81,7 @@ To modify an existing route, use the network editing tools described above to ch
 
 To delete a transit route, use the select mode (i.e. the arrow) in the Network Editor, select the line in the line select dialog, and right click and choose Delete. 
 
-### Transit Route Coding
+## Transit Route Coding
 
 Line routes code the sequence of links and stop points for each line.  The lines are currently coded as round trip line routes due to the Google transit import.  Line routes can be coded by direction if desired.
 
