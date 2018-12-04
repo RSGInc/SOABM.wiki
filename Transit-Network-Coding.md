@@ -44,7 +44,7 @@ If transit is chosen in the trip mode choice model, a TAP pair is selected from 
 To code a new route in the transit network, follow these steps:
   - Open your scenario version file
   - Select Lines from the Network Table of Contents and Insert object (i.e. the plus sign) in the Network Editor
-  - Click on the map to create a Line, set the Name, and set the Transport System (probably Bus)
+  - Click on the map to create a Line, set the Name, and set the Transport System (most commonly Bus)
   - Click on the map to create a Line Route, select the new Line, and set the Name.  Currently all routes are coded as round-trip; if coding a new route using this convention, use default Direction.
   - Edit the course of the line route by clicking-and-dragging from the start node to intermediate nodes to the final node.  Make sure to check the Parameters for settings related to routing through closed links, turns, not active stops, etc.  Remember that Line Routes are coded through Stop Points, which are connected to Stop Areas, which are connected to Nodes.  The model TAPs are VISUM Stop Areas.  
   - After editing the line route, switch to select mode (i.e. the arrow) in the Network Editor and select the new line route.
