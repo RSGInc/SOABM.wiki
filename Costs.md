@@ -20,3 +20,11 @@ https://data.bls.gov/cgi-bin/cpicalc.pl
 ### Cost Assumptions from Other ODOT Modeling Tools
 
 ODOT has several transportation modeling tools, however the one with the most price / cost testing is GreenSTEP / RSPM, which has recently been re-established as [VisionEval](https://github.com/visioneval) (VE).  The following is a table of some of the cost information contained in VisionEval for both current years and for future years.  It's important to note that all of VisionEval cost assumptions are in 2005 dollars, so a factor of 1.15 is needed to make them comparable to the ABM.
+
+### VisionEval Cost Related Assumptions
+
+| Cost     | Description     |  Model Year 2005 (2005 Dollars) | Model Year 2050 (2005 Dollars) |
+|----------|------------------|---------------------------|-------------------|
+| Auto Operating Costs - Fuel | Fuel / Energy (Electricity) | $0.09 | $0.04 |
+| Auto Operating Costs - Taxes | Road User Fees - Gas Tax, Registration Fees, VMT Tax | $0.02 | $0.02- $0.06 |
+| Auto Operating Costs - Other | Vehicle O&M Costs and future per mile costs, like PAYD insurance | $0.03 | $ |  
