@@ -74,7 +74,7 @@ If you are going to complete these steps it is assumed that you have already acq
     - Reviewing and updating the line route [headway attributes](transit-network-coding#transit-transportation-systems), and
     - Reviewing and revising [TAP placement and attributes](transit-network-coding#stop-area-tap-coding) (specifically park and ride)
 12. Fares should also be reviewed and possibly revised.  Fares can be found in inputs\fares.csv.  If new fare zones are going to be added, the [Fare Zones](Networks-and-Zone-Data#tap-stoparea-attributes), a TAP attribute, may need to be revised and revised.
-13. The final step is to run a transit assignment and to check for boardings and/or alighting at each stop for each new line to ensure the line and stops are coded correctly.  
+13. The final step is to run a transit assignment with test demand in the connected zones in order to check for boardings and/or alighting at each stop for each new line to ensure the new service is available.  
 
 ### Modifying an existing route
 
