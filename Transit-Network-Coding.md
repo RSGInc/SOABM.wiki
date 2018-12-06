@@ -98,7 +98,7 @@ The user must code the Transport System for each route. The available Transport 
 | ExpBus  | Express Bus - express (or limited) bus service.  Could also be used for Bus Rapid Transit (BRT) like LTD's EmX .|
 | LightRail | Light Rail - dedicated right-of-way light rail (LRT) service like TriMet's MAX. Could also be used for BRT. |
 
-VISUM skims the total in-vehicle time (IVT) for the entire path, as well as the IVT by Transport System, and these IVT by transit submode skims are read by the demand model in order to make it possible to add submode specific utility components, such as IVT discounts for non-included attributes such as comfort and reliability.  
+VISUM skims the total in-vehicle time (IVT) for the entire path, as well as the IVT by Transport System (i.e. submode), and these IVT by transit submode skims are read by the demand model in order to make it possible to add submode specific utility components, such as IVT discounts for non-included attributes such as comfort and reliability.  
 
 Line routes must be coded with a headway attribute for each time period. The headway needs to be coded in seconds. If the line is not available in a time period, then set the headway to a very large number such as 99999.  To update route headways by time of day go to the "Line Routes" listing and the five headway attributes as listed [here](https://github.com/RSGInc/SOABM/wiki/Networks-and-Zone-Data#lineroute-attributes).
 
