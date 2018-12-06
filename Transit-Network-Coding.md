@@ -53,7 +53,7 @@ To code a new route in the transit network, follow these steps:
   - After editing the line route, switch to select mode (i.e. the arrow) in the Network Editor and select the new line route.
     - Click on the Items and Time Profile tab and make sure there is a Time Profile (i.e. this tab is populated with run and dwell times between stops).  These should be calculated based on link travel times for the transit mode and can be updated as needed.
   - Click on the User-defined attributes: Line route and set the headway for each time period in seconds.  
-  - The final step is to run a transit assignment with test demand in the connected zones in order to check for boardings and/or alighting at each stop for each new line to ensure the new service is available.
+  - The final step is to run a transit assignment to check for boardings and/or alightings at each stop for each new line to ensure the new service is available.  
 
 ### Adding a new transit route from GTFS
 
@@ -75,7 +75,7 @@ If you are going to complete these steps it is assumed that you have already acq
     - Reviewing and updating the line route [headway attributes](transit-network-coding#transit-transportation-systems), and
     - Reviewing and revising [TAP placement and attributes](transit-network-coding#stop-area-tap-coding) (specifically park and ride)
 12. Fares should also be reviewed and possibly revised.  Fares can be found in inputs\fares.csv.  If new fare zones are going to be added, the [Fare Zones](Networks-and-Zone-Data#tap-stoparea-attributes), a TAP attribute, may need to be revised and revised.
-13. The final step is to run a transit assignment with test demand in the connected zones in order to check for boardings and/or alighting at each stop for each new line to ensure the new service is available.  
+13. The final step is to run a transit assignment to check for boardings and/or alightings at each stop for each new line to ensure the new service is available.  
 
 ### Modifying an existing route
 
