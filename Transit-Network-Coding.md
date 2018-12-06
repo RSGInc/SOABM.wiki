@@ -93,10 +93,12 @@ The user must code the Transport System for each route. The available Transport 
 
 | Transportation System (TSys)     | Description   |
 |-------------------|------------------------------|
-| Bus             |  Bus - The most typical transit mode - fixed route transit   |
-| ComRail | Commuter Rail - heavy rail like Amtrak |
-| ExpBus  | Express Bus - a bus service, but perhaps a more premium or high value service than a typical bus route, might include Bus Rapid Transit (BRT) |
-| LightRail | Light Rail - a dedicated light rail line. Could also include a premium dedicated BRT route |
+| Bus             |  Bus - typical fixed route transit   |
+| ComRail | Commuter Rail - heavy rail like Amtrak or TriMet's WES |
+| ExpBus  | Express Bus - express (or limited) bus service.  Could also be used for Bus Rapid Transit (BRT) like LTD's EmX .|
+| LightRail | Light Rail - dedicated right-of-way light rail (LRT) service like TriMet's MAX. Could also be used for BRT. |
+
+VISUM skims the total in-vehicle time (IVT) for the entire path, as well as the IVT by Transport System, and these IVT by transit submode skims are read by the demand model in order to make it possible to add submode specific utility components, such as IVT discounts for non-included attributes such as comfort and reliability.  
 
 Line routes must be coded with a headway attribute for each time period. The headway needs to be coded in seconds. If the line is not available in a time period, then set the headway to a very large number such as 99999.  To update route headways by time of day go to the "Line Routes" listing and the five headway attributes as listed [here](https://github.com/RSGInc/SOABM/wiki/Networks-and-Zone-Data#lineroute-attributes).
 
