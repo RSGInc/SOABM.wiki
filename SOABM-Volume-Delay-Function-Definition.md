@@ -70,11 +70,11 @@ As noted above, all of the per-lane capacities, cycle lengths, and green time ra
   - The output VisumVDF_ODOTVDFx64.dll DLL should be in x64/release folder
 
 ## Runtime Setup
-  - Copy the DLL to the VISUM project directories user defined DLLs folder:
+  - Every time the VisumVDF_ODOTVDFx64.dll DLL is built, copy the DLL to the VISUM project directorie's user defined DLLs folder:
 ```    
-C:\Users\<me>\AppData\Roaming\PTV Vision\PTV Visum 16\UserVDF-DLLs
+C:\Users\<me>\AppData\Roaming\PTV Vision\PTV Visum 18\UserVDF-DLLs
 ```
   - Copy the VisumVDF_ODOTVDFx64.bmp function image for the VISUM VDF dialog to the same folder
   - Confirm the DLL in VISUM via Calculate + Procedures + General Procedure Settings + PrT Settings + VDF and click Create.  Select the ODOTVDF (user-defined).
   - After confirming the DLL in VISUM, copy the the DLL and the function image to the template\application folder.
-  - The RunModel.bat file copies the VisumVDF_ODOTVDFx64.dll DLL and the VisumVDF_ODOTVDFx64.bmp function image from the template\application directory to the user defined DLL folder in the AppData\Roaming folder of the current Windows session. This is to ensure that the model uses the correct VDF for each run for each user. 
+  - The RunModel.bat file copies the VisumVDF_ODOTVDFx64.dll DLL and the VisumVDF_ODOTVDFx64.bmp function image from the template\application directory to the user defined DLL folder in the AppData\Roaming folder of the current Windows session. This is to ensure that the model uses the correct VDF DLL for each run for each user. 
