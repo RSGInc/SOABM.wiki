@@ -251,7 +251,8 @@ OR-RAMP is controlled by a Java properties file. The table below identifies, des
 | maz.maz.distance.file  | String       | outputs/skims/maz2maz_Walk.csv      | MAZ to MAZ walk distances file  |
 | maz.maz.bike.distance.file     | String       | outputs/skims/maz2maz_Bike.csv     | MAZ to MAZ bike distances file |
 | PopulationSynthesizer. InputToCTRAMP.HouseholdFile   | String       | input/households.csv  | location of popsyn households file  |
-| PopulationSynthesizer. InputToCTRAMP.PersonFile   | String       | input/persons.csv | location of popsyn persons file |
+| mgra.walk.milesperhour   | Float       | 3.0 | Walk speed in mph to compute walk time |
+| mgra.bike.milesperhour   | Float       | 12.0 | Bike speed in mph to compute bike time |
 
 ### Properties File - Output properties
 
