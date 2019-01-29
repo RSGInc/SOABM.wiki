@@ -41,7 +41,8 @@ To view the results, open the output HTML file with Google Chrome or Internet Ex
 
 ![](wiki_images/ABMVIZLandingPage.JPG)
 
-The menu at the top of the screen can be used to select different summaries from the model outputs. Click on "Overview" to see a summary of model results including total households, population, tours, trips, stops, and implied VMT. Note: you may need to adjust the size of the window to fit your screen, by holding down the control key and using the mouse wheel.
+The menu at the top of the screen can be used to select different summaries from the model outputs. Click on "Overview" to see a summary of model results including total households, employment, population, jobs per worker, average household size, tours, trips, stops, tour rates, implied VMT, etc. For survey vs ABM comparison, same value is shown for total employment and jobs per worker statistics.
+Note: you may need to adjust the size of the window to fit your screen, by holding down the control key and using the mouse wheel.
 
 ![](wiki_images/ABMVIZOverviewPage.JPG)
 
