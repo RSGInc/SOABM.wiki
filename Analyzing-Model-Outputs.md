@@ -46,7 +46,7 @@ Note: you may need to adjust the size of the window to fit your screen, by holdi
 
 ![](wiki_images/ABMVIZOverviewPage.JPG)
 
-Long-term model results including auto ownership model results, work from home percentages, and mandatory tour trip length frequencies can be viewed by clicking "Long Term" from the top menu. Other pages available from the Long-Term pull-down menu show district level flows and average trip lengths. Make sure to select purposes and markets of interest from the pull-down menus on each page before viewing results.
+Long-term model results including auto ownership model results, work from home percentages, and mandatory tour trip length frequencies can be viewed by clicking "Long Term" from the top menu. Other pages available from the Long-Term pull-down menu show district level flows, average trip lengths, MAZ-level employment vs workers and MAZ-level enrollment vs students comparison. Make sure to select purposes and markets of interest from the pull-down menus on each page before viewing results.
 
 ![](wiki_images/ABMVIZLongTerm.JPG)
 
