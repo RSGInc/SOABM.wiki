@@ -82,7 +82,7 @@ A number of initial output files are created before running OR-RAMP. These outpu
 
 [Go to Top](Model-Outputs#network-and-zone-data)
 
-### TAZ Assignment Speeds for Transit Assignment - networks\taz_skim_[TOD]_speed_linkspeeds.csv
+### TAZ Assignment Speeds for Transit Assignment - networks\Highway_Assignments_Link_Speeds_[TOD].csv
 
 | Name    | Units/Description    |
 |-------------|-----------------------------------------|
