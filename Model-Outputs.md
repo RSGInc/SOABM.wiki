@@ -527,6 +527,21 @@ The highway assignment results of interest are link-level flows by time-period (
 | EV_Vol_[ModeSeg] | AUTO, TRUCK, TOTAL |
 | Daily_Vol_[ModeSeg] | AUTO, TRUCK, TOTAL |
 
+The transit assignment outputs correspond to the following network objects in Visum - Line Route and Stop Point. The relevant output variables from these network objects are read from the output version file for each time-period and skim-set and copied to the final assignment results version file. The following transit assignment output variables are included in the final assignment results version file:
+
+| Output Variable | Description|
+|-------------------------------------|-----------------------------------------------|
+| **Line Route** |  |
+| [tod]_PTripsUnlinked_[setID] | Unlinked trips |
+| **Stop Point** |  |
+| [tod]_PassBoard_[setID] | Total boardings |
+| [tod]_PassAlight_[setID] | Total alightings |
+| [tod]_PassOrigin_[setID] | Boardings at origin |
+| [tod]_PassDestination_[setID] | Alightings at destination |
+| [tod]_PassTransTotal_[setID] | Total transfers |
+| [tod]_PassThroughStop_[setID] | Through-passengers with stop |
+| [tod]_PassThroughNoStop_[setID] | Through-passengers without stop |
+
 In addition to the version file, the CSV version of the highway and transit assignment files are exported for easy reference and analysis. The following CSV files are exported:
  - HighwayAssignment_Results.csv
  - TransitAssignment_Results_LineRoutes.csv
