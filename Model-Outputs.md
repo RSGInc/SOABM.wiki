@@ -514,7 +514,18 @@ The TAZ and TAP level assignment results are stored in VISUM version files. The 
 
 ## Assignment Outputs Summary
 
-A final assignment results version file is created at the end of each run - __Final_SOABM_Assignment_Results.ver_. This file contains relevant outputs from the highway assignment, transit assignment and some MAZ-level density measures. 
+A final assignment results version file is created at the end of each run - __Final_SOABM_Assignment_Results.ver_. This file contains relevant outputs from the highway assignment, transit assignment and some MAZ-level density measures.
+
+The highway assignment results of interest are link-level flows by time-period (EA, AM, MD, PM, EV and Daily) and mode-segment (autos vs trucks). The link network object of the final assignment results version file includes the following link-level highway assignment output fields:
+
+| Output Variable | Mode Segment|
+|-------------------------------------|-----------------------------------------------|
+| EA_Vol_[ModeSeg] | AUTO, TRUCK, TOTAL |
+| AM_Vol_[ModeSeg] | AUTO, TRUCK, TOTAL |
+| MD_Vol_[ModeSeg] | AUTO, TRUCK, TOTAL |
+| PM_Vol_[ModeSeg] | AUTO, TRUCK, TOTAL |
+| EV_Vol_[ModeSeg] | AUTO, TRUCK, TOTAL |
+| Daily_Vol_[ModeSeg] | AUTO, TRUCK, TOTAL |
 
 In addition to the version file, the CSV version of the highway and transit assignment files are exported for easy reference and analysis. The following CSV files are exported:
  - HighwayAssignment_Results.csv
