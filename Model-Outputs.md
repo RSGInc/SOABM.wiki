@@ -512,7 +512,14 @@ The TAZ and TAP level assignment results are stored in VISUM version files. The 
 [Go to Top](Model-Outputs)
 
 
-## Assignments
+## Assignment Outputs Summary
+
+A final assignment results version file is created at the end of each run - __Final_SOABM_Assignment_Results.ver_. This file contains relevant outputs from the highway assignment, transit assignment and some MAZ-level density measures. 
+
+In addition to the version file, the CSV version of the highway and transit assignment files are exported for easy reference and analysis. The following CSV files are exported:
+ - HighwayAssignment_Results.csv
+ - TransitAssignment_Results_LineRoutes.csv
+ - TransitAssignment_Results_StopPoints.csv
 
 
 [Go to Top](Model-Outputs)
