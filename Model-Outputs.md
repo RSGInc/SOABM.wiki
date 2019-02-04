@@ -552,7 +552,7 @@ In addition to the highway and transit assignment results, the final assignment 
 | POPDEN | Population density (total population per sq mile) |
 | RETDEN | Retail density (total retail employment per sq mile) |
 
-In addition to the version file, the CSV version of the highway and transit assignment files are exported for easy reference and analysis. The following CSV files are exported:
+The CSV version of the highway and transit assignment files are also exported for easy reference and analysis. The following CSV files are exported:
  - HighwayAssignment_Results.csv
  - TransitAssignment_Results_LineRoutes.csv
  - TransitAssignment_Results_StopPoints.csv
