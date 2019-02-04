@@ -158,7 +158,7 @@ The CVM and SWIM external model both output OMX trip matrices for import into VI
 
 SOABM produces multiple types of network LOS indicators, often called skim matrices.  The following skims are output.  
 
-### TAP Skim Matrices - skims\tap_skim_[TOD]_set[SETID].omx
+### TAP Skim Matrices - skims\Transit_Assignment_Results_[TOD]_Set[SETID].omx
 
 | Skim    | Description    | Skim Number    |
 |--------------------|-----------------------------------|----------------|
