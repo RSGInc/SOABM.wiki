@@ -532,15 +532,15 @@ The transit assignment outputs correspond to the following network objects in Vi
 | Output Variable | Description|
 |-------------------------------------|-----------------------------------------------|
 | **Line Route** |  |
-| [tod]_PTripsUnlinked_[setID] | Unlinked trips |
+| [tod]_PTripsUnlinked_setID | Unlinked trips |
 | **Stop Point** |  |
-| [tod]_PassBoard_[setID] | Total boardings |
-| [tod]_PassAlight_[setID] | Total alightings |
-| [tod]_PassOrigin_[setID] | Boardings at origin |
-| [tod]_PassDestination_[setID] | Alightings at destination |
-| [tod]_PassTransTotal_[setID] | Total transfers |
-| [tod]_PassThroughStop_[setID] | Through-passengers with stop |
-| [tod]_PassThroughNoStop_[setID] | Through-passengers without stop |
+| [tod]_PassBoard_setID | Total boardings |
+| [tod]_PassAlight_setID | Total alightings |
+| [tod]_PassOrigin_setID | Boardings at origin |
+| [tod]_PassDestination_setID | Alightings at destination |
+| [tod]_PassTransTotal_setID | Total transfers |
+| [tod]_PassThroughStop_setID | Through-passengers with stop |
+| [tod]_PassThroughNoStop_setID | Through-passengers without stop |
 
 In addition to the version file, the CSV version of the highway and transit assignment files are exported for easy reference and analysis. The following CSV files are exported:
  - HighwayAssignment_Results.csv
