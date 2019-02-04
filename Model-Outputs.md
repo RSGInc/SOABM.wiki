@@ -511,6 +511,11 @@ The TAZ and TAP level assignment results are stored in VISUM version files. The 
 
 [Go to Top](Model-Outputs#network-and-zone-data)
 
+
+## Assignments
+
+
+
 ## Other CT-RAMP Outputs
 
 Other CT-RAMP outputs, including key fields, are described below:
