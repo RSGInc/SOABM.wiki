@@ -68,7 +68,7 @@ root/dependencies/
   R-3.3.1/ – R installation directory
 root/scenario_name/
   RunModel.bat – Script used to run model
-  application/ – DOS batch files, Java jar file, HDF5 DLLs for OMX
+  application/ – DOS batch files, Java jar file, HDF5 DLLs for OMX, VDF DLLs
   config/ – ORRAMP properties file, ORRAMP JPPF config files
     cvm/ – CVM model parameters
     visum/ – skimming procedure files
