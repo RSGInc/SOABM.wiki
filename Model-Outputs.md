@@ -509,12 +509,13 @@ The TAZ and TAP level assignment results are stored in VISUM version files. The 
 | StopPoint\PassThroughNoStop | Stop point through without   stop |
 | StopPoint\PassBoard_TSys(TSys) | Stop point total boardings by   sub-mode |
 
-[Go to Top](Model-Outputs#network-and-zone-data)
+[Go to Top](Model-Outputs)
 
 
 ## Assignments
 
 
+[Go to Top](Model-Outputs)
 
 ## Other CT-RAMP Outputs
 
@@ -569,4 +570,4 @@ Other CT-RAMP outputs, including key fields, are described below:
   * SchoolLocationLogsum – school location logsum
 * Shadow price by microzone, market segment, and iteration – outputs/other/ShadowPricingOutput_school_[iteration].csv and outputs/other/ShadowPricingOutput_work_[iteration].csv
 
-[Go to Top](Model-Outputs#network-and-zone-data)
+[Go to Top](Model-Outputs)
