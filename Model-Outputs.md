@@ -542,6 +542,16 @@ The transit assignment outputs correspond to the following network objects in Vi
 | [tod]_PassThroughStop_setID | Through-passengers with stop |
 | [tod]_PassThroughNoStop_setID | Through-passengers without stop |
 
+In addition to the highway and transit assignment results, the final assignment results version file also contains the MAZ-level density measures computed by the SOABM pre-processing step. The following density fields are included in the final assignment results file:
+
+| Output Variable | Description|
+|-------------------------------------|-----------------------------------------------|
+| DUDEN | HH Density (HH per sq mile) |
+| EMPDEN | Employment density (number of jobs per sq mile) |
+| TOTINT | Total intersections |
+| POPDEN | Population density (total population per sq mile) |
+| RETDEN | Retail density (total retail employment per sq mile) |
+
 In addition to the version file, the CSV version of the highway and transit assignment files are exported for easy reference and analysis. The following CSV files are exported:
  - HighwayAssignment_Results.csv
  - TransitAssignment_Results_LineRoutes.csv
