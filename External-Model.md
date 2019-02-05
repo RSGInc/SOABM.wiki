@@ -139,9 +139,8 @@ After this step the trips are summed up to unique zone-to-zone pairs, by home zo
 
 ### External Model Parameters
 
-**These are currently embedded in code** - https://github.com/RSGInc/SOABM/blob/master/template/scripts/externalModel_SWIM.r.  Issue 55 will address this and revise this section of the user guide - https://github.com/RSGInc/SOABM/issues/55.
+To run the SWIM external model there are a handful of settings and flags that need to be specified in a CSV properties file - _config/swim_ext/SWIM_External_Properties.csv_. The model parameters are specified as _key, value_ pairs in the properties file. The _keys_ are the keywords corresponding to each configurable model parameter and should not be changed. The _values_ are the actual parameter values and needs to be specified by the user. The user must specify the values for the following model parameter keywords:
 
-Above are all SWIM external model inputs and outputs contained in the files.  To run the SWIM external model there are a handful of settings and flags that need to be turned on in properties file **(currently they are incorrectly stored in code and need to be brought back to a properties file)**:
 - SWIM_SL_Filename_Pattern – this property is provided to allow for some flexibility in the naming of the SWIM subarea cut file for the given model area.  The current default is “_outputs”.  When the external model code runs it will look for any files in the “data” folder that end with either “_outputs.zip” or “_outputs.Rdata”.  If a zip file exists but no Rdata file, the code will create the Rdataset.  Once the Rdataset exists the zip file can be deleted, however it is good practice to keep a copy of the zip for documentation and potentially ease of use / reference, since the zip file holds the csv cuts from SWIM.  While one could change the unique “_outputs” identifier, this field should not be changed from the default of “_outputs” without good reason.
 - externalDisaggregateMethodNumber – This field has to be an integer - 1, 2, 3, or 4.  This value should not be changed from the default - 4 without good reason.  The part of the model that deals with reweighting the SWIM travel patterns to local land use uses this input.  Each value, 1-4, will have the code apply a different land use crosswalk methodology, as described below:
   1. SWIMPCT – setting value to “1” will have the code use the “SWIMPCT” field in the “SWIM_Local_TAZ_CW.csv” file.  The “LOCALPCT” field will not be used.  As described in the section detailing this file, this is somewhat of a brute force method, and requires that the user keep the SWIMPCT field up-to-date with all land use changes, assumptions, and projections at the local level.
@@ -153,6 +152,8 @@ Above are all SWIM external model inputs and outputs contained in the files.  To
   2. The external station control volume years to the actual year being run.  If the years are not equal the growth rate will be used to adjust the external station volume controls to the year being run using the Growth Rate information provided with the external station input file – selectLinks.csv
 
 After setting all of these files and inputs the external model will run and provide the local model area with the external trip pattern information provided by the StateWide Integrated Model (SWIM).
+
+ - Crosswalk - SWIM to local zone crosswalk.
 
 # Methodology for Developing Growth Rate Assumptions
 
