@@ -17,7 +17,6 @@ All of these reasons explain why SWIM is used for trend information (that cannot
   - SWIM_JEMnR_TAZ_CW.csv - SWIM to local zone crosswalk. The filename is specified as a [Model Parameter](https://github.com/RSGInc/SOABM/wiki/external-model#external-model-parameters) in the properties file
   - TOD_Periods.csv - CVM Time-of-day periods
   - config/swim_ext/SWIM_External_Properties.csv - SWIM external model properties file for setting [Model Parameters](https://github.com/RSGInc/SOABM/wiki/external-model#external-model-parameters) 
-  - 2010 - Year (Not described below.  Currently this is incorrectly stored in code, it will eventually be corrected.  For now if the year needs to be changed, alter line 50 in [scripts\externalModel_SWIM.r](https://github.com/RSGInc/SOABM/blob/master/template/scripts/externalModel_SWIM.r))
   - maz_data_export.csv - MAZ data export by VISUM for CT-RAMP (not detailed below, for more information see [Model Outputs](https://github.com/RSGInc/SOABM/wiki/Model-Outputs#maz-data-file-export-from-visum--inputsmaz_data_exportcsv))
 
 
