@@ -115,7 +115,7 @@ Overall, Main Node coding should follow the same guidelines as outlined for regu
  - Make sure that the control type is set to “unknown” for all nodes within the Main Node boundary. Only the Main Node is assigned the field control type (Signalized, Two-way Stop, etc.)
  - U-turn movement are typically allowed by default for a main node on all approaches with multiple links. Unless the intersection allows for U-turns in real life, these allowed movements should be closed.
 
-More detail on “Main Node” editing can be found in Section 15.20 (pages 1208 – 1231) of the PTV Visum 16 – Manual. 
+More detail on “Main Node” editing can be found in Section 15.20 (pages 1208 – 1231) of the PTV Visum 18 – Manual. 
 
 ## Checking your edits
 
