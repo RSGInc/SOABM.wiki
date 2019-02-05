@@ -153,7 +153,7 @@ To run the SWIM external model there are a handful of settings and flags that ne
 
 After setting all of these files and inputs the external model will run and provide the local model area with the external trip pattern information provided by the StateWide Integrated Model (SWIM).
 
- - Crosswalk - SWIM to local zone crosswalk.
+ - Crosswalk - The name of the SWIM to local zone CSV crosswalk. The file must be present in the inputs folder
 
 # Methodology for Developing Growth Rate Assumptions
 
