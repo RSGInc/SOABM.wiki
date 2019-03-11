@@ -11,7 +11,7 @@ The CT-RAMP component of the SO-ABM assigns a person type to each person record 
 	- Non-Driving Age Student
 	- PreSchooler
 	
-The person type coding process in CT-RAMP is a three step process. First, an employment category is assigned to each person. Next, a student category is assigned to each person. Finally, each person is assigned on of the eight person types.
+The person type coding process in CT-RAMP is a three step process. First, an employment category is assigned to each person. Next, a student category is assigned to each person. Finally, each person is assigned one of the eight person types.
 
 The coding logic uses the following PUMS person-level variable from the input synthetic population:
 
@@ -71,7 +71,7 @@ CT-RAMP has the following 4 employment categories:
 	
 The following logic is applied to each person record in the order as shown below:
 
-![](wiki_images/empCatLogic.jpg)
+![](wiki_images/empCatLogic.JPG)
 
 ### 2. Student Category Coding Logic
 
@@ -83,11 +83,11 @@ CT-RAMP has the following 4 student categories:
 
 The student category coding logic uses the employment category coded in the previous step. The following logic is applied to each person record in the order as shown below:
 
-![](wiki_images/stuCatLogic.jpg)
+![](wiki_images/stuCatLogic.JPG)
 
 ### 3. Person Type Coding Logic
 
 The person type coding logic uses both the employment category and the student category to code the person type. The following logic is applied to each person record in the order as shown below:
 
-![](wiki_images/personTypeLogic.jpg)
+![](wiki_images/personTypeLogic.JPG)
 	
