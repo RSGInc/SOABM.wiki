@@ -73,6 +73,10 @@ The following logic is applied to each person record in the order as shown below
 
 ![](wiki_images/empCatLogic.JPG)
 
+The code snippet below shows the CT-RAMP Java implementation of the above logic:
+
+![](wiki_images/empCatLogic_Java.JPG)
+
 ### 2. Student Category Coding Logic
 
 CT-RAMP has the following 4 student categories:
@@ -85,9 +89,17 @@ The student category coding logic uses the employment category coded in the prev
 
 ![](wiki_images/stuCatLogic.JPG)
 
+The code snippet below shows the CT-RAMP Java implementation of the above logic:
+
+![](wiki_images/stuCatLogic_Java.JPG)
+
 ### 3. Person Type Coding Logic
 
 The person type coding logic uses both the employment category and the student category to code the person type. The following logic is applied to each person record in the order as shown below:
 
 ![](wiki_images/personTypeLogic.JPG)
+
+The code snippet below shows the CT-RAMP Java implementation of the above logic:
+
+![](wiki_images/personTypeLogic_Java.JPG)
 	
