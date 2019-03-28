@@ -9,6 +9,7 @@ The various costs input into the model are summarized in below. All costs are fo
 | Parking costs    | VISUM master version file SOABM.ver MAZ attributes HPARKCOST, DPARKCOST, MPARKCOST    | 0 dollars   |
 | Link toll    | VISUM master version file SOABM.ver link attributes Toll_PrTSys(Dseg)    | 0 dollars    |
 | Auto operating cost    | [Orramp.properties](https://github.com/RSGInc/SOABM/wiki/Activity-Based-Model#properties-file---scenario-properties) file for reference in the OR-RAMP UECs    | aoc.fuel =13.5   aoc.maintenance =6.3    |
+| Value of Time for Tour/Trip Making   | [Orramp.properties](Activity-Based-Model#properties-file---household-managers) file for reference in the OR-RAMP UECs    | Mean Values of Time:  0-30k = $6.01/hr; 30-60k = $8.81/hr, 60-100k = $10.44/hr, >100k = $12.86/hr   |
 
 ## Future Year Cost Assumptions
 
