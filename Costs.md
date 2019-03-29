@@ -28,6 +28,6 @@ ODOT has several transportation modeling tools, however the one with the most pr
 | Cost     | Description     |  Model Year 2005 (2005 Dollars) | Model Year 2050 (2005 Dollars) |
 |----------|------------------|---------------------------|-------------------|
 | Fuel (Auto Operating Costs - AOC) | Fuel / Energy (Electricity); for 2005, $1.91 per gallon (excluding tax) at 21.4 mpg on average. | $0.09 | $0.04 - $0.06 |
-| Taxes (AOC) | Road User Fees - Gas Tax, Registration Fees, VMT Tax; for 2005, fuel taxes are 0.424 at 21.4 mpg.  Registration fees are below $0.005/mile. | $0.02 | $0.01 - $0.03 |
+| Taxes (AOC) | Road User Fees - Gas Tax, Registration Fees, VMT Tax, congestion fee (only PDX in STS-Vision); for 2005, fuel taxes are 0.424 at 21.4 mpg (and portion of EVs use OreGo gas tax equivalent). Registration fees are below $0.005/mile. | $0.02 | $0.01 - $0.03 |
 | Other (AOC) | Vehicle O&M Costs and future per mile costs, like PAYD insurance. | $0.03 | $0.03 - $0.05 |  
 | Potential Carbon Tax | Some additional per mile costs related to carbon taxes or pricing are likely by 2050. | NA | ~$0.03 |
