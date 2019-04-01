@@ -23,7 +23,7 @@ https://www.bls.gov/data/inflation_calculator.htm
 
 ODOT has several transportation modeling tools, however the one with the most price / cost testing is GreenSTEP / RSPM, which has recently been re-established as [VisionEval](https://github.com/visioneval) (VE).  The following is a table of some of the cost information contained in the original GreenSTEP assumptions for both current years and for future years.  It's important to note that all of GreenSTEP cost assumptions are in 2005 dollars, so a factor of 1.15 is needed to make them comparable to the ABM.
 
-### VisionEval Cost Related Assumptions
+### GreenSTEP Cost Related Assumptions
 
 | Cost     | Description     |  Model Year 2005 (2005 Dollars) | Model Year 2050 (2005 Dollars) |
 |----------|------------------|---------------------------|-------------------|
@@ -31,3 +31,7 @@ ODOT has several transportation modeling tools, however the one with the most pr
 | Taxes (AOC) | Road User Fees - Gas Tax, Registration Fees, VMT Tax, congestion fee (only PDX in STS-Vision); for 2005, fuel taxes are 0.424 at 21.4 mpg (and portion of EVs use OreGo gas tax equivalent). Registration fees are below $0.005/mile. | $0.02 | $0.01 - $0.03 |
 | Other (AOC) | Vehicle O&M Costs and future per mile costs, like PAYD insurance. PAYD is upto $0.05/mile with full coverage. O&M is $0.048/mile. | $0.04 | $0.06 - $0.10 |  
 | Potential Carbon Tax | Some additional per mile costs related to carbon taxes or pricing are likely by 2050. | NA | ~$0.03 |
+
+### JEMnR Cost Related Assumptions
+
+The Joint Estimated Model in R (JEMnR) is ODOT's trip based model platform that 
