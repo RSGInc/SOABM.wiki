@@ -31,6 +31,9 @@ ODOT has several transportation modeling tools, however the one with the most pr
 | Taxes (AOC) | Road User Fees - Gas Tax, Registration Fees, VMT Tax, congestion fee (only PDX in STS-Vision); for 2005, fuel taxes are 0.424 at 21.4 mpg (and portion of EVs use OreGo gas tax equivalent). Registration fees are below $0.005/mile. | $0.02 | $0.01 - $0.03 |
 | Other (AOC) | Vehicle O&M Costs and future per mile costs, like PAYD insurance. PAYD is upto $0.05/mile with full coverage. O&M is $0.048/mile. | $0.04 | $0.06 - $0.10 |  
 | Potential Carbon Tax | Some additional per mile costs related to carbon taxes or pricing are likely by 2050. | NA | ~$0.03 |
+| For comparison to the ABM |  |  |  |
+| AOC Fuel Total | $0.135/mile in the ABM base year, combining Fuel and tax assumptions | $0.11 | $0.05 - $0.17 |
+| AOC Fuel Total | $0.063/mile in the ABM base year, combining Fuel and tax assumptions | $0.04 | $0.04 |
 
 ### JEMnR Cost Related Assumptions
 
