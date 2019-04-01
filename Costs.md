@@ -7,7 +7,7 @@ The various costs input into the model are summarized in below. All costs are fo
 |    Value-of-time for assignment     | Assignment and skimming procedure file + General Procedure Settings + PrT Settings +   Impedance + Impedance function by demand segment    | 25 dollars per hour      144 seconds per dollar = 3600 / 25    |
 | Value of Time for Tour/Trip Making   | [Orramp.properties](Activity-Based-Model#properties-file---household-managers) file for reference in the OR-RAMP UECs    | Mean Values of Time:<br>0-30k = $6.01/hr<br>30-60k = $8.81/hr<br>60-100k = $10.44/hr<br>100k = $12.86/hr   |
 | Transit fare matrix    | VISUM Python script SOABM.py createTapFareMatrix()    |    100,   200 cents (GP, RV)    |
-| Parking costs    | VISUM master version file SOABM.ver MAZ attributes HPARKCOST, DPARKCOST, MPARKCOST    | 0 dollars   |
+| Parking costs    | VISUM master version file SOABM.ver MAZ attributes HPARKCOST (Hourly), DPARKCOST (Daily), MPARKCOST (Monthly)    | Max Hourly = $1.00 (69 MAZs have an hourly rate)<br>Max Daily = $5.00 (24 MAZs have a daily rate)<br>Max Monthly = $40.00 (32 MAZs have a monthly rate)  |
 | Link toll    | VISUM master version file SOABM.ver link attributes Toll_PrTSys(Dseg)    | 0 dollars    |
 | Auto operating cost    | [Orramp.properties](https://github.com/RSGInc/SOABM/wiki/Activity-Based-Model#properties-file---scenario-properties) file for reference in the OR-RAMP UECs    | aoc.fuel =13.5   aoc.maintenance =6.3    |
 
