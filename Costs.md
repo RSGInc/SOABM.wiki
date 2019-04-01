@@ -16,8 +16,8 @@ The various costs input into the model are summarized in below. All costs are fo
 
 For future year scenarios ODOT has attempted to build consistency around future cost assumptions across the several transportation model tools that ODOT operates.  For several reasons it is critical that all cost information be brought to a common year, one of those reasons is that costs amounts assumptions can come from many different sources.  As an example, the cost comparison work below comes from a model who's costs are in 2005 dollars, a factor of 1.15 different than 2010 dollars according to CPI inflation adjustment.  For future years, tolls, taxes, or fuel costs might be provided in those future year amount, say 2030 dollars for example.  2010 to 2030 would be a much larger inflation adjustment factor than 1.15.  Therefore, it is critical to the model operation that all cost information be brought to a common year.  The same way all cost information must be brought to a common unit of currency (in the case of ODOT model, currency is in US dollars). 
 
-**For all work related to the ABM the Bureau of Land Managment's (BLM) Consumer Price Index (CPI) Inflation Calculator should be used for adjusting costs to the proper year - currently 2010.**
-https://data.bls.gov/cgi-bin/cpicalc.pl
+**For indexing prices to the correct year, all of ODOT-TPAU's work should use the Bureau of Labor Statistic's (BLS) Consumer Price Index (CPI) Inflation Calculator.  For the ABM, this means adjusting all prices to 2010.**
+https://www.bls.gov/data/inflation_calculator.htm
 
 ### Cost Assumptions from Other ODOT Modeling Tools
 
