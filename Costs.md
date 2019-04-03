@@ -14,14 +14,14 @@ The various costs input into the model are summarized in below. All costs are fo
 
 ## Future Year Cost Assumptions - Inflation Adjustments
 
-For future year scenarios ODOT has attempted to build consistency around future cost assumptions across the several transportation model tools that ODOT operates.  For several reasons it is critical that all cost information be brought to a common year, one of those reasons is that costs amounts assumptions can come from many different sources.  As an example, the cost comparison work below comes from a model who's costs are in 2005 dollars, a factor of 1.15 different than 2010 dollars according to CPI inflation adjustment.  For future years, tolls, taxes, or fuel costs might be provided in those future year amount, say 2030 dollars for example.  2010 to 2030 would be a much larger inflation adjustment factor than 1.15.  Therefore, it is critical to the model operation that all cost information be brought to a common year.  The same way all cost information must be brought to a common unit of currency (in the case of ODOT model, currency is in US dollars). 
+For future year scenarios ODOT has attempted to build consistency around future cost assumptions across the several transportation model tools that ODOT operates.  For several reasons it is critical that all cost information be brought to a common year, one of those reasons is that costs amounts assumptions can come from many different sources.  As an example, the cost comparison work below comes from a model who's costs are in 2005 dollars, a factor of 1.13 different than 2010 dollars according to CPI inflation adjustment.  For future years, tolls, taxes, or fuel costs might be provided in those future year amount, say 2030 dollars for example.  2010 to 2030 would be a much larger inflation adjustment factor than 1.13.  Therefore, it is critical to the model operation that all cost information be brought to a common year.  The same way all cost information must be brought to a common unit of currency (in the case of ODOT model, currency is in US dollars). 
 
 **For indexing prices to the correct year, all of ODOT-TPAU's work should use the Bureau of Labor Statistic's (BLS) Consumer Price Index (CPI) Inflation Calculator.  For the ABM, this means adjusting all prices to 2010.**
 https://www.bls.gov/data/inflation_calculator.htm
 
 ## Cost Assumptions from Other ODOT Modeling Tools
 
-ODOT has several transportation modeling tools, however the one with the most price / cost testing is GreenSTEP / RSPM, which has recently been re-established as [VisionEval](https://github.com/visioneval) (VE).  The following is a table of some of the cost information contained in the original GreenSTEP assumptions for both current years and for future years.  It's important to note that all of GreenSTEP cost assumptions are in 2005 dollars, so a factor of 1.15 is needed to make them comparable to the ABM.
+ODOT has several transportation modeling tools, however the one with the most price / cost testing is GreenSTEP / RSPM, which has recently been re-established as [VisionEval](https://github.com/visioneval) (VE).  The following is a table of some of the cost information contained in the original GreenSTEP assumptions for both current years and for future years.  It's important to note that all of GreenSTEP cost assumptions are in 2005 dollars, so a factor of 1.13 is needed to make them comparable to the ABM.
 
 ### GreenSTEP Cost Related Assumptions
 
@@ -41,7 +41,7 @@ The Joint Estimated Model in R (JEMnR) is ODOT's trip based model platform that 
 
 ## Final ABM Cost Assumptions for the 2045 Reference Scenario
 
-Based on the discussion above, the following are the changes that will be made to the ABM inputs related to costs.  As can be seen in the table, the only cost input to be assumed different in the future year from the base is auto operating costs.  These changes are based on the STS-GreenSTEP assupmtions that were built around future vehicle fleet efficency and future gas / engery costs which are largely from the [US Energy Information Administration](https://www.eia.gov/outlooks/aeo/data/browser/#/?id=12-AEO2018&cases=ref2018~highprice~lowprice&sourcekey=0).
+Based on the discussion above, the following are the changes that will be made to the ABM inputs related to costs.  As can be seen in the table, the only cost input to be assumed different in the future year from the base is auto operating costs.  These changes are based on the STS-GreenSTEP assupmtions that were built around future vehicle fleet efficiency and future gas / engery costs which are largely from the [US Energy Information Administration](https://www.eia.gov/outlooks/aeo/data/browser/#/?id=12-AEO2018&cases=ref2018~highprice~lowprice&sourcekey=0).  And as a reminder ththe GreenSTEP assumptions are in 2005 dollars, so a factor or 1.13 was applied to reach 2010 dollars for the ABM.
 
 | Cost ($2010 Dollars)     | File      | Future Reference Scenario Settings     |
 |-------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------|
@@ -50,6 +50,6 @@ Based on the discussion above, the following are the changes that will be made t
 | Transit fare matrix    | VISUM Python script SOABM.py createTapFareMatrix()    |    No global assumption, will vary based on scenario being requested, starting point are 2010 transit assumptions.  |
 | Parking costs    | VISUM master version file SOABM.ver MAZ attributes HPARKCOST (Hourly), DPARKCOST (Daily), MPARKCOST (Monthly)    | No global assumption, will vary based on scenario being requested, starting point are 2010 parking assumptions.  |
 | Link toll    | VISUM master version file SOABM.ver link attributes Toll_PrTSys(Dseg)    | No global assumption, will vary based on scenario being requested, starting point are 2010 toll assumptions.   |
-| Auto operating cost    | [Orramp.properties](https://github.com/RSGInc/SOABM/wiki/Activity-Based-Model#properties-file---scenario-properties) file for reference in the OR-RAMP UECs    | **aoc.fuel =5 cents/mile    aoc.maintenance =5 cents/mile **    |
+| Auto operating cost    | [Orramp.properties](https://github.com/RSGInc/SOABM/wiki/Activity-Based-Model#properties-file---scenario-properties) file for reference in the OR-RAMP UECs    | **aoc.fuel =5.7 cents/mile    aoc.maintenance =5.7 cents/mile **    |
 
 This table just represents starting assumptions for future scenarios.  Differing assumptions can and should be used depending on the specifics of the given scenario and assumptions being tested.
