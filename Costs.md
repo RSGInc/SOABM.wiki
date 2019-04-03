@@ -21,7 +21,7 @@ https://www.bls.gov/data/inflation_calculator.htm
 
 ## Cost Assumptions from Other ODOT Modeling Tools
 
-ODOT has several transportation modeling tools, however the one with the most price / cost testing is GreenSTEP / RSPM, which has recently been re-established as [VisionEval](https://github.com/visioneval) (VE).  The following is a table of some of the cost information contained in the original GreenSTEP assumptions for both current years and for future years.  It's important to note that all of GreenSTEP cost assumptions are in 2005 dollars, so a factor of 1.13 is needed to make them comparable to the ABM.
+ODOT has several transportation modeling tools, however the one with the most price / cost testing is GreenSTEP / RSPM, which has recently been re-established as [VisionEval](https://github.com/visioneval) (VE).  The following is a table of some of the cost information contained in the original GreenSTEP assumptions for both current and for future years.  The future year range in values represents the Reference & STS-Vision scenarios from the 2018 STS-Monitoring work.  It's important to note that all of GreenSTEP cost assumptions are in 2005 dollars, so a factor of 1.13 is needed to make them comparable to the ABM.
 
 ### GreenSTEP Cost Related Assumptions
 
@@ -50,6 +50,6 @@ Based on the discussion above, the following are the changes that will be made t
 | Transit fare matrix    | VISUM Python script SOABM.py createTapFareMatrix()    |    No global assumption, will vary based on scenario being requested, starting point are 2010 transit assumptions.  |
 | Parking costs    | VISUM master version file SOABM.ver MAZ attributes HPARKCOST (Hourly), DPARKCOST (Daily), MPARKCOST (Monthly)    | No global assumption, will vary based on scenario being requested, starting point are 2010 parking assumptions.  |
 | Link toll    | VISUM master version file SOABM.ver link attributes Toll_PrTSys(Dseg)    | No global assumption, will vary based on scenario being requested, starting point are 2010 toll assumptions.   |
-| Auto operating cost    | [Orramp.properties](https://github.com/RSGInc/SOABM/wiki/Activity-Based-Model#properties-file---scenario-properties) file for reference in the OR-RAMP UECs    | **aoc.fuel =5.7 cents/mile    aoc.maintenance =5.7 cents/mile **    |
+| Auto operating cost    | [Orramp.properties](https://github.com/RSGInc/SOABM/wiki/Activity-Based-Model#properties-file---scenario-properties) file for reference in the OR-RAMP UECs    | **aoc.fuel =5.7 cents/mile    aoc.maintenance =5.7 cents/mile**    |
 
 This table just represents starting assumptions for future scenarios.  Differing assumptions can and should be used depending on the specifics of the given scenario and assumptions being tested.
