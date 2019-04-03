@@ -9,7 +9,7 @@ The various costs input into the model are summarized in below. All costs are fo
 | Transit fare matrix    | VISUM Python script SOABM.py createTapFareMatrix()    |    100,   200 cents (GP, RV)    |
 | Parking costs    | VISUM master version file SOABM.ver MAZ attributes HPARKCOST (Hourly), DPARKCOST (Daily), MPARKCOST (Monthly)    | Max Hourly = $1.00 (69 MAZs have an hourly rate)<br>Max Daily = $5.00 (24 MAZs have a daily rate)<br>Max Monthly = $40.00 (32 MAZs have a monthly rate)  |
 | Link toll    | VISUM master version file SOABM.ver link attributes Toll_PrTSys(Dseg)    | 0 dollars    |
-| Auto operating cost    | [Orramp.properties](https://github.com/RSGInc/SOABM/wiki/Activity-Based-Model#properties-file---scenario-properties) file for reference in the OR-RAMP UECs    | aoc.fuel =13.5   aoc.maintenance =6.3    |
+| Auto operating cost    | [Orramp.properties](https://github.com/RSGInc/SOABM/wiki/Activity-Based-Model#properties-file---scenario-properties) file for reference in the OR-RAMP UECs    | aoc.fuel =13.5 cents/mile   aoc.maintenance =6.3 cents/mile    |
 
 
 ## Future Year Cost Assumptions - Inflation Adjustments
@@ -37,7 +37,7 @@ ODOT has several transportation modeling tools, however the one with the most pr
 
 ### JEMnR Cost Related Assumptions
 
-The Joint Estimated Model in R (JEMnR) is ODOT's trip based model platform that was ODOT's travel demand development platform prior to shifting development to the ABM.  JEMnR has a signal auto operating cost input of $0.091/mile in $1995 dollars.  Converting that assumed cost to $2010 provides a value of $0.13/mile.  At this time, JEMnR assumes no change in auto operating cost in future reference scenarios.
+The Joint Estimated Model in R (JEMnR) is ODOT's trip based model platform that was ODOT's travel demand development platform prior to shifting development to the ABM.  JEMnR has a single auto operating cost input of $0.091/mile in $1995 dollars.  Converting that assumed cost to $2010 provides a value of $0.13/mile.  At this time, JEMnR assumes no change in auto operating cost in future reference scenarios.
 
 ## Final ABM Cost Assumptions for the 2045 Reference Scenario
 
@@ -50,6 +50,6 @@ Based on the discussion above, the following are the changes that will be made t
 | Transit fare matrix    | VISUM Python script SOABM.py createTapFareMatrix()    |    No global assumption, will vary based on scenario being requested, starting point are 2010 parking assumptions.  |
 | Parking costs    | VISUM master version file SOABM.ver MAZ attributes HPARKCOST (Hourly), DPARKCOST (Daily), MPARKCOST (Monthly)    | No global assumption, will vary based on scenario being requested, starting point are 2010 parking assumptions.  |
 | Link toll    | VISUM master version file SOABM.ver link attributes Toll_PrTSys(Dseg)    | No global assumption, will vary based on scenario being requested, starting point are 2010 parking assumptions.   |
-| Auto operating cost    | [Orramp.properties](https://github.com/RSGInc/SOABM/wiki/Activity-Based-Model#properties-file---scenario-properties) file for reference in the OR-RAMP UECs    | **aoc.fuel =5   aoc.maintenance =5**    |
+| Auto operating cost    | [Orramp.properties](https://github.com/RSGInc/SOABM/wiki/Activity-Based-Model#properties-file---scenario-properties) file for reference in the OR-RAMP UECs    | **aoc.fuel =5 cents/mile    aoc.maintenance =5 cents/mile **    |
 
 This table just represents starting assumptions for future scenarios.  Differing assumptions can and should be used depending on the specifics of the given scenario and assumptions being tested.
