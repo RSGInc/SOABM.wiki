@@ -47,9 +47,9 @@ Based on the discussion above, the following are the changes that will be made t
 |-------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------|
 |    Value-of-time for assignment     | Assignment and skimming procedure file + General Procedure Settings + PrT Settings +   Impedance + Impedance function by demand segment    | No Change from base year assumptions     |
 | Value of Time for Tour/Trip Making   | [Orramp.properties](Activity-Based-Model#properties-file---household-managers) file for reference in the OR-RAMP UECs    | No Change from base year assumptions  |
-| Transit fare matrix    | VISUM Python script SOABM.py createTapFareMatrix()    |    No global assumption, will vary based on scenario being requested, starting point are 2010 parking assumptions.  |
+| Transit fare matrix    | VISUM Python script SOABM.py createTapFareMatrix()    |    No global assumption, will vary based on scenario being requested, starting point are 2010 transit assumptions.  |
 | Parking costs    | VISUM master version file SOABM.ver MAZ attributes HPARKCOST (Hourly), DPARKCOST (Daily), MPARKCOST (Monthly)    | No global assumption, will vary based on scenario being requested, starting point are 2010 parking assumptions.  |
-| Link toll    | VISUM master version file SOABM.ver link attributes Toll_PrTSys(Dseg)    | No global assumption, will vary based on scenario being requested, starting point are 2010 parking assumptions.   |
+| Link toll    | VISUM master version file SOABM.ver link attributes Toll_PrTSys(Dseg)    | No global assumption, will vary based on scenario being requested, starting point are 2010 toll assumptions.   |
 | Auto operating cost    | [Orramp.properties](https://github.com/RSGInc/SOABM/wiki/Activity-Based-Model#properties-file---scenario-properties) file for reference in the OR-RAMP UECs    | **aoc.fuel =5 cents/mile    aoc.maintenance =5 cents/mile **    |
 
 This table just represents starting assumptions for future scenarios.  Differing assumptions can and should be used depending on the specifics of the given scenario and assumptions being tested.
