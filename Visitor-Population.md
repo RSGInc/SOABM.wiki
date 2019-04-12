@@ -25,3 +25,5 @@ Using that information a number of controls can be calculated after a handful of
   - The remaining travelers ("Private Home" and "Other Overnight") are assumed to be located (staying overnight) at home locations.  So that number of total traveling parties (which is determined by taking total travelers times the percentage in each grouping), divided by the average party size (2.5 and 3.4 respectively) and then allocated to household locations evenly across all households in the region.
 
 These steps provide the total zonal level controls by Hotel, RV, Household - Private home, and Household - Other.  In the next step PUMS records are allocated to each zone separately for each of these four types.
+
+### Allocating and Altering PUMS Records by MAZ by Lodging Type
