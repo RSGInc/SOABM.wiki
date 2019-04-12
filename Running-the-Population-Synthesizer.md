@@ -42,10 +42,27 @@ For future year scenarios, or scenarios in which the number of households needs 
 
 In order to create an entirely new synthetic population, you must first update the data in the PopulationSim control files with new control totals. Note that each control, for each level of geography, must be consistent. In other words, total households at the TAZ level for any given control should match total households specified for all MAZs with the TAZ. Population controls should also be consistent with each other, and with household controls. For example, the total number of persons by age should be consistent with the total number of persons across all TAZs implied by the households by size distribution. The total persons by occupation should be consistent with the total implied workers by the Households by Workers Per Household distribution. Also, the controls on Households by Workers Per Household and Persons by Occupation should be consistent with the total employment in the input MAZ file for the given scenario. Either the workers per job ratio should be held constant from the base year or there should be a good reason why it would be different.
 
+For the ABM, 3 separate Synthetic Populations are generated and then merged together to form the complete household and person records input to the ABM.  These three populations are:
+ - The General Population (GP),
+ - The Group Quarters (GQ) Population, and 
+ - A Visitor Population.
+
+The discussion on this page focuses primarily on the process for the general population, however the fields input into the ABM, which are listed below, are the same for all of these inputs (as the different populations are merged together before input into the ABM).  The Group Quarters is generated in the same way as the general population (using the same basic approach and tools), except that the group quarters has much less information to control the population generation with, so it is basically just controlled at the MAZ level with total group quarter units (the same as persons) by group quarters type; 
+ - Civilian,
+ - College / University, and 
+ - Military.
+
+(Noting that institutionalized group quarters do not need to be generated because their travel is effectively non-existent / not allowed).
+
+The visitor population is generated with a different approach and logic than the general population and group quarters.  Again, the visitor population final tables (fields) are the same.  This different methodology for the visitor population is described [here](Visitor-Population).
+
+### Update the Synthetic Population
+
+For given ABM scenarios that involve changes to households and/or the population, one or all of the various populations may need to be regenerated.  A specific example of this is for future year scenarios.  For the work described in this wiki, the future year population assumes an aged population (a population that is on average older than current conditions).  There are specific steps that were taken to attempt to correctly adjust all the demographics that go along with an again population.  The steps that were take for the future year population are described [here](Future-Year-Population).
 
 ### Update the Synthetic Population for a Subset of MAZs
 
-To update the synthetic population for a subset of MAZs without changing the synthetic population in the rest of the region, use the RePopulate feature of PopulationSim. This feature does not require that you respecify all of the controls used to generate the initial synthetic population. You only need to specify new controls at the MAZ level. You can use total households, households by type, or any other control, though different controls from the ones used in the creation of the initial synthetic population will require more coding. Please review the PopulationSim page and test dataset for more information on use of this feature.
+To update the synthetic population for a subset of MAZs without changing the synthetic population in the rest of the region, use the RePopulate feature of PopulationSim. This feature does not require that you re-specify all of the controls used to generate the initial synthetic population. You only need to specify new controls at the MAZ level. You can use total households, households by type, or any other control, though different controls from the ones used in the creation of the initial synthetic population will require more coding. Please review the PopulationSim page and test dataset for more information on use of this feature.
  
 ### Household File Format
 
