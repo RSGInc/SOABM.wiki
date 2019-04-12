@@ -4,5 +4,6 @@ The general population is focused on allocating household and person records to 
 
 Originally, the approach planned to use the PopulationSim tool, similar to how the general population and group quarters populations are generated.  However, after testing and development with the tool, the approach of using the PopulationSim tool failed for a handful of reasons:
   1.  There were only several thousand visiting parties (households) specified.  As opposed to using the local PUMAs as the population seed, the visitor methodology assumes that the households from the remainder of the state of Oregon (as a proxy for the remainder of the world) are used as the seed for the visiting population.  This created an integerization issue for the PopulationSim tool.  There are tens of thousands of PUMS records for the state of Oregon, but only several thousand records needed in the final synthetic population solution.  This created a situation where many of the adjusted PUMS record weights dropped below 1.0, giving the integerization  process a condition that was not anticipated, and that the tool did not handle well.
+  2.  Very little demographic information could be found on Oregon visitors.  
 
 ## Methodology
