@@ -17,7 +17,11 @@ The methodology has two key steps.  Step 1 is determining the number of visiting
 
 ### Total Visiting Parties by Zone by Lodging Type
 
-Very little information has been able to be obtained about visitors to Oregon.  The information that was gathered was a report on "Oregon Travel Impacts" by Dean Runyan Associates, provided to ODOT by [Travel Oregon](https://traveloregon.com/), and hotel room and Recreational Vehicle (RV) unit counts by MAZ provided by local RVMPO staff and guidance.
+The following information was obtained about visitors to Oregon.  The information that was gathered was:
+  - a report on "Oregon Travel Impacts" by Dean Runyan Associates, provided to ODOT by [Travel Oregon](https://traveloregon.com/), and
+  - hotel room and Recreational Vehicle (RV) unit counts by MAZ provided by local RVMPO staff and guidance.
+
+Additionally, national level lodging trends were obtained from the American Hotels and Lodging Association[(AHLA)](https://www.ahla.com/).
 
 Using that information a number of controls can be calculated after a handful of assumptions are applied.  The process uses the following steps:
   - Based on review of national reports and discussions, a vacancy rate of 70% is assumed for all hotel and RV units, meaning that no hotel or RV park is assumed to be at full capacity on an average weekday (the time period of the model).  Therefore the MAZ level hotel and RV unit totals are multiplied by 0.7 and rounded to a whole value initially.  These serve as the total number of visiting parties by hotel and RV unit by MAZ.
