@@ -49,6 +49,17 @@ In either case (for the base year age distribution or the future year age distri
 | 86    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 1     | 0     | 0     |
 | 98    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 2     | 0     | 0     |
 
-  3.  The starting household weights are saved out
+  3. The starting household weights are saved out.
+  4. The IPF control is set, which is the total number of person records per bin (meaning that the column sums of the table above needs to sum to the control given). 
+  5. A While loop is then run.  In that while loop the change needed for each of the 12 age categories is calculated as a factor.  A given household weight can apply to multiple age categories, the factor for each age category is repeated for every person in the household and then an average is taken.  For household ID 20 in the table above this would mean that the factor for Age1 would be included once, Age2 twice, and Age7 twice.  So the factor applied to HHID 20 would be = (Age1_Factor + Age2_Factor + Age2_Factor + Age7_Factor + Age7_Factor) / 5 persons
+  6. The while loop is iterated until the adjusted weights by household times the persons in each age category summed by age category equals the global control totals by the 12 age categories within a set tolerance, or until a maximum number of iterations is hit. For the base year it takes 25 iterations of this loop to achieve all 12 age category totals are within 0.01% of the total number of people specified per age category.
+
+### Future Year Controls (Age Category Totals)
+
+This step is a simple reading in of the desired future year totals by age category, providing the IPF with the controls needed to re balance the PUMS weights to the future year (aged) populations by age category.
+
+### Adjust PUMS Weights to Future Year Age Distribution
+
+This process is identical to the steps for the base year, except now the starting point is the weights that were adjusted for the base year age distributions, as opposed to raw PUMS weights, and the controls are not the future age distributions.  In this SOABM example, it took 30 iterations of the IPF while loop to achieve all 12 age category totals are within 0.01% of the total number of people specified per age category.
 
 ## Result
