@@ -2,8 +2,53 @@
 
 Developing the Synthetic Population control files and seed data for a base or existing year is a relatively straight forward exercise.  The near current data (usually just two years back) is available from [census.gov](https://www.census.gov/programs-surveys/acs/data/data-via-ftp.html), and a user just needs to associate the census data of interest with the approriate zones or geographies for the Synthetic Population (there's a little more to it than that, but at a high level it's a fairly simple process).  For future years, there is no official data set to use.  Therefore, a methodology and process needs to be established to develop the control files and seed data for future years.  
 
-In Oregon, the [Population Research Center (PRC)](https://www.pdx.edu/prc/opfp) at Portland State University (PSU) is responsible for forecasting the population into the future.
+One foundation element to the future year population is... the population (total).  In Oregon, the [Population Research Center (PRC)](https://www.pdx.edu/prc/opfp) at Portland State University (PSU) is responsible for forecasting the population into the future for all counties, cities and MPOs in Oregon.  Unfortunately, model boundaries usually do not perfectly align with political boundaries, so it is very rare when PRC future totals can be used exactly as provided.  But the future forecasts provided do provide the basis for Oregon models' future year population totals.
 
-## Steps
+PRC provides those future year populations in various time steps and by age and gender demographics.  Because PRC provides a trusted source for both total population, but also population by age and gender, ODOT is working to use that information to properly "age" model populations into the future.  However, it's not as simple as just providing new age controls to the Population Synthesizer.  All the controls need to be consistent.  As an example, older households generally have fewer jobs, fewer persons, fewer children.  If only the age control is updated, but the total number of children stays the same, the controls are not consistent, and the population synthesizer will do a poor job of matching all the controls provided.  Therefore, the process of aging the population into the future has several steps, which are covered further in the following section.
+
+## Steps To Adjust PUMS Weights to Future Age Distribution
+
+As is introduced above, building a future population should include aging the population.  Aging the population requires work to ensure that all the population synthesis controls are consistent.  Here are the steps that have been applied for the ABM to work to ensure that the controls are consistent and will produce the intended synthetic population output for the future year ABM:
+
+  - Base year controls are provided including base year weighted PUMS seed
+  - An iterative proportional fitting (IPF) function is applied to the original PUMS weights to create a starting point where the PUMS seed weights produce the ABM's base year age distribution
+  - New (Future) age distribution is provided
+  - The IPF function is used again, this time to adjust the PUMS weights from the base year age distribution to the future year age distribution
+  - The adjusted PUMS weights now will summarize (total) to the future household age distribution.  The benefit of the re-weighted PUMS records provides the ability to tabulate any demographic summaries (workers, children, income, occupation) for the local areas' residents that have been re-weighted to align with an aged population for the area.  This allows for a method to assess how the aged population could change other demographics and a consistent way to project those other census level demographic controls.
+
+Each of these steps is now discussed in greater detail.
+
+### Base Year Controls and Seed Data
+
+The Process beings with reading in base year level controls, including the raw PUMS data.  The PUMS data is then processed (adding ABM specific fields, like the 6 occupation types) in the exact way that it is processed prior to population synthesis, giving access to all the fields used to control the population synthesis.  Part of processing also includes filtering up to just PUMAs for the region.
+
+While not required, the process has some initial review steps and plots for understanding the different characteristics of the older population (greater the 65 years old), and those less than 65 years old.  This review and plotting is done with the original PUMS weights before any adjusting is done, and provides some insight into trends to expect.  Specifically, how the following distributions are different for older (greater than 65) populations:
+
+  - Household Type shifts to mobile home from multifamily and duplex (single family is roughly the same).
+  - Household size shifts to 1 and 2 person households
+  - Household income decreases
+  - The number of zero worker households increases
+  - The number of zero children households increases
+  - Jobs decrease across the board, but specifically blue collar and "Natural Resources, Construction, and Maintenance" occupations get the biggest decreases
+
+### Adjust PUMS Weights to Base Year Age Distribution
+
+This maybe considered an optional step.  Overall the process re-weights PUMS data to the future year age distribution.  This process could be applied directly to the original (raw) PUMS weights.  However, the original PUMS weights don't align perfectly with the base year age distribution that has been specified.  This could be due to the fact that PUMAs don't perfectly nest within the model boundary, the model age distribution is established separately from the census data, and/or that there are ranges of uncertainty around any of the ACS data within the PUMS records.  All of those contribute to the slight differences between the age distribution found in the PUMS data from using the original PUMS weights and the age distribution input to the population synthesizer for the base year.  Because of these differences the first step is to apply the IPF process to the shift the PUMS weight to match the base year age distribution before the IPF is used to shift the PUMS weights further to match the future year age distribution.
+
+In either case (for the base year age distribution or the future year age distribution) the steps to IPF (adjust) the PUMS weights are the same:
+
+  1. An Age category field is added to the PUMS records to bin each person record into the [12 age bins](Running-the-Population-Synthesizer#introduction-to-population-synthesis) used in the ABM's population synthesis.
+  2. A table is created where each row is an individual PUMS household ID and the columns are the 12 age categories.  So every household record has a count of how many persons fall in each age bin.
+
+| HHID  | AGE1 | AGE2 | AGE3 | AGE4 | AGE5 | AGE6 | AGE7 | AGE8 | AGE9 | AGE10 | AGE11 | AGE12 |
+|-------|------|------|------|------|------|------|------|------|------|-------|-------|-------|
+| 20    | 1    | 2    | 0    | 0    | 0    | 0    | 2    | 0    | 0    | 0     | 0     | 0     |
+| 49    | 0    | 3    | 1    | 0    | 0    | 0    | 2    | 0    | 0    | 0     | 0     | 0     |
+| 66    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 1     | 1     | 0     |
+| 78    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 1    | 0     | 0     | 0     |
+| 86    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 1     | 0     | 0     |
+| 98    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 2     | 0     | 0     |
+
+  3.  The starting household weights are saved out
 
 ## Result
