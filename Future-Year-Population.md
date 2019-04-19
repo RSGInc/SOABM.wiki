@@ -60,7 +60,7 @@ This step is a simple reading in of the desired future year totals by age catego
 
 ### Adjust PUMS Weights to Future Year Age Distribution
 
-This process is identical to the steps for the base year, except now the starting point is the weights that were adjusted for the base year age distributions, as opposed to raw PUMS weights, and the controls are not the future age distributions.  In this SOABM example, it took 30 iterations of the IPF while loop to achieve all 12 age category totals are within 0.01% of the total number of people specified per age category.
+This process is identical to the steps for the base year, except now the starting point is the weights that were adjusted for the base year age distributions, as opposed to raw PUMS weights, and the controls are notw the future age distributions.  In this SOABM example, it took 30 iterations for the IPF while loop to achieve all 12 age category totals are within 0.01% of the total number of people specified per age category.
 
 ## Resulting Future Population Outcomes
 
