@@ -90,4 +90,22 @@ With a slight shift away from single family to other types, specifically mobile 
 | Original | 15%    | 13%    | 13%    | 16%    | 19%    | 11%    | 8%     | 4%     |
 | Future   | 19%    | 15%    | 14%    | 16%    | 17%    | 9%     | 7%     | 4%     |
 
-This tables shows that the aged PUMS data shifts overall income slightly lower.
+This table shows that the aged PUMS data shifts overall income slightly lower.
+
+### Households by Size
+
+|          | HHSIZE1 | HHSIZE2 | HHSIZE3 | HHSIZE4 |
+|----------|---------|---------|---------|---------|
+| Original | 27%     | 39%     | 15%     | 19%     |
+| Future   | 33%     | 42%     | 12%     | 13%     |
+
+This table shows that the aged PUMS data shifts overall smaller homes.
+
+### Households by Workers
+
+|          | HHWORK0 | HHWORK1 | HHWORK2 | HHWORK3 |
+|----------|---------|---------|---------|---------|
+| Original | 37%     | 35%     | 24%     | 3%      |
+| Future   | 47%     | 30%     | 19%     | 3%      |
+
+This table shows that the aged PUMS data shifts to less workers overall with a large shift to zero worker households.   This represents an overall shift to about 40% have the total population having a full time occupation.
