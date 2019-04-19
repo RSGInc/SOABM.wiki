@@ -78,7 +78,7 @@ After the aged PUMS data trends were applied the overall housing type by MAZ shi
 
 |          | SF_HH | DUPLEX_HH | MF_HH | MH_HH |
 |----------|-------|-----------|-------|-------|
-| Original | 73%   | 3%        | 14%   | 9%    |
+| Current | 73%   | 3%        | 14%   | 9%    |
 | Future   | 64%   | 4%        | 16%   | 16%   |
 
 With a slight shift away from single family to other types, specifically mobile home.
@@ -87,7 +87,7 @@ With a slight shift away from single family to other types, specifically mobile 
 
 |          | HHINC1 | HHINC2 | HHINC3 | HHINC4 | HHINC5 | HHINC6 | HHINC7 | HHINC8 |
 |----------|--------|--------|--------|--------|--------|--------|--------|--------|
-| Original | 15%    | 13%    | 13%    | 16%    | 19%    | 11%    | 8%     | 4%     |
+| Current | 15%    | 13%    | 13%    | 16%    | 19%    | 11%    | 8%     | 4%     |
 | Future   | 19%    | 15%    | 14%    | 16%    | 17%    | 9%     | 7%     | 4%     |
 
 This table shows that the aged PUMS data shifts overall income slightly lower.
@@ -96,25 +96,34 @@ This table shows that the aged PUMS data shifts overall income slightly lower.
 
 |          | HHSIZE1 | HHSIZE2 | HHSIZE3 | HHSIZE4 |
 |----------|---------|---------|---------|---------|
-| Original | 27%     | 39%     | 15%     | 19%     |
+| Current | 27%     | 39%     | 15%     | 19%     |
 | Future   | 33%     | 42%     | 12%     | 13%     |
 
 This table shows that the aged PUMS data shifts overall smaller homes.
-
-### Households by Workers
-
-|          | HHWORK0 | HHWORK1 | HHWORK2 | HHWORK3 |
-|----------|---------|---------|---------|---------|
-| Original | 37%     | 35%     | 24%     | 3%      |
-| Future   | 47%     | 30%     | 19%     | 3%      |
-
-This table shows that the aged PUMS data shifts to less workers overall with a large shift to zero worker households.   This represents an overall shift to about 40% have the total population having a full time occupation.
 
 ### Households with Children
 
 |          | HHWCHILD | HHWOCHILD |
 |----------|----------|-----------|
-| Original | 29%      | 71%       |
+| Current | 29%      | 71%       |
 | Future   | 20%      | 80%       |
 
 This table shows that the aged PUMS data shifts overall to more households without children.
+
+### Households by Workers
+
+|          | HHWORK0 | HHWORK1 | HHWORK2 | HHWORK3 |
+|----------|---------|---------|---------|---------|
+| Current | 37%     | 35%     | 24%     | 3%      |
+| Future   | 47%     | 30%     | 19%     | 3%      |
+
+This table shows that the aged PUMS data shifts to less workers overall with a large shift to zero worker households.   This represents an overall shift to about 38% have the total population having a full time occupation.
+
+### Total Workers by Occupation
+
+As is noted above overall workers decreases from 41% of the population having a full time job to 38% of the total population.  Overall the distribution of those jobs by occupation type doesn't shift significantly.  
+
+|          | OCCP1 | OCCP2 | OCCP3 | OCCP4 | OCCP5 | OCCP6 |
+|----------|-------|-------|-------|-------|-------|-------|
+| Current | 23%   | 19%   | 12%   | 25%   | 9%    | 12%   |
+| Future  | 22%   | 17%   | 13%   | 24%   | 10%   | 13%   |
