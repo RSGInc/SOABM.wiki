@@ -68,4 +68,6 @@ The adjusted (aged) PUMS data for the model area provides the relationship neede
 
 ### Total Households
 
-As is discussed in the introduction
+As is discussed in the introduction the population total by age is the one "known" input to the future population synthesis.  The total number of households is informed by the population.  It's an outcome of the population input.  After using the PUMS aged weights, the 2045 SOABM average household size was determined to be **2.23** across the three PUMAs covered by SOABM.  This was a decrease from the 2010 model region average household size of 2.45.  For SOABM, 367,340 persons were generated for 2045, with a corresponding **164,400 households**.  This total number of households was then distributed across the MAZs (as informed by land use allocation processes and consolation with local partners).  Then the MAZ totals were used as aged PUMS data was used to proportion the total future households across the various household level demographics at the MAZ and TAZ level.  As is discussed in the following sections.
+
+It should be further noted that the existing year demographic trends by MAZ and TAZ are used as the starting point.  The region wide trends from the aged PUMS analysis is then used (along with the future year total households by MAZ) to just the existing year demographic trends into the future.  The adjustments are made consistently across all zones in the region.
