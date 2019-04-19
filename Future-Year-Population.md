@@ -109,3 +109,12 @@ This table shows that the aged PUMS data shifts overall smaller homes.
 | Future   | 47%     | 30%     | 19%     | 3%      |
 
 This table shows that the aged PUMS data shifts to less workers overall with a large shift to zero worker households.   This represents an overall shift to about 40% have the total population having a full time occupation.
+
+### Households with Children
+
+|          | HHWCHILD | HHWOCHILD |
+|----------|----------|-----------|
+| Original | 29%      | 71%       |
+| Future   | 20%      | 80%       |
+
+This table shows that the aged PUMS data shifts overall to more households without children.
