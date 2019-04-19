@@ -82,3 +82,12 @@ After the aged PUMS data trends were applied the overall housing type by MAZ shi
 | Future   | 64%   | 4%        | 16%   | 16%   |
 
 With a slight shift away from single family to other types, specifically mobile home.
+
+### Households by Income
+
+|          | HHINC1 | HHINC2 | HHINC3 | HHINC4 | HHINC5 | HHINC6 | HHINC7 | HHINC8 |
+|----------|--------|--------|--------|--------|--------|--------|--------|--------|
+| Original | 15%    | 13%    | 13%    | 16%    | 19%    | 11%    | 8%     | 4%     |
+| Future   | 19%    | 15%    | 14%    | 16%    | 17%    | 9%     | 7%     | 4%     |
+
+This tables shows that the aged PUMS data shifts overall income slightly lower.
