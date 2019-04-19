@@ -62,4 +62,10 @@ This step is a simple reading in of the desired future year totals by age catego
 
 This process is identical to the steps for the base year, except now the starting point is the weights that were adjusted for the base year age distributions, as opposed to raw PUMS weights, and the controls are not the future age distributions.  In this SOABM example, it took 30 iterations of the IPF while loop to achieve all 12 age category totals are within 0.01% of the total number of people specified per age category.
 
-## Result
+## Resulting Future Population Outcomes
+
+The adjusted (aged) PUMS data for the model area provides the relationship needed to grow the future population controls in away that is consistent with the demographic area for the region.  The following summarizes how each of the population synthesizer controls for the ABM were impacted by using the aged PUMS weights.
+
+### Total Households
+
+As is discussed in the introduction
