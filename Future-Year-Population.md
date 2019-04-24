@@ -132,6 +132,12 @@ As is noted above overall workers decreases from 41% of the population having a 
 
 As part of the review of the results, the extent to which the PUMS weights were adjusted was also reviewed.  The following figure has a black line depicting the unaltered PUMS weight for each Southern Oregon (PUMAs 901, 902, and 800) PUMS household record used ordered from smallest (left) to largest (right).  The red scatter dots around the black line show how each PUMS household weight was altered by the IPF in order to achieve the 2017 age distribution for the model area.  The blue does represent the further adjustment needed to achieve the 2045 age distribution using the existing PUMS data.  One can see that there is a distinct upper adjustment line in the blue dots.  These are likely older households that get used more often via the weights to achieve the older age distribution.  The larger population (the majority population) is shifted down, but not as much, as the weight adjustment is distributed over a larger record (population) sample.
 
+An important note for both of the following plots - The weights have been normalized so that each set of weights produces the same number of total households (in this case, each set of weights produces 154,898 households).  In actual execution the 2045 weights produce the number of households needed in 2045 (~165,600) and the 2017 weights produce the number of households specified for 2017 (115,275).  But for an apples-to-apples comparison all the weights were normalized the the original household total of the three PUMA region so that all the weights would sum to the same answer, and no overall skewing to a higher or lower total population would be present in the comparisons.
+
 ![](wiki_images/WeightAdjustmentPlot.png)
+
+The second plot below shows how the percent change is established when adjusting the weights to 2017 and is then increased when adjusting the weights to 2045.  The 2017 percent change is clustered around zero with no percent change being greater than 30%.  When pushing the PUMS weights to 2045, the older households are pushed to change by as much as 100%.  The younger households are decreased by up-to ~50% to compensate for the aging.  Fewer households have a change near 0%, as this overall shifting seems relatively evenly distributed across all households (weights).
+
+![](wiki_images/WeightPercentChangePlot.png)
 
 Overall the adjustments to the PUMS weights seem reasonable.
