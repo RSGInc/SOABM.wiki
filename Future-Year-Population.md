@@ -127,3 +127,11 @@ As is noted above overall workers decreases from 41% of the population having a 
 |----------|-------|-------|-------|-------|-------|-------|
 | Current | 23%   | 19%   | 12%   | 25%   | 9%    | 12%   |
 | Future  | 22%   | 17%   | 13%   | 24%   | 10%   | 13%   |
+
+### Review of Weight Adjustments
+
+As part of the review of the results, the extent to which the PUMS weights were adjusted was also reviewed.  The following figure has a black line depicting the unaltered PUMS weight for each Southern Oregon (PUMAs 901, 902, and 800) PUMS household record used ordered from smallest (left) to largest (right).  The red scatter dots around the black line show how each PUMS household weight was altered by the IPF in order to achieve the 2017 age distribution for the model area.  The blue does represent the further adjustment needed to achieve the 2045 age distribution using the existing PUMS data.  One can see that there is a distinct upper adjustment line in the blue dots.  These are likely older households that get used more often via the weights to achieve the older age distribution.  The larger population (the majority population) is shifted down, but not as much, as the weight adjustment is distributed over a larger record (population) sample.
+
+![](wiki_images/WeightAdjustmentPlot.png)
+
+Overall the adjustments to the PUMS weights seem reasonable.
