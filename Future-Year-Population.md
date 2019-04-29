@@ -20,7 +20,7 @@ Each of these steps is now discussed in greater detail.
 
 ### Base Year Controls and Seed Data
 
-The Process beings with reading in base year level controls, including the raw PUMS data.  The PUMS data is then processed (adding ABM specific fields, like the 6 occupation types) in the exact way that it is processed prior to population synthesis, giving access to all the fields used to control the population synthesis.  Part of processing also includes filtering up to just PUMAs for the region.
+The Process begins with reading in base/existing year level controls, including the raw PUMS data.  The PUMS data is then processed (adding ABM specific fields, like the 6 occupation types) in the exact way that it is processed prior to population synthesis, giving access to all the fields used to control the population synthesis.  Part of processing also includes filtering up to just PUMAs for the region.
 
 While not required, the process has some initial review steps and plots for understanding the different characteristics of the older population (greater the 65 years old), and those less than 65 years old.  This review and plotting is done with the original PUMS weights before any adjusting is done, and provides some insight into trends to expect.  Specifically, how the following distributions are different for older (greater than 65) populations:
 
@@ -33,7 +33,7 @@ While not required, the process has some initial review steps and plots for unde
 
 ### Adjust PUMS Weights to Base Year Age Distribution
 
-This maybe considered an optional step.  Overall the process re-weights PUMS data to the future year age distribution.  This process could be applied directly to the original (raw) PUMS weights.  However, the original PUMS weights don't align perfectly with the base year age distribution that has been specified.  This could be due to the fact that PUMAs don't perfectly nest within the model boundary, the model age distribution is established separately from the census data, and/or that there are ranges of uncertainty around any of the ACS data within the PUMS records.  All of those contribute to the slight differences between the age distribution found in the PUMS data from using the original PUMS weights and the age distribution input to the population synthesizer for the base year.  Because of these differences the first step is to apply the IPF process to the shift the PUMS weight to match the base year age distribution before the IPF is used to shift the PUMS weights further to match the future year age distribution.
+This may be considered an optional step.  Overall the process re-weights PUMS data to the future year age distribution.  This process could be applied directly to the original (raw) PUMS weights.  However, the original PUMS weights don't align perfectly with the base year age distribution that has been specified.  This could be due to the fact that PUMAs don't perfectly nest within the model boundary, the model age distribution is established separately from the census data, and/or that there are ranges of uncertainty around any of the ACS data within the PUMS records.  All of those contribute to the slight differences between the age distribution found in the PUMS data from using the original PUMS weights and the age distribution input to the population synthesizer for the base year.  Because of these differences the first step is to apply the IPF process to the shift the PUMS weight to match the base year age distribution before the IPF is used to shift the PUMS weights further to match the future year age distribution.
 
 In either case (for the base year age distribution or the future year age distribution) the steps to IPF (adjust) the PUMS weights are the same:
 
@@ -56,15 +56,15 @@ In either case (for the base year age distribution or the future year age distri
 
 ### Future Year Controls (Age Category Totals)
 
-This step is a simple reading in of the desired future year totals by age category, providing the IPF with the controls needed to re balance the PUMS weights to the future year (aged) populations by age category.
+This step is a simple reading in of the desired future year totals by age category, providing the IPF with the controls needed to re-balance the PUMS weights to the future year (aged) populations by age category.
 
 ### Adjust PUMS Weights to Future Year Age Distribution
 
-This process is identical to the steps for the base year, except now the starting point is the weights that were adjusted for the base year age distributions, as opposed to raw PUMS weights, and the controls are notw the future age distributions.  In this SOABM example, it took 30 iterations for the IPF while loop to achieve all 12 age category totals are within 0.01% of the total number of people specified per age category.
+This process is identical to the steps for the base year, except now the starting point is the weights that were adjusted for the base year age distributions, as opposed to raw PUMS weights, and the controls are now the future age distributions.  In this SOABM example, it took 30 iterations for the IPF while loop to achieve all 12 age category totals are within 0.01% of the total number of people specified per age category.
 
 ## Resulting Future Population Outcomes
 
-The adjusted (aged) PUMS data for the model area provides the relationship needed to grow the future population controls in away that is consistent with the demographic area for the region.  The following summarizes how each of the population synthesizer controls for the ABM were impacted by using the aged PUMS weights.
+The adjusted (aged) PUMS data for the model area provides the relationship needed to grow the future population controls in a way that is consistent with the demographic area for the region.  The following summarizes how each of the population synthesizer controls for the ABM were impacted by using the aged PUMS weights.
 
 ### Total Households
 
@@ -81,7 +81,7 @@ After the aged PUMS data trends were applied the overall housing type by MAZ shi
 | Current | 73%   | 3%        | 14%   | 9%    |
 | Future   | 64%   | 4%        | 16%   | 16%   |
 
-With a slight shift away from single family to other types, specifically mobile home.
+With a shift away from single family to other types, specifically mobile home.
 
 ### Households by Income
 
@@ -121,7 +121,7 @@ This table shows that the aged PUMS data shifts to less workers overall with a l
 
 ### Total Workers by Occupation
 
-As is noted above overall workers decreases from 41% of the population having a full time job to 38% of the total population.  Overall the distribution of those jobs by occupation type doesn't shift significantly.  
+As is noted above overall workers decreases.  The original 2017 controls (and census data) had 41% of the population having a full time job.  After the aging process only 38% of the total population had an occupation.  Overall the distribution of those jobs by occupation type doesn't shift significantly.  
 
 |          | OCCP1 | OCCP2 | OCCP3 | OCCP4 | OCCP5 | OCCP6 |
 |----------|-------|-------|-------|-------|-------|-------|
