@@ -32,8 +32,8 @@ ODOT has several transportation modeling tools, however the one with the most pr
 | Other (AOC) | Vehicle O&M Costs and future per mile costs, like PAYD insurance. PAYD is upto $0.05/mile with full coverage. O&M is $0.048/mile. | $0.05 | $0.06 - $0.10 |  
 | Potential Carbon Tax | Some additional per mile costs related to carbon taxes or pricing are likely by 2050. | NA | ~$0.03 |
 | For comparison to the ABM |  |  |  |
-| AOC Fuel Total | $0.135/mile in the ABM base year<br>For comparison - combining Fuel, tax, and new pricing mechanism assumptions | $0.11 | $0.05 - $0.17 |
-| AOC Maintenance Total | $0.063/mile in the ABM base year<br>For comparison - pulling out just O&M costs at $0.048/mile | $0.05 | $0.05 |
+| AOC Fuel Total | $0.135/mile ( $0.12/mile in $2005) in the ABM base year<br>For comparison - combining Fuel, tax, and new pricing mechanism assumptions | $0.11 | $0.05 - $0.17 |
+| AOC Maintenance Total | $0.063/mile ( $0.056/mile in $2005) in the ABM base year<br>For comparison - pulling out just O&M costs at $0.048/mile | $0.05 | $0.05 |
 
 ### JEMnR Cost Related Assumptions
 
