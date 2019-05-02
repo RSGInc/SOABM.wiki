@@ -12,6 +12,11 @@ The various costs input into the model are summarized in below. All costs are fo
 | Auto operating cost    | [Orramp.properties](https://github.com/RSGInc/SOABM/wiki/Activity-Based-Model#properties-file---scenario-properties) file for reference in the OR-RAMP UECs    | aoc.fuel =13.5 cents/mile   aoc.maintenance =6.3 cents/mile    |
 
 
+Capturing note - to make consistent with GreenSTEP (which seems like a good idea); 
+aoc.fuel = 0.11*1.13 = 12.4 (cents per mile), and
+aoc.maintenance = 0.048*1.13 = 5.6 (cents per mile)
+Total 18, which will be used in SWIM
+
 ## Future Year Cost Assumptions - Inflation Adjustments
 
 For future year scenarios ODOT has attempted to build consistency around future cost assumptions across the several transportation model tools that ODOT operates.  For several reasons it is critical that all cost information be brought to a common year, one of those reasons is that costs amounts assumptions can come from many different sources.  As an example, the cost comparison work below comes from a model who's costs are in 2005 dollars, a factor of 1.13 different than 2010 dollars according to CPI inflation adjustment.  For future years, tolls, taxes, or fuel costs might be provided in those future year amount, say 2030 dollars for example.  2010 to 2030 would be a much larger inflation adjustment factor than 1.13.  Therefore, it is critical to the model operation that all cost information be brought to a common year.  The same way all cost information must be brought to a common unit of currency (in the case of ODOT model, currency is in US dollars). 
