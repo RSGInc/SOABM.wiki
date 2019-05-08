@@ -6,15 +6,19 @@ One foundation element to the future year population is... the population (total
 
 PRC provides those future year populations in various time steps and by age and gender demographics.  Because PRC provides a trusted source for both total population, but also population by age and gender, ODOT is working to use that information to properly "age" model populations into the future.  However, it's not as simple as just providing new age controls to the Population Synthesizer.  All the controls need to be consistent.  As an example, older households generally have fewer jobs, fewer persons, fewer children.  If only the age control is updated, but the total number of children stays the same, the controls are not consistent, and the population synthesizer will do a poor job of matching all the controls provided.  Therefore, the process of aging the population into the future has several steps, which are covered further in the following section.
 
+Similar to the population totals, [10 year forecasts](https://www.qualityinfo.org/projections#1) of Employment by regions within Oregon can be obtained from the Oregon Department of Employment.  Those projections, while not required to be used, provide the best information available for how the region wide job market will grow and change.  Therefore, similar to the population controls, occupation controls at the region level are also prepared and used as controls as the population is aged.
+
+**Need to remember to write another page on how the employment data was used to grow up the total employment for the region and develop region wide controls by employment type and occupation.**
+
 ## Steps To Adjust PUMS Weights to Future Age Distribution
 
 As is introduced above, building a future population should include aging the population.  Aging the population requires work to ensure that all the population synthesis controls are consistent.  Here are the steps that have been applied for the ABM to work to ensure that the controls are consistent and will produce the intended synthetic population output for the future year ABM:
 
   - Base year controls are provided including base year weighted PUMS seed
-  - An iterative proportional fitting (IPF) function is applied to the original PUMS weights to create a starting point where the PUMS seed weights produce the ABM's base year age distribution
+  - An iterative proportional fitting (IPF) function is applied to the original PUMS weights to create a starting point where the PUMS seed weights produce the ABM's base year age and occupation totals
   - New (Future) age distribution is provided
-  - The IPF function is used again, this time to adjust the PUMS weights from the base year age distribution to the future year age distribution
-  - The adjusted PUMS weights now will summarize (total) to the future household age distribution.  The benefit of the re-weighted PUMS records provides the ability to tabulate any demographic summaries (workers, children, income, occupation) for the local areas' residents that have been re-weighted to align with an aged population for the area.  This allows for a method to assess how the aged population could change other demographics and a consistent way to project those other census level demographic controls.
+  - The IPF function is used again, this time to adjust the PUMS weights from the base year age and occupation totals to the future year age and occupation totals
+  - The adjusted PUMS weights now will summarize (total) to the future household age and occupation totals.  The benefit of the re-weighted PUMS records provides the ability to tabulate any demographic summaries (workers, children, income, household size) for the local areas' residents that have been re-weighted to align with an aged population for the area.  This allows for a method to assess how the aged population could change other demographics and a consistent way to project those other census level demographic controls.
 
 Each of these steps is now discussed in greater detail.
 
@@ -33,38 +37,40 @@ While not required, the process has some initial review steps and plots for unde
 
 ### Adjust PUMS Weights to Base Year Age Distribution
 
-This may be considered an optional step.  Overall the process re-weights PUMS data to the future year age distribution.  This process could be applied directly to the original (raw) PUMS weights.  However, the original PUMS weights don't align perfectly with the base year age distribution that has been specified.  This could be due to the fact that PUMAs don't perfectly nest within the model boundary, the model age distribution is established separately from the census data, and/or that there are ranges of uncertainty around any of the ACS data within the PUMS records.  All of those contribute to the slight differences between the age distribution found in the PUMS data from using the original PUMS weights and the age distribution input to the population synthesizer for the base year.  Because of these differences the first step is to apply the IPF process to the shift the PUMS weight to match the base year age distribution before the IPF is used to shift the PUMS weights further to match the future year age distribution.
+This may be considered an optional step.  Overall the process re-weights PUMS data to the future year age distribution.  This process could be applied directly to the original (raw) PUMS weights.  However, the original PUMS weights don't align perfectly with the base year age distribution that has been specified.  This could be due to the fact that PUMAs don't perfectly nest within the model boundary, the model age distribution is established separately from the census data, and/or that there are ranges of uncertainty around any of the ACS data within the PUMS records.  All of those contribute to the slight differences between the age distribution found in the PUMS data from using the original PUMS weights and the age distribution input to the population synthesizer for the base year.  Because of these differences the first step is to apply the IPF process to the shift the PUMS weight to match the base year age and occupation totals before the IPF is used to shift the PUMS weights further to match the future year age and occupation totals.
 
 In either case (for the base year age distribution or the future year age distribution) the steps to IPF (adjust) the PUMS weights are the same:
 
-  1. An Age category field is added to the PUMS records to bin each person record into the [12 age bins](Running-the-Population-Synthesizer#introduction-to-population-synthesis) used in the ABM's population synthesis.
-  2. A table is created where each row is an individual PUMS household ID and the columns are the 12 age categories.  So every household record has a count of how many persons fall in each age bin.
+  1. An Age category field is added to the PUMS records to bin each person record into the [12 age bins](Running-the-Population-Synthesizer#introduction-to-population-synthesis) used in the ABM's population synthesis. (Occupation categories were already added when the PUMS records were processed for use in the Syn Pop).
+  2. A table is created where each row is an individual PUMS household ID and the columns are the 12 age categories and then the 6 occupation bins.  So every household record has a count of how many persons fall in each age and occupation bin.
 
-| HHID  | AGE1 | AGE2 | AGE3 | AGE4 | AGE5 | AGE6 | AGE7 | AGE8 | AGE9 | AGE10 | AGE11 | AGE12 |
-|-------|------|------|------|------|------|------|------|------|------|-------|-------|-------|
-| 20    | 1    | 2    | 0    | 0    | 0    | 0    | 2    | 0    | 0    | 0     | 0     | 0     |
-| 49    | 0    | 3    | 1    | 0    | 0    | 0    | 2    | 0    | 0    | 0     | 0     | 0     |
-| 66    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 1     | 1     | 0     |
-| 78    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 1    | 0     | 0     | 0     |
-| 86    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 1     | 0     | 0     |
-| 98    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 2     | 0     | 0     |
+| HHID  | AGE1 | AGE2 | AGE3 | AGE4 | AGE5 | AGE6 | AGE7 | AGE8 | AGE9 | AGE10 | AGE11 | AGE12 | OCCP1 | OCCP2 | OCCP3 | OCCP4 | OCCP5 | OCCP6 |
+|-------|------|------|------|------|------|------|------|------|------|-------|-------|-------|------|------|------|-------|-------|-------|
+| 20    | 1    | 2    | 0    | 0    | 0    | 0    | 2    | 0    | 0    | 0     | 0     | 0     | 0   | 0    | 0    | 1     | 1     | 0     |
+| 49    | 0    | 3    | 1    | 0    | 0    | 0    | 2    | 0    | 0    | 0     | 0     | 0     |  0   | 1    | 0    | 0     | 0     | 0     |
+| 66    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 1     | 1     | 0     |  0  | 0    | 0    | 0     | 0     | 0     |
+| 78    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 1    | 0     | 0     | 0     | 0   | 0    | 0    | 0     | 0     | 0     |
+| 86    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 1     | 0     | 0     | 1   | 0    | 0    | 0     | 0     | 0     |
+| 98    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 2     | 0     | 0     | 0    | 0    | 0    | 0     | 0     | 0     |
 
   3. The starting household weights are saved out.
   4. The IPF control is set, which is the total number of person records per bin (meaning that the column sums of the table above needs to sum to the control given). 
-  5. A While loop is then run.  In that while loop the change needed for each of the 12 age categories is calculated as a factor.  A given household weight can apply to multiple age categories, the factor for each age category is repeated for every person in the household and then an average is taken.  For household ID 20 in the table above this would mean that the factor for Age1 would be included once, Age2 twice, and Age7 twice.  So the factor applied to HHID 20 would be = (Age1_Factor + Age2_Factor + Age2_Factor + Age7_Factor + Age7_Factor) / 5 persons
-  6. The while loop is iterated until the adjusted weights by household times the persons in each age category summed by age category equals the global control totals by the 12 age categories within a set tolerance, or until a maximum number of iterations is hit. For the base year it takes 25 iterations of this loop to achieve all 12 age category totals are within 0.01% of the total number of people specified per age category.
+  5. A While loop is then run.  In that while loop the change needed for each of the 12 age categories plus 6 occupation categories is calculated as a factor.  A given household weight can apply to multiple age and occupation categories, the factor for each age/occ category is repeated for every person in the household and then an average is taken.  For household ID 20 in the table above this would mean that the factor for Age1 would be included once, Age2 twice, Age7 twice, Occ4 once, and Occ5 once.  So the factor applied to HHID 20 would be = (Age1_Factor + Age2_Factor + Age2_Factor + Age7_Factor + Age7_Factor + Occ4_Factor + Occ5_Factor) / 7 
+  6. The while loop is iterated until the adjusted weights by household times the persons in each age/occ category summed by age and occupation category equals the global control totals by the 12 age and 6 occupation categories within a set tolerance, or until a maximum number of iterations is hit. For the base year it takes 65 iterations of this loop to achieve all 12 age and 6 occupation category totals are within 0.01% of the total number of people specified per age/occ category.
 
 ### Future Year Controls (Age Category Totals)
 
-This step is a simple reading in of the desired future year totals by age category, providing the IPF with the controls needed to re-balance the PUMS weights to the future year (aged) populations by age category.
+This step is a simple reading in of the desired future year totals by age/occ category, providing the IPF with the controls needed to re-balance the PUMS weights to the future year (aged) populations by age/occ category.
 
 ### Adjust PUMS Weights to Future Year Age Distribution
 
-This process is identical to the steps for the base year, except now the starting point is the weights that were adjusted for the base year age distributions, as opposed to raw PUMS weights, and the controls are now the future age distributions.  In this SOABM example, it took 30 iterations for the IPF while loop to achieve all 12 age category totals are within 0.01% of the total number of people specified per age category.
+This process is identical to the steps for the base year, except now the starting point is the weights that were adjusted for the base year age and occupation totals, as opposed to raw PUMS weights, and the controls are now the future age and occupation totals.  In this SOABM example, it took 79 iterations for the IPF while loop to achieve all 12 age and 6 occupation category totals are within 0.01% of the total number of people specified per age/occ category.
 
 ## Resulting Future Population Outcomes
 
 The adjusted (aged) PUMS data for the model area provides the relationship needed to grow the future population controls in a way that is consistent with the demographic area for the region.  The following summarizes how each of the population synthesizer controls for the ABM were impacted by using the aged PUMS weights.
+
+** left off on page updates here**
 
 ### Total Households
 
