@@ -1,0 +1,95 @@
+## Transit Everywhere Scenario
+
+
+### Introduction
+
+Travel Model Improvement Program – Exploratory Modeling and Analysis Tool (TMIP-EMAT) is a tool designed to integrate with any existing transportation models to perform exploratory analysis of a range of possible scenarios. Under the TMIP-EMAT implementation, the transportation model is run for range of inputs and performance metrics of interest are generated. The SO-ABM framework is very flexible in terms of modeling future scenarios. The Oregon DOT has identified one such future scenario as a Transit Everywhere scenario, in which a door-to-door transit service is available throughout the modeling network. A Transit Everywhere switch has been developed for the SO-ABM to run the existing model using the necessary assumptions required to implement the Transit Everywhere scenario. The key assumptions and the model steps under the Transit Everywhere scenario are described in the next section.
+
+
+### The Transit Everywhere Scenario
+
+The key assumption under the transit everywhere scenario is the availability of a door-to-door transit service between any origin and destination MAZ. The traditional transit service is made unavailable under this scenario. The door-to-door transit service mimics a future mobility service but can be modeled as the traditional transit service. The [Introduction to Transit for the ABM](https://github.com/RSGInc/SOABM/wiki/transit-network-coding#introduction-to-transit-for-the-abm) section describes the representation of transit accessibility and level-of-service (LOS) in the SO-ABM. The same framework with appropriate assumptions can be used to model a door-to-door transit everywhere service. The SO-ABM uses TAPs as zone centroid for transit skims. Transit can be accessed from each MAZ centroid via these TAPs. Only MAZs that are reasonably close to the transit line have access to transit via drive or walk. The SO-ABM transit skimming process produces TAP-TAP transit LOS skims. These skims are then used by the transit path building process to find an optimal transit path between each MAZ pair. Given the SO-ABM framework to model the traditional transit service, modeling a Transit Everywhere scenario would require the following assumptions:
+
+* A TAP for each MAZ: to model transit availability across the entire network
+* No drive access: a door-to-door service would not require driving to access the service
+* No transfer: a door-to-door service does not include any stops or transfers
+
+Coding TAPs and transit network to represent a door-to-door service can be a tedious and time-consuming exercise. An easier solution is to skip the SO-ABM skimming procedure altogether and instead create dummy skims based on the assumptions for the Transit Everywhere scenario. Similarly, the transit assignment procedure must also be skipped. The SO-ABM calls a Transit Everywhere skims creation procedure function to generate dummy transit skims and other required files under the Transit Everywhere scenario. 
+
+#### Model Flow
+
+The SO-ABM model flow under the Transit Everywhere scenario is as follows:
+
+0. Set properties and empty outputs folder
+1. Run the input checker tool
+2. Build networks for skimming in VISUM + Python for TAZs, then MAZs
+     * All steps related to transit network creation are skipped under the Transit Everywhere scenario
+3. Create skims using "warm start" speeds in VISUM + Python for TAZs, then MAZs
+     * The traditional transit skimming steps are skipped and the Transit Everywhere skims creation procedure is called under the Transit Everywhere scenario
+4. Run the commercial vehicle model and external model in R
+5. Start a feedback loop up to max iterations
+
+   1. Run OR-RAMP ABM in Java
+   2. Build TAZ trip demand matrices for assignment
+      * The TAP demand matrix creation is skipped under the Transit Everywhere scenario
+   3. Create skims and assignments using congested speeds in VISUM + Python for TAZs
+      * Again, the transit assignment is skipped under the Transit Everywhere scenario
+   4. Check for completion and repeat feedback loop if needed
+
+
+#### Transit Everywhere Skims Creation Procedure
+
+The Transit Everywhere skims creation procedure generates the transit LOS skims and other transit related inputs for the SO-ABM demand module (CT-RAMP). The following input files are created by the skims creation procedure - tap_data.csv, tap2maz_Walk.csv, drive_taz_tap.csv and TAP-TAP OMX skims. These files are generates using the user specified parameters and assumptions for the Transit Everywhere scenario as described below:
+
+* tap_data.csv: The TAP inputs data file is created using a dummy TAP list assuming one TAP for each MAZ.
+
+* tap2maz_Walk.csv: This file is generated based on the user specified global MAZ to TAP access walk time.
+
+* drive_taz_tap.csv: An empty drive access file is created which is interpreted as unavailability of drive access between TAP and TAZ.
+
+* TAP-TAP OMX skims: Dummy OMX skims are created for 5 time-periods (EA, AM, MD, PM and EV) and three sets (local, premium and local + premium). The door-to-door transit service under the Transit Everywhere scenario is modeled as  a Walk-Transit service. Therefore, all the premium and local+premium transit LOS skims are set to zero. Only the following skims are populated for all the periods of the local bus skim set:
+
+     1. IVTT(Bus) - The TAP-TAP local bus in-vehicle time is computed as follows:
+	                IVTT(Bus) = (auto time) * in-vehicle time multiplier
+		Where, auto time is for the TAZ-pair that the corresponding MAZ-pair is in.
+	 2. IVT - The total in-vehicle time is set to the Bus IVT
+	 3. OWT - The origin wait time, or the first wait time is set to the first wait time values specified for each MAZ in the input MAZ data.
+	 4. FAR - The TAP-TAP fare is computed as follows:
+	          Fare = (auto distance) * auto distance fare multiplier, or the flat fare depending on user specification
+		Where, auto distance is for the TAZ-pair that the corresponding MAZ-pair is in.
+	 
+All the parameters used for creating the above described dummy inputs are exposed to the used in the properties file. Only the first wait time is read from the input MAZ data. The next section describes how to configure a Transit Everywhere run.
+
+
+
+### Configuring Transit Everywhere Run
+
+The SO-ABM under the Transit Everywhere scenario is run the same way as the base run as described [here](https://github.com/RSGInc/SOABM/wiki/Getting-started#running-the-model). Configuring the Transit Everywhere run involves setting the following properties in the [OR-RAMP properties file](https://github.com/RSGInc/SOABM/wiki/activity-based-model#or-ramp-properties-file):
+
+#### Properties File - Transit Everywhere Scenario Properties
+
+|  Property   | Data Type  | Example | Purpose |  
+|--------|--------------|-------------|----------------------|
+| Transit.Everywhere.Switch   | String      | true or false  | Switch to enable or disable the Transit Everywhere scenario |
+| Access.Walk.Time      | Double       | 5.0 | Global access walk time (in minutes) from each MAZ to dummy TAP  |
+| IVT.Multiplier      | Double       | 1.25         | Multiplier to convert TAZ-TAZ auto time to TAP-TAP local bus IVT |
+| Distance.Based.Fare.Multiplier   | Double      | 1.1 | Multiplier to convert TAZ-TAZ auto distance to TAP-TAP fare in cents |
+| Flat.Fare.Switch     | Double      | 0.0           | Flat fare switch (0 when fare is distance based else the flat fare)  | 
+| Transit.Everywhere.Bonus.Parameter     | Double      | 10.0           | Total minutes of benefit for transit in the Transit Everywhere scenario  | 
+| MAZ.Variables.To.Factor     | Comma separated Strings      | HPARKCOST,DPARKCOST,MPARKCOST           | MAZ-level variables to be factored  | 
+| MAZ.Factors     | Floats stored as comma separated strings      | 1.0,1.0,1.0           | Factor value for each MAZ variable specified above  | 
+
+The first five properties in the above table are directly related to design and assumptions of the Transit Everywhere scenario. The *Transit.Everywhere.Bonus.Parameter* is applied to tour and trip mode choice UECs as an Alternative Specific Constant across all transit modes and purposes. This feature can be used to model scenario involving attractiveness to transit modes. Similarly, the *MAZ.Factors* can be used to modify MAZ-level variable to model different scenarios.
+
+### Outputs
+
+The SO-ABM produces the same set of outputs under the Transit Everywhere scenario as in the base run. Please refer the [Model Outputs](https://github.com/RSGInc/SOABM/wiki/Model-Outputs) section for detailed description of SO-ABM outputs. Since transit assignment is skipped under the Transit Everywhere scenario, none of the transit assignment related files are generated. The transit assignment based summaries such as the boardings summary are omitted from the HTML dashboard.
+
+
+
+
+
+
+
+
+
