@@ -10,7 +10,7 @@
   * [Editing Land Use Data](editing-land-use-data)
   * [[Running the Population Synthesizer]]
   * [Input Checker](inputChecker)
-  * [Running Transit Everywhere Scenario](transitEverywhere)
+  * [Running Transit Everywhere Scenario](Transit Everywhere Scenario)
   * [[Analyzing Model Outputs]]
   * [Commercial Vehicle Model](CVM)
   * [External Model](external-model)
