@@ -56,7 +56,7 @@ The Transit Everywhere skims creation procedure generates the transit LOS skims 
 	          Fare = (auto distance) * auto distance fare multiplier, or the flat fare depending on user specification
 		Where, auto distance is for the TAZ-pair that the corresponding MAZ-pair is in.
 	 
-All the parameters used for creating the above described dummy inputs are exposed to the used in the properties file. Only the first wait time is read from the input MAZ data. The next section describes how to configure a Transit Everywhere run.
+All the parameters used for creating the above described dummy inputs are exposed to the user in the properties file. Only the first wait time is read from the input MAZ data. The next section describes how to configure a Transit Everywhere run.
 
 
 
