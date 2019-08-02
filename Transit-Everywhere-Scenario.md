@@ -1,12 +1,12 @@
 
-## Introduction
+## Context
 
 Travel Model Improvement Program – Exploratory Modeling and Analysis Tool (TMIP-EMAT) is a tool designed to integrate with any existing transportation models to perform exploratory analysis of a range of possible scenarios. Under the TMIP-EMAT implementation, the transportation model is run for range of inputs and performance metrics of interest are generated. The SO-ABM framework is very flexible in terms of modeling future scenarios. The Oregon DOT has identified one such future scenario as a Transit Everywhere scenario, in which a door-to-door transit service is available throughout the modeling network. A Transit Everywhere switch has been developed for the SO-ABM to run the existing model using the necessary assumptions required to implement the Transit Everywhere scenario. The key assumptions and the model steps under the Transit Everywhere scenario are described in the next section.
 
 
 ## The Transit Everywhere Scenario
 
-The key assumption under the transit everywhere scenario is the availability of a door-to-door transit service between any origin and destination MAZ. The traditional transit service is made unavailable under this scenario. The door-to-door transit service mimics a future mobility service but can be modeled as the traditional transit service. The [Introduction to Transit for the ABM](https://github.com/RSGInc/SOABM/wiki/transit-network-coding#introduction-to-transit-for-the-abm) section describes the representation of transit accessibility and level-of-service (LOS) in the SO-ABM. The same framework with appropriate assumptions can be used to model a door-to-door transit everywhere service. The SO-ABM uses TAPs as zone centroid for transit skims. Transit can be accessed from each MAZ centroid via these TAPs. Only MAZs that are reasonably close to the transit line have access to transit via drive or walk. The SO-ABM transit skimming process produces TAP-TAP transit LOS skims. These skims are then used by the transit path building process to find an optimal transit path between each MAZ pair. Given the SO-ABM framework to model the traditional transit service, modeling a Transit Everywhere scenario would require the following assumptions:
+The key assumption under the transit everywhere scenario is the availability of a door-to-door transit service between any origin and destination MAZ. The traditional transit service is made unavailable under this scenario. The door-to-door transit service can be thought of as a future mobility service but can be modeled of as a public (possibly subsidized) transit service, like a regional implementation of dial-a-ride accessible to the full population. The [Introduction to Transit for the ABM](https://github.com/RSGInc/SOABM/wiki/transit-network-coding#introduction-to-transit-for-the-abm) section describes the representation of transit accessibility and level-of-service (LOS) in the SO-ABM. The same framework with appropriate assumptions can be used to model a door-to-door transit everywhere service. The SO-ABM uses TAPs as zone centroid for transit skims. Transit can be accessed from each MAZ centroid via these TAPs. Only MAZs that are reasonably close to the transit line have access to transit via drive or walk. The SO-ABM transit skimming process produces TAP-TAP transit LOS skims. These skims are then used by the transit path building process to find an optimal transit path between each MAZ pair. Given the SO-ABM framework to model the traditional transit service, modeling a Transit Everywhere scenario requires the following assumptions:
 
 * A TAP for each MAZ: to model transit availability across the entire network
 * No drive access: a door-to-door service would not require driving to access the service
@@ -45,7 +45,7 @@ The Transit Everywhere skims creation procedure generates the transit LOS skims 
 
 * drive_taz_tap.csv: An empty drive access file is created which is interpreted as unavailability of drive access between TAP and TAZ.
 
-* TAP-TAP OMX skims: Dummy OMX skims are created for 5 time-periods (EA, AM, MD, PM and EV) and three sets (local, premium and local + premium). The door-to-door transit service under the Transit Everywhere scenario is modeled as  a Walk-Transit service. Therefore, all the premium and local+premium transit LOS skims are set to zero. Only the following skims are populated for all the periods of the local bus skim set:
+* TAP-TAP OMX skims: Dummy OMX skims are created for 5 time-periods (EA, AM, MD, PM and EV) and three sets (local, premium and local + premium). The door-to-door transit service under the Transit Everywhere scenario is modeled as a Walk-Transit service. Therefore, all the premium and local+premium transit LOS skims are set to zero. Only the following skims are populated for all the periods of the local bus skim set:
 
      1. IVTT(Bus) - The TAP-TAP local bus in-vehicle time is computed as follows:
 	                IVTT(Bus) = (auto time) * in-vehicle time multiplier
@@ -79,9 +79,11 @@ The SO-ABM under the Transit Everywhere scenario is run the same way as the base
 
 The first five properties in the above table are directly related to design and assumptions of the Transit Everywhere scenario. The *Transit.Everywhere.Bonus.Parameter* is applied to tour and trip mode choice UECs as an Alternative Specific Constant across all transit modes and purposes. This feature can be used to model scenario involving attractiveness to transit modes. Similarly, the *MAZ.Factors* can be used to modify MAZ-level variable to model different scenarios.
 
+**Note the Bonus Parameter is used whether "Transit Everywhere" is on or off (true or false).  The default is 0 (no bonus effect.  Positive values mimic people seeing transit trips as less onerous, negative values add more penalties (negative attitudes / experiences) to riding transit.  This parameter can be used to test transit for any scenario whether "Transit Everywhere" is being applied or not.**
+
 ## Outputs
 
-The SO-ABM produces the same set of outputs under the Transit Everywhere scenario as in the base run. Please refer the [Model Outputs](https://github.com/RSGInc/SOABM/wiki/Model-Outputs) section for detailed description of SO-ABM outputs. Since transit assignment is skipped under the Transit Everywhere scenario, none of the transit assignment related files are generated. The transit assignment based summaries such as the boardings summary are omitted from the HTML dashboard.
+The SO-ABM produces the same set of outputs under the Transit Everywhere scenario as in the base run. Please refer the [Model Outputs](https://github.com/RSGInc/SOABM/wiki/Model-Outputs) section for detailed description of SO-ABM outputs. Since transit assignment is skipped under the Transit Everywhere scenario, none of the transit assignment related files are generated. The transit assignment based summaries such as the boardings summary are omitted from the HTML dashboard since ridership by line is not captured with transit everywhere (since there are no specific lines).
 
 
 
