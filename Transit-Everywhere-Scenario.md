@@ -48,13 +48,15 @@ The Transit Everywhere skims creation procedure generates the transit LOS skims 
 * TAP-TAP OMX skims: Dummy OMX skims are created for 5 time-periods (EA, AM, MD, PM and EV) and three sets (local, premium and local + premium). The door-to-door transit service under the Transit Everywhere scenario is modeled as a Walk-Transit service. Therefore, all the premium and local+premium transit LOS skims are set to zero. Only the following skims are populated for all the periods of the local bus skim set:
 
      1. IVTT(Bus) - The TAP-TAP local bus in-vehicle time is computed as follows:
-	                IVTT(Bus) = (auto time) * in-vehicle time multiplier
+	                IVTT(Bus) = (auto time) * in-vehicle time multiplier.
+
 		Where, auto time is for the TAZ-pair that the corresponding MAZ-pair is in.
 	 2. IVT - The total in-vehicle time is set to the Bus IVT
 	 3. OWT - The origin wait time, or the first wait time is set to the first wait time values specified for each MAZ in the input MAZ data.
 	 4. FAR - The TAP-TAP fare is computed as follows:
-	          Fare = (auto distance) * auto distance fare multiplier, or the flat fare depending on user specification
-		Where, auto distance is for the TAZ-pair that the corresponding MAZ-pair is in.
+	          Fare = (auto distance) * auto distance fare multiplier, or the flat fare depending on user specification.
+		
+Where, auto distance is for the TAZ-pair that the corresponding MAZ-pair is in.
 	 
 All the parameters used for creating the above described dummy inputs are exposed to the user in the properties file. Only the first wait time is read from the input MAZ data. The next section describes how to configure a Transit Everywhere run.
 
