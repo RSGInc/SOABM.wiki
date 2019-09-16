@@ -27,4 +27,5 @@
   * [Source of Land-Use Inputs](Model-Development#source-of-land-use-inputs)
   * [Major University Model (Optional)](Major-University-Model-(Optional))
   * [[Building the ABM Java Program]]
+  * [[Debugging SOABM Python Code]]
   * [Person Type Coding Logic](Person-Type-Coding-in-SOABM)
