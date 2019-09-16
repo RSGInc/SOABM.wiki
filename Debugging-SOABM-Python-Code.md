@@ -1,6 +1,6 @@
 The following steps allow you to interactively debug the SOABM Python programs.
 
-  - Install [Anaconda Python](https://www.anaconda.com/distribution/) to get the Spyder IDEE
+  - Install [Anaconda Python](https://www.anaconda.com/distribution/) to get the Spyder IDE
   - Open [Spyder IDE](https://www.spyder-ide.org/), which is included with Anaconda Python
   - Open the main SOABM.py Python script
   - Go to Run + Configuration Per File 
