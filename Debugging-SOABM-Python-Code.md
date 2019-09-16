@@ -6,9 +6,10 @@ The following steps allow you to interactively debug the SOABM Python programs.
     - Open the SOABM.py Python script for your scenario.
     - Go to Run + Configuration Per File menu option:
       - Set the working directory to the template folder (i.e. the same place as RunModel.bat).
-      - Set a command line option for the SOABM runmode to debug, such as *taz_initial*.
+      - Set a command line option for the SOABM runmode to debug, such as *taz_initial*. 
+**Not clear if the instructions are saying to type "taz_inital" in the field for "command line options".  It would help to have a little more hand holding, like - check the "command line options" setting and provide the section of the code that you are planning to debug.  I'm not sure if that's what is being suggested, which is why I am hoping this can be made a little clearer.**
   - Debugger
-    - Set a breakpoint for when you debug the program.  Select a line in the source code to pause execution via Debug + Set/clear breakpoint.  The print line in the startVisum() method is a good starting point.
+    - Set a breakpoint for when you debug the program.  Select a line in the source code to pause execution via Debug + Set/clear breakpoint (or F12).  The print line in the startVisum() method is a good starting point.
     - Click Debug + Debug to start the program.
     - Click Debug + Continue to continue to your breakpoint.  The debugger should highlight the line with the breakpoint and print some info to the console.
     - Click Debug + Step return to execute the next line, which is to load the version file.
