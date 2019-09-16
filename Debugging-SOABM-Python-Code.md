@@ -1,9 +1,9 @@
 The following steps allow you to interactively debug the SOABM Python programs.
 
   - Setup
-    - Install [Anaconda Python](https://www.anaconda.com/distribution/) to get the [Spyder IDE](https://www.spyder-ide.org/).
+    - Install [Anaconda Python](https://www.anaconda.com/distribution/) to get the [Spyder IDE](https://www.spyder-ide.org/).  Make sure to install a Python 2.7 environment since SOABM uses Python 2.
     - Open Spyder.
-    - Set Spyder to use the appropriate Python install via Tools + Preferences + Python interpreter
+    - If needed, you can chance the Spyder Python interpreter to use via Tools + Preferences + Python interpreter.
     - Open the SOABM.py Python script for your scenario.
     - Go to Run + Configuration Per File menu option:
       - Set the working directory to the template folder (i.e. the same place as RunModel.bat).
