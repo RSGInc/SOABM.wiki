@@ -3,19 +3,19 @@ The following steps allow you to interactively debug the SOABM Python program wi
   - Setup
     - Install [Visual Studio Community Edition](https://visualstudio.microsoft.com/vs/features/python/).  Make sure to install the Python development version/package.
     - Open Visual Studio.
-    - Go to File + New Project + and select Python + New Application.  Go ahead and create the project in the default location.  
+    - Go to File + New Project + and select Python + New Application.  Save the project in a location for later use.  
     - Go to View + Solution Explorer, then right click on Python Environments and select View all Python environments
-    - Scroll to the bottom of the list of configured environments and click "+ Custom..."
-    - Name the environment, PythonSOABM, and specify the path to the dependencies Python27 install.  Do this basically three times - the root Python install folder, the path to python.exe, and the path to pythonw.exe
-    - Go to View + Solution Explorer, then right click on Python Environments and select Add/remove Python environments and select PythonSOABM
+    - Scroll to the bottom of the list of configured environments and click "+ Custom..." to create an environment for the SOABM dependencies setup.
+    - Name the environment PythonSOABM and specify the path to the dependencies Python27 install.  Specify this environment basically three times, first for the root Python install folder, second for path to python.exe, and third for the path to pythonw.exe.
+    - Go to View + Solution Explorer, then right click on Python Environments and select Add/remove Python environments and select PythonSOABM to set this as the environment for this project.
   - Project Debugging Setup
-    - Right click on the Python application in the Solutions Explorer and select Add and then Existing Item.  Browse to and select SOABM.py script in order to add it to the project.
-    - Once added to the project, right click and select Set as Startup File
+    - Right click on the Python application in the Solutions Explorer and select Add and then Existing Item.  Browse to and select the SOABM.py script in order to add it to the project.
+    - Once added to the project, right click and select Set as Startup File.
     - Go to Project + Properties:
       - Under General, set the working directory to the template folder (i.e. the same place as RunModel.bat).
       - Under Debug, add a script arguments for the SOABM runmode to debug.  For example, type *taz_initial* in this setting in order to debug this step of the SOABM Python program.
   - Debugger
-    - Set a breakpoint for when you debug the program.  Select a line in the source code and click on the left grey area to set a red breakpoint.  The print line in the startVisum() method is a good starting point.
+    - Set a breakpoint for when you debug the program.  Select a line in the source code and click on the grey area just left of the script to set a red breakpoint.  The print line in the startVisum() method is a good starting point.
     - Go to Debug + Start Debugging to start the program.  The debugger should highlight the line with the breakpoint and print some info to the console.
     - Go to Debug + Step Over to execute the next line, which is to load the version file.
     - Next explore variables with the Locals Window or execute Python commands via Tools + Python + Python Debug Interactive console.
