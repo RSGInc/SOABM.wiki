@@ -1,4 +1,4 @@
-This page describes two ways to interactively debug the SOABM Python code.  The first uses Visual Studio Community Edition and the second uses Anaconda Python's Spyder IDE.  
+This page describes multiple ways to interactively debug the SOABM Python code.  The first uses Visual Studio Community Edition and the second uses Anaconda Python's Spyder IDE.  
 
 ## Visual Studio Community edition.
   - Setup
