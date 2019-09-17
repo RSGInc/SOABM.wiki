@@ -17,7 +17,7 @@ Therefore, the PRC population totals by jurisdiction include both the general po
 
 Here is the quick overview work flow for developing the ABM's synthetic population:
 
-  1. Develop the Population controls by jurisdiction by gender by age and PUMA.
+  1. Develop the Population controls (from PRC) by jurisdiction by gender by age and PUMA.
   2. Generate the Group Quarters Population
   3. Create a new set of General Population controls where GQ totals have been removed
   4. Run the General Population process
