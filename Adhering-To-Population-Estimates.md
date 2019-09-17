@@ -20,11 +20,47 @@ Here is the quick overview work flow for developing the ABM's synthetic populati
   1. Develop the Population controls (from PRC) by jurisdiction by gender by age and PUMA.
   2. Generate the Group Quarters Population
   3. Create a new set of General Population controls where GQ totals have been removed
-  4. Run the General Population process
+  4. Generate the General Population process
   5. Verify that the population controls were met within a set tolerance (currently ODOT has specified that the GP output must be within 5% of the population totals by jurisdiction)
-  6. Run the visitor Population based on General Population inputs (can be done out of order)
+  6. Generate the Visitor Population based on General Population inputs (can be done out of order)
   7. Combine GQ, GP, and visitor populations for the complete input to the ABM.
  
-Each of these steps is described in greater detail below
+Each of these steps is described in greater detail below.
 
 ### Develop Population Controls
+
+OAR 660 only specifies that published population forecasts by jurisdiction need to be used.  However, the PopulationSim tool is designed to take a variety of control information, and PRC provides county level projections of population by age and gender, two important aspects to creating a realistic synthetic population for the region.  Therefore the guidance captured here, is that population by jurisdiction, age, and gender should be used in developing the controls related to population.  This is done at two levels of geography.  At the UGB level, PRC provides UGB specific population numbers by 5-year intervals (which can be interpolated as needed).  These are the controls which are required to be met.  In testing with PopulationSim, ODOT determined that it was not very effective to simply ask for a number of people, the tool reacted better to specific types of people (fields in the dataset, besides just the count of records).  So gender information (male / female splits available at a county level) were applied to split the total population by UGB into Male and Female population by UGB, resulting in a UGB level control similar to the example below.
+
+| UGB_NAME      | UGB | MALE  | FEMALE |
+|---------------|-----|-------|--------|
+| Ashland       | 1   | 11478 | 12139  |
+| Central Point | 2   | 13876 | 14677  |
+| Eagle Point   | 3   | 7083  | 7492   |
+| Gold Hill     | 4   | 677   | 715    |
+| Jacksonville  | 5   | 2095  | 2216   |
+| Medford       | 6   | 53921 | 57029  |
+| Phoenix       | 7   | 2946  | 3117   |
+| Rogue River   | 8   | 1711  | 1810   |
+| Talent        | 10  | 4156  | 4395   |
+| Jackson Co    | 11  | 29258 | 30944  |
+| Grants Pass   | 12  | 26390 | 27438  |
+| Josephine Co  | 13  | 14540 | 15118  |
+
+
+### Generate Group Quarters Population
+
+
+### Create Revised Population Controls
+
+
+### Generate the General Population
+
+
+### Verify Population Controls have been Met
+
+
+### Generate the Visitor Population
+
+
+### Combine GQ, GP, and Visitor Populations
+
