@@ -5,7 +5,7 @@ This page describes multiple ways to interactively debug the SOABM Python code.
     - Install [Visual Studio Community Edition](https://visualstudio.microsoft.com/vs/features/python/).  Make sure to install the Python development version/package.
     - Open Visual Studio.
     - Go to File + New Project + and select Python + New Application.  Save the project in a location for later use.  
-    - Go to View + Solution Explorer, then right click on Python Environments and select View all Python environments
+    - Go to View + Solution Explorer, then right click on Python Environments and select View all Python environments.
     - Scroll to the bottom of the list of configured environments and click "+ Custom..." to create an environment for the SOABM dependencies setup.
     - Name the environment PythonSOABM and specify the path to the dependencies Python27 install.  Specify this environment basically three times, first for the root Python install folder, second for path to python.exe, and third for the path to pythonw.exe.
     - Go to View + Solution Explorer, then right click on Python Environments and select Add/remove Python environments and select PythonSOABM to set this as the environment for this project.
