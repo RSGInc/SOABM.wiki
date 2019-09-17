@@ -56,6 +56,8 @@ The discussion on this page focuses primarily on the process for the general pop
 
 The visitor population is generated with a different approach and logic than the general population and group quarters.  Again, the visitor population final tables (fields) are the same.  This different methodology for the visitor population is described [here](Visitor-Population).
 
+Most of the inputs can be user specified.  However in Oregon, Population Totals by jurisdiction are established by the [Population Resource Center](https://www.pdx.edu/prc/home) at Portland State University.  The synthetic population development for the ABM needs to follow a series of steps in order to ensure that these set population values are achieved to the extent possible.  The steps to follow to create a synthetic population consistent with statewide estimates is found [here]().
+
 ### Update the Synthetic Population
 
 For given ABM scenarios that involve changes to households and/or the population, one or all of the various populations may need to be regenerated.  A specific example of this is for future year scenarios.  For the work described in this wiki, the future year population assumes an aged population (a population that is on average older than current conditions).  There are specific steps that were taken to attempt to correctly adjust all the demographics that go along with an again population.  The steps that were take for the future year population are described [here](Future-Year-Population).
