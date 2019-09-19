@@ -159,7 +159,176 @@ write.csv(ugb,"Ugb_HHsize_Analysis.csv")
 
 ### Generate the Visitor Population
 
-There is a detailed process to create the [visitor population](Visitor-Population).  
+There is a detailed process to create the [visitor population](Visitor-Population).  That process likely builds off of the number of households by MAZ.  If it does (check the documentation above to be sure), and the number of general population households was altered in the previous step, then the visitor population would need to be re-run here using the new household information from the general population.  If either the visitor population isn't impacted by total households at the MAZ level, or MAZ level households have not been impacted, than the creation of the visitor population can be completed at a previous step.  And assuming that it has been created, the modeler can move onto the final step.
 
 ### Combine GQ, GP, and Visitor Populations
 
+As a final step, the Group Quarters, General Population, and Visitor Populations need to be added into a single table to input into the ABM.  The following script is an example of what that combining process might look like, along with post-processing steps that might be needed to get the population synthetic output to align with the synthetic population [fields and definitions that the ABM assumes](Running-the-Population-Synthesizer#household-file-format)
+
+```r
+# A script to combine the GQ population with the General Population to create
+# a complete Syn Pop input for the ABM.
+
+# set general population directory
+gpDir <- "Populationsim_SOABM_GP_UGB/output"
+
+# set group quarters directory
+gqDir <- "PopSim_GQ_SOABM_2017/output"
+
+# set combined output directory
+outDir <- "Populationsim_SOABM_2045_Complete"
+
+# set visitor directory
+visDir <- "VistorModel"
+
+####################
+# Household table
+####################
+
+# read in household tables
+hh <- read.csv(paste0(gpDir,"/synthetic_households.csv"),as.is=T)
+hhgq <- read.csv(paste0(gqDir,"/synthetic_households.csv"),as.is=T)
+
+# add required fields
+if(is.null(hhgq$WGTP)) hhgq$WGTP <- hhgq$GQWGTP 
+hhgq$TAZ <- as.integer(as.numeric(substring(hhgq$MAZ,1,nchar(hhgq$MAZ)-2)))
+
+hh$GQFLAG <- 0
+hh$GQTYPE<- 0
+
+# define required fields
+hhCols <-        c("PUMA","taz","maz", "WGTP","serialno","gqflag","gqtype","htype","nwrkrs_esr","hhincadj","hhchild","np","hincp","ten","bld","adjinc","veh","hht","type","npf","hupac","hhid")
+names(hhCols) <- c("PUMA","TAZ","MAZ", "WGTP","SERIALNO","GQFLAG","GQTYPE","HTYPE","NWESR",     "HHINCADJ","hhchild","NP","HINCP","TEN","BLD","ADJINC","VEH","HHT","TYPE","NPF","HUPAC","hhid")
+
+# update hhid field
+rownames(hh) <- hh$household_id
+rownames(hhgq) <- hhgq$household_id
+hh$hhid <- 1:nrow(hh)
+hhgq$hhid <- (1:nrow(hhgq))+nrow(hh)
+
+
+###########################
+# Persons table
+###########################
+
+# read in persons tables
+per <- read.csv(paste0(gpDir,"/synthetic_persons.csv"),as.is=T)
+pergq <- read.csv(paste0(gqDir,"/synthetic_persons.csv"),as.is=T)
+
+# add required fields
+if(is.null(pergq$WGTP)) pergq$wgtp <- pergq$gqwgtp
+pergq$TAZ <- as.integer(as.numeric(substring(pergq$MAZ,1,nchar(pergq$MAZ)-2)))
+if(is.null(pergq$GQTYPE)) pergq$GQTYPE <- hhgq[as.character(pergq$household_id),"GQTYPE"]
+pergq$majoruni <-0
+pergq$hhid <-  pergq$hhid <- hhgq[as.character(pergq$household_id),"hhid"]
+
+# convert SCHG to ABM specified definitions:
+# https://github.com/RSGInc/SOABM/wiki/Running-the-Population-Synthesizer#person-file-format
+schg <- c(-8,1,2,rep(3,4),rep(4,4),rep(5,4),6,7)
+names(schg) <- c(-8, 1:16)
+pergq$SCHG <- schg[as.character(pergq$SCHG)]
+
+per$GQFLAG <- 0
+per$GQTYPE<- 0
+per$majoruni <-0
+per$hhid <-  per$hhid <- hh[as.character(per$household_id),"hhid"]
+
+# define required fields
+perCols <-        c("PUMA","taz","maz", "WGTP","serialno","sporder","employed","soc","occp","gqflag","gqtype","agep","sex","wkhp","esr","schg","wkw","mil","schl","majoruni","hhid")
+names(perCols) <- c("PUMA","TAZ","MAZ", "wgtp","SERIALNO","per_num","employed","soc","OCCP","GQFLAG","GQTYPE","AGEP","SEX","WKHP","ESR","SCHG","WKW","MIL","SCHL","majoruni","hhid")
+
+######################################
+# combine Person and Household tables
+######################################
+
+# combine general popualtion and group quarter households
+hh <- rbind(hh[,names(hhCols)],hhgq[,names(hhCols)])
+names(hh) <- hhCols
+
+# combine general popualtion and group quarter persons
+per <- rbind(per[,names(perCols)],pergq[,names(perCols)])
+names(per) <- perCols
+
+# order person table
+per <- per[order(per$hhid,per$sporder),]
+
+# clean up NA fields
+hh$hincp[is.na(hh$hincp)] <- -8
+hh$ten[is.na(hh$ten)] <- -8
+hh$bld[is.na(hh$bld)] <- -8
+hh$veh[is.na(hh$veh)] <- -8
+hh$hht[is.na(hh$hht)] <- -8
+hh$npf[is.na(hh$npf)] <- -8
+hh$hupac[is.na(hh$hupac)] <- -8
+
+per$wkhp[is.na(per$wkhp)] <- -8
+per$esr[is.na(per$esr)] <- -8
+per$schg[is.na(per$schg)] <- -8
+per$wkw[is.na(per$wkw)] <- -8
+per$mil[is.na(per$mil)] <- -8
+per$schl[is.na(per$schl)] <- -8
+
+# Add a visitor zero tag
+hh$visitor_flag <- 0
+per$visitor_flag <- 0
+
+# write.out hh and person table
+write.csv(hh,paste0(outDir,"/households_residents.csv"), row.names=F)
+write.csv(per,paste0(outDir,"/persons_sorted_uni_residents.csv"),row.names=F)
+
+                           
+###########################################
+# Add in Visitors, renumber and writeout
+###########################################
+
+# read in household tables
+hhVis <- read.csv(paste0(visDir,"/traveler_households.csv"),as.is=T)
+rownames(hhVis) <- hhVis$hhid
+
+# read in persons tables
+perVis <- read.csv(paste0(visDir,"/traveler_persons.csv"),as.is=T)
+
+# Add a visitor zero tag
+hhVis$visitor_flag <- 1
+perVis$visitor_flag <- 1
+
+# update hhid field to start at the end (bottom) of the GP+GQ household table
+hhVis$hhid <- (1:nrow(hhVis))+nrow(hh)
+
+# move revised household number over
+perVis$hhid <-  hhVis[as.character(perVis$hhid),"hhid"]
+
+# update schg field
+perVis$schg <- schg[as.character(perVis$schg)]
+rm(schg)
+
+# combine general popualtion and group quarter households with visitors or traveler households
+hh <- rbind(hh,hhVis[,names(hh)])
+
+# combine general popualtion and group quarter persons with visitors or traveler persons
+per <- rbind(per,perVis[,names(per)])
+
+# order person table
+per <- per[order(per$hhid,per$sporder),]
+
+# adding auto opperating cost varriables to the household table 6-11-19 AB
+hh$fuelcost <- 12.4 # in 2010 cents per mile
+hh$maintaincost <- 5.6 # in 2010 cents per mile
+
+# convert SCHL to ABM specified definitions:
+# https://github.com/RSGInc/SOABM/wiki/Running-the-Population-Synthesizer#person-file-format
+schl <- c(-8,1,rep(2,6),rep(3,2),rep(4,2),5:8,rep(9,2),10:16)
+names(schl) <- c(-8, 1:24)
+per$schl <- schl[as.character(per$schl)]
+rm(schl)
+
+# Trim TAZ field string if needed (for UGB crosswalk issues) 7-23-19 AB
+flag <- nchar(hh$taz)
+if(any(flag>4)) hh[flag>4,"taz"] <- substring(hh[flag>4,"taz"],1,flag[flag>4]-2)
+rm(flag)
+
+# write.out hh and person table
+write.csv(hh,paste0(outDir,"/households.csv"), row.names=F)
+write.csv(per,paste0(outDir,"/persons_sorted_uni.csv"),row.names=F)
+
+```
