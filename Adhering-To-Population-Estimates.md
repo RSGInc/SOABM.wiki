@@ -29,7 +29,7 @@ Each of these steps is described in greater detail below.
 
 ### Develop Population Controls
 
-There are several controls related to population that are used in generating the synthetic population for the ABM.  However, OAR 660 only specifies that published population forecasts by jurisdiction need to be used.  Since the PopulationSim tool is designed to take a variety of control information, and PRC provides county level projections of population by age and gender, two important aspects to creating a realistic synthetic population for the region.  Therefore the guidance captured here, is that population by jurisdiction, age, and gender should be used in developing the controls related to population.  This is done at two levels of geography.  At the UGB level, PRC provides UGB specific population numbers by 5-year intervals (which can be interpolated as needed).  These are the controls which are required to be met.  In testing with PopulationSim, ODOT determined that it was not very effective to simply ask for a number of people, the tool reacted better to specific types of people (fields in the dataset, besides just the count of records).  So gender information (male / female splits available at a county level) were applied to split the total population by UGB into Male and Female population by UGB, resulting in a UGB level control similar to the example below.
+There are several controls related to population that are used in generating the synthetic population for the ABM.  However, OAR 660 only specifies that published population forecasts by jurisdiction need to be used.  Since the PopulationSim tool is designed to take a variety of control information, and PRC provides county level projections of population by age and gender, which are two important aspects to creating a realistic synthetic population for the region.  Therefore the guidance captured here, is that population by jurisdiction, age, and gender should be used in developing the controls related to population.  This is done at two levels of geography.  At the UGB level, PRC provides UGB specific population numbers by 5-year intervals (which can be interpolated as needed).  These are the controls which are required to be met.  In testing with PopulationSim, ODOT determined that it was not very effective to simply control on the number of people alone; the tool reacts better to specific types of people (fields in the dataset, besides just the count of records).  So gender information (male / female splits available at a county level) were applied to split the total population by UGB into Male and Female population by UGB, resulting in a UGB level control similar to the example below.
 
 | UGB_NAME      | UGB | MALE  | FEMALE |
 |---------------|-----|-------|--------|
@@ -46,6 +46,13 @@ There are several controls related to population that are used in generating the
 | Grants Pass   | 12  | 26390 | 27438  |
 | Josephine Co  | 13  | 14540 | 15118  |
 
+At the county level PRC also provides population by age by forecast year.  This information is used to tabulate persons by PUMA by Age group as another population control.  These two population controls (at the PUMA and UGB) level make up the population controls provided to the PopulationSim tool for the ABM.
+
+| PUMA | AGE1 | AGE2  | AGE3 | AGE4 | AGE5  | AGE6  | AGE7  | AGE8  | AGE9  | AGE10 | AGE11 | AGE12 |
+|------|------|-------|------|------|-------|-------|-------|-------|-------|-------|-------|-------|
+| 800  | 4515 | 5898  | 2609 | 1699 | 4993  | 7133  | 8137  | 10721 | 12702 | 11257 | 8640  | 5181  |
+| 901  | 8239 | 10383 | 4573 | 3051 | 10074 | 14268 | 14875 | 18328 | 19268 | 16385 | 12328 | 7731  |
+| 902  | 7219 | 9097  | 4006 | 2674 | 8826  | 12502 | 13033 | 16059 | 16883 | 14357 | 10802 | 6774  |
 
 ### Generate Group Quarters Population
 
