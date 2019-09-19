@@ -56,9 +56,44 @@ At the county level PRC also provides population by age by forecast year.  This 
 
 ### Generate Group Quarters Population
 
+The population controls above are provided by PRC as a total permanent population including both group quarters (non-institutionalize) and the general population.  The controls do not apply to either GQ or GP individually, and it is very difficult accounting exercise and not advised to run GQ and GP together.  Therefore, the next step after generating the controls is to generate the group quarters synthetic population record.  Which is basically just a listing of persons by MAZ for the region.  Given the limited number of controls, these population estimates are achieved nearly perfectly, the output is then used to inform the next step of revising the population controls for the general population PopulationSim run.
 
 ### Create Revised Population Controls
 
+With a solution from the Group Quarters run, the exact number of GQ persons by UGB and gender, along with PUMA and age can be easily tabulated.  This tabulation can then be subtracted from the overall population controls developed from PRC to create new control totals for just the general population.  See example r script below. 
+
+```r
+# script to tabulate GQ output and subract it from total population controls for the GP run
+
+# read GQ output
+gqPer <- read.csv("PopSim_GQ_SOABM_2017/output/synthetic_persons.csv",as.is=T)
+
+# read CW (to UGB)
+cw <- read.csv("geo_cross_walk.csv",row.names=1,as.is=T)
+
+# add UGB to gq
+gqPer$UGB <- cw[as.character(gqPer$MAZ),"UGB_NAME"]
+
+# tabulate ugb totals
+ugbGQ <- table(gqPer$UGB, c("MALE","FEMALE")[gqPer$SEX])
+
+# tabulate puma totals
+pumaGQ <- table(gqPer$PUMA,cut(gqPer$AGEP,breaks=c(-1,5,12,15,17,24,34,44,54,64,74,84,99999),labels=paste0("AGE",1:12)))
+
+# read in the Full Controls
+ugb <- read.csv("ugbData.csv",as.is=T)
+puma <- read.csv("metaData.csv",as.is=T)
+
+# write out updated controls for just the general population (minus the GQ)
+ugbOut <- ugb
+ugbOut[ugb$UGB_NAME %in% rownames(ugbGQ),c("MALE","FEMALE")] <- ugb[ugb$UGB_NAME %in% rownames(ugbGQ),c("MALE","FEMALE")] - ugbGQ[ugb[ugb$UGB_NAME %in% rownames(ugbGQ),"UGB_NAME"],c("MALE","FEMALE")]
+write.csv(ugbOut, "Populationsim_SOABM_GP_UGB/data/ugbData.csv",row.names=F) 
+
+pumaOut <- puma
+rownames(pumaOut) <- puma$PUMA
+pumaOut[rownames(pumaGQ), colnames(pumaGQ)] <- pumaOut[rownames(pumaGQ), colnames(pumaGQ)] - pumaGQ
+write.csv(pumaOut, "Populationsim_SOABM_GP_UGB/data/metaData.csv",row.names=F) 
+```
 
 ### Generate the General Population
 
