@@ -29,7 +29,7 @@ The [RunInputChecker.bat DOS batch file](https://github.com/RSGInc/SOABM/blob/ma
 
 ### Process Overview
 
-A full inputChecker run includes following steps:
+An inputChecker run includes the following steps:
 
 #### 1. Read Inputs:
 The inputChecker first reads all the inputs specified in the list of inputs. The master SOABM version file (SOABM.ver) is loaded to export objects specified  in the inputs list. The network attributes of the specified Visum objects are exported in CSV format in the inputChecker/inputs directory. A copy of the CSV inputs are also stored in the inputChecker/inputs directory. Once all the inputs have been copied to the inputChecker/inputs directory, all the inputs are loaded as Pandas data-frames. Columns are renamed as per user specification and ID columns are generated if not specified.
