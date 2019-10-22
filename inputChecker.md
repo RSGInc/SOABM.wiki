@@ -5,7 +5,7 @@
 
 An ABM's performance is highly correlated to the quality and accuracy of its inputs. A problem in an input can affect the accuracy of the ABM outputs or can result in a run time or logical error during the model run. ABMs have a very complex design and uses various software (Visum, Python, Java, R, etc.) for different sub-modules. As a result, debugging an input related error can be a time-consuming and cumbersome process. Therefore, data must be prepared with utmost care to resolve most issues before starting the model run. However, even with the best of QA/QC efforts, it is not always possible to keep the input data 100% error-free. Specifically, with frequent input updates to run future year scenarios, sensitivity testing and software updates, the task of performing QA/QC checks on inputs becomes even more difficult. In this context, a process to automate the QA/QC checks on model inputs is highly desirable. The Input Checker Tool was developed with this goal in mind. The following sections give details of the setup and application of this tool.
 
-### Input Checker Setup
+### Input Checker Implementation
 
 The Input Checker Tool (inputChecker) was implemented in Python and makes heavy use of the [pandas](http://pandas.pydata.org) and [numpy](http://www.numpy.org) packages. The main inputs to inputChecker are a list of inputs, all inputs in CSV format and a list of QA/QC checks to be performed on these inputs. The inputs and checks list are also in CSV format. Some ABM inputs may not be available in CSV format. Specifically, network related inputs are usually embedded within a transportation modeling software database. For the Visum-based SOABM, the Visum master version file, `SOABM.ver`, contains the multiple zone systems, all zonal attributes, the highway network, and the transit network. The `export_csv` module of inputChecker exports network inputs from the modeling software database in CSV format. For SOABM, the `export_csv` module exports the network inputs from the `SOABM.ver` file in CSV format.
 
@@ -23,7 +23,11 @@ The elements of the inputChecker setup are described in the table below:
 | scripts directory      | Contains the main inputChecker Python script |
 | RunInputChecker.bat    | The main batch file to run the inputChecker |
 
-The [RunInputChecker.bat DOS batch file](https://github.com/RSGInc/SOABM/blob/master/template/inputChecker/RunInputChecker.bat) is called by the [RunModel.bat DOS batch file](https://github.com/RSGInc/SOABM/blob/master/template/RunModel.bat) to run the inputChecker at the beginning of each SOABM run. The user can also launch the inputChecker independently by simply double-clicking the [RunInputChecker.bat DOS batch file](https://github.com/RSGInc/SOABM/blob/master/template/inputChecker/RunInputChecker.bat). However, the inputChecker working directory must be inside the SOABM working directory. A full inputChecker run includes following steps:
+The [RunInputChecker.bat DOS batch file](https://github.com/RSGInc/SOABM/blob/master/template/inputChecker/RunInputChecker.bat) is called by the [RunModel.bat DOS batch file](https://github.com/RSGInc/SOABM/blob/master/template/RunModel.bat) to run the inputChecker at the beginning of each SOABM run. The user can also launch the inputChecker independently by simply double-clicking the [RunInputChecker.bat DOS batch file](https://github.com/RSGInc/SOABM/blob/master/template/inputChecker/RunInputChecker.bat). However, the inputChecker working directory must be inside the SOABM working directory. 
+
+### Input Checker Implementation
+
+A full inputChecker run includes following steps:
 
 #### 1. Read Inputs:
 The inputChecker first reads all the inputs specified in the list of inputs. The master SOABM version file (SOABM.ver) is loaded to export objects specified  in the inputs list. The network attributes of the specified Visum objects are exported in CSV format in the inputChecker/inputs directory. A copy of the CSV inputs are also stored in the inputChecker/inputs directory. Once all the inputs have been copied to the inputChecker/inputs directory, all the inputs are loaded as Pandas data-frames. Columns are renamed as per user specification and ID columns are generated if not specified.
