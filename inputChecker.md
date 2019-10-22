@@ -11,8 +11,6 @@ The Input Checker Tool (inputChecker) was implemented in Python and makes heavy 
 
 All inputs CSVs are read as pandas data tables. The input checks are specified as Pandas expressions. The inputChecker solves these pandas expressions that operate on the input pandas data tables. The inputChecker goes through the list of all input checks and generates a LOG file summarizing the results of all input checks. Below is the directory structure of the Input Checker Tool:
 
-The primary input to SOABM is the SOABM.ver Visum master version file. This file contains the multiple zone systems, all zonal attributes, the highway network, and the transit network. The inputs in the inputChecker can be specified as a CSV file or a Visum object inside the SOABM.ver file.
-
 ![](wiki_images/InputCheckerDirectoryStructure.jpg)
 
 The elements of the inputChecker setup are described in the table below:
