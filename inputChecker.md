@@ -9,7 +9,9 @@ An ABM's performance is highly correlated to the quality and accuracy of its inp
 
 The Input Checker Tool (inputChecker) was implemented in Python and makes heavy use of the [pandas](http://pandas.pydata.org) and [numpy](http://www.numpy.org) packages. The main inputs to inputChecker are a list of inputs, all inputs in CSV format and a list of QA/QC checks to be performed on these inputs. The inputs and checks list are also in CSV format. Some ABM inputs may not be available in CSV format. Specifically, network related inputs are usually embedded within a transportation modeling software database. For the Visum-based SOABM, the Visum master version file, `SOABM.ver`, contains the multiple zone systems, all zonal attributes, the highway network, and the transit network. The `export_csv` module of inputChecker exports network inputs from the modeling software database in CSV format. For SOABM, the `export_csv` module exports the network inputs from the `SOABM.ver` file in CSV format.
 
-All inputs CSVs are read as pandas data tables. The input checks are specified as Pandas expressions. The inputChecker solves these pandas expressions that operate on the input pandas data tables. The inputChecker goes through the list of all input checks and generates a LOG file summarizing the results of all input checks. Below is the directory structure of the Input Checker Tool:
+All inputs CSVs are read as pandas data tables. The input checks are specified as Pandas expressions. The inputChecker solves these pandas expressions that operate on the input pandas data tables. The inputChecker goes through the list of all input checks and generates a LOG file summarizing the results of all input checks. 
+
+The inputChecker directory structure is shown below, followed by description.
 
 ![](wiki_images/InputCheckerDirectoryStructure.jpg)
 
@@ -17,11 +19,11 @@ The elements of the inputChecker setup are described in the table below:
 
 | Directory/File         | Description                                                            |
 |------------------------|------------------------------------------------------------------------|
-| config directory       | Contains list of inputs (inputs_list.csv), list of checks (inputs_checks.csv) and settings file (settings.csv) |
-| inputs directory       | All the inputs specified in the inputs list are exported to this directory |
+| config directory       | Contains list of inputs (inputs_list.csv), list of checks (inputs_checks.csv) and a settings file (settings.csv) |
+| inputs directory       | All the inputs specified in the inputs list are exported or copied to this directory |
 | logs directory         | The Log and summary files from different runs are outputted to this directory |
 | scripts directory      | Contains the main inputChecker Python script |
-| RunInputChecker.bat    | The main batch file to run the inputChecker |
+| RunInputChecker.bat    | The batch file to run inputChecker |
 
 The [RunInputChecker.bat DOS batch file](https://github.com/RSGInc/SOABM/blob/master/template/inputChecker/RunInputChecker.bat) is called by the [RunModel.bat DOS batch file](https://github.com/RSGInc/SOABM/blob/master/template/RunModel.bat) to run the inputChecker at the beginning of each SOABM run. The user can also launch the inputChecker independently by simply double-clicking the [RunInputChecker.bat DOS batch file](https://github.com/RSGInc/SOABM/blob/master/template/inputChecker/RunInputChecker.bat). However, the inputChecker working directory must be inside the SOABM working directory. 
 
