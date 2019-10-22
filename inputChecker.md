@@ -7,7 +7,7 @@ An ABM's performance is highly correlated to the quality and accuracy of its inp
 
 ### Input Checker Implementation
 
-The Input Checker Tool (inputChecker) was implemented in Python and makes heavy use of the [pandas](http://pandas.pydata.org) and [numpy](http://www.numpy.org) packages. The main inputs to inputChecker are a list of inputs, all inputs in CSV format and a list of QA/QC checks to be performed on these inputs. The inputs and checks list are also in CSV format. Some ABM inputs may not be available in CSV format. Specifically, network related inputs are usually embedded within a transportation modeling software database. For the Visum-based SOABM, the Visum master version file, `SOABM.ver`, contains the multiple zone systems, all zonal attributes, the highway network, and the transit network. The `export_csv` module of inputChecker exports network inputs from the modeling software database in CSV format. For SOABM, the `export_csv` module exports the network inputs from the `SOABM.ver` file in CSV format.
+The Input Checker Tool (inputChecker) was implemented in Python and makes heavy use of the [pandas](http://pandas.pydata.org) and [numpy](http://www.numpy.org) packages. The main inputs to inputChecker are a list of inputs, all inputs in CSV format and a list of QA/QC checks to be performed on these inputs. 
 
 All inputs CSVs are read as pandas data tables. The input checks are specified as Pandas expressions. The inputChecker solves these pandas expressions that operate on the input pandas data tables. The inputChecker goes through the list of all input checks and generates a LOG file summarizing the results of all input checks. 
 
@@ -33,6 +33,8 @@ An inputChecker run includes the following steps:
 
 #### 1. Read Inputs:
 The inputChecker first reads all the inputs specified in the list of inputs. The master SOABM version file (SOABM.ver) is loaded to export objects specified  in the inputs list. The network attributes of the specified Visum objects are exported in CSV format in the inputChecker/inputs directory. A copy of the CSV inputs are also stored in the inputChecker/inputs directory. Once all the inputs have been copied to the inputChecker/inputs directory, all the inputs are loaded as Pandas data-frames. Columns are renamed as per user specification and ID columns are generated if not specified.
+
+The inputs and checks list are also in CSV format. Some ABM inputs may not be available in CSV format. Specifically, network related inputs are usually embedded within a transportation modeling software database. For the Visum-based SOABM, the Visum master version file, `SOABM.ver`, contains the multiple zone systems, all zonal attributes, the highway network, and the transit network. The `export_csv` module of inputChecker exports network inputs from the modeling software database in CSV format. For SOABM, the `export_csv` module exports the network inputs from the `SOABM.ver` file in CSV format.
 
 #### 2. Run Checks
 Next, the list of input checks is read. The inputChecker loops through the list of input checks and evaluates the checks. The result of each check is sent to to the logging module. The user must specify the severity level of each check as - Fatal, Logical or Warning.
