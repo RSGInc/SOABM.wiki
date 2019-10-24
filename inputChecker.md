@@ -119,33 +119,33 @@ Rules and conventions for writing inputChecker expressions are summarized below:
 Below are some example expressions for different types of checks
 
 ###### Data completeness checks
-  - Check if household income field exists in the input synthetic population
+  Check if household income field exists in the input synthetic population
   ```
   'adjinc' in households.columns
   ```
-  - For performing this check for multiple fields, write the expression as follows and specify the list of field names under `Test_Vals` token (separated by comma):
+  For performing this check for multiple fields, write the expression as follows and specify the list of field names under `Test_Vals` token (separated by comma):
   ```
   test_val in households.columns
   ```
   
 ###### Boundary checks
-  - Check if household size ('np') is greater than zero for each household
+  Check if household size ('np') is greater than zero for each household
   ```
   households.np>0
   ```
   
 ###### Pre-defined value checks
-  - Check if each person's occupation code ('occp') matches the pre-defined occupation codes
+  Check if each person's occupation code ('occp') matches the pre-defined occupation codes
   ```
   persons.occp.apply(lambda x: True if x in [1,2,3,4,5,6,999] else False)
   ```
-  - It is possible that all person records pass the above test but one of the occupation code may not have a single person record. To check for such cases, following expression can be used:
+  It is possible that all person records pass the above test but one of the occupation code may not have a single person record. To check for such cases, following expression can be used:
   ```
   set(persons.occp)=={1,2,3,4,5,6,999}
   ```
   
 ###### Consistency checks
-  - Check if total employment across occupation categories sum to total employment for each MAZ. Since this may result in a complex expression, this can be done in two steps. First, employment across all occupation types are summed using a `Calculation` expression:
+  Check if total employment across occupation categories sum to total employment for each MAZ. Since this may result in a complex expression, this can be done in two steps. First, employment across all occupation types are summed using a `Calculation` expression:
   ```
   maz_data[[col for col in maz_data if (col.startswith('EMP')) and not (col.endswith('TOTAL'))]].sum(axis=1)
   ```
@@ -156,20 +156,20 @@ Below are some example expressions for different types of checks
   ```
 
 ###### Order checks
-  - Check if household IDs start from 1 and are sequential
+  Check if household IDs start from 1 and are sequential
   ```
   (min(households.hhid)==1) & (max(households.hhid)==len(set(households.hhid)))
   ```
 
 ###### Logical checks
-  - To ensure that ABM outputs are meaningful, it is important to perform logical checks on input data. One such check is to compare the number of workers against available jobs in each industry. While they may not match exactly but the difference must not exceed 10%. For this check, first the number of workers and jobs by industry type must be calculated. This can be achieved by a series of `Calculate` operations. Next, the check can be performed for each industry type separately
+  To ensure that ABM outputs are meaningful, it is important to perform logical checks on input data. One such check is to compare the number of workers against available jobs in each industry. While they may not match exactly but the difference must not exceed 10%. For this check, first the number of workers and jobs by industry type must be calculated. This can be achieved by a series of `Calculate` operations. Next, the check can be performed for each industry type separately
   ```
   0.9 < maz_occp_jobs[0]/person_occ_workers[1] < 1.1
   ```
   More than the test result, user might be interested in knowing the actual ratio of job to employment. Therefore, a `Report_Statistic` can be specified for this test as `maz_occp_jobs[0]/person_occ_workers[1]`
 
 ###### Network checks
-  - While most of the above checks apply to link and node level attributes, some checks might be unique to some specific network objects. In Visum, the transit line route names must be unique. This requires performing a check on transit line route data as follows:
+  While most of the above checks apply to link and node level attributes, some checks might be unique to some specific network objects. In Visum, the transit line route names must be unique. This requires performing a check on transit line route data as follows:
   ```
   len(set(lineroute_data.NAME)) == len(lineroute_data.NAME)
   ```
