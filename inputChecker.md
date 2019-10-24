@@ -64,7 +64,7 @@ Inputs on which QA/QC checks are to be performed are specified in the `config/in
 | Input_ID_Column   | The name of the unique ID column. inputChecker creates an ID column by specified name if the column is missing from the input table |
 | Fields            | The list of attributes to be exported from the Visum network object. All the fields are read for CSV inputs |
 | Column_Map        | A column name can be specified is some columns must be renamed for easy reference |
-| Input_Description | The description of the input file. Copied to log file |
+| Input_Description | The description of the input file. |
 
 All the inputs must be in CSV format. Some ABM inputs may not be available in CSV format. Specifically, network related inputs are usually embedded in a transportation modeling software database. For the Visum-based SOABM, the Visum version file, `SOABM.ver`, contains the multiple zone systems, all zonal attributes, the highway network, and the transit network. The `export_csv` module of inputChecker loads the `SOABM.ver` file and exports the specified network inputs to `inputChecker/inputs` directory in CSV format. The attributes of the specified Visum network objects are exported in CSV format in the `inputChecker/inputs` directory. The inputChecker assumes that the `SOABM.ver` file exists within the `input` sub-directory of the SOABM working directory. The user must specify each input either as a Visum object (e.g., Visum.Net.Links) or a csv file in the `inputs` or `uec`  sub-directories. The non-CSV inputs are copied from the specified sub-directory to the `inputChecker/inputs` directory. Columns are renamed as per user specification and an ID column is generated if not specified.
 
