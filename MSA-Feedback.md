@@ -1,4 +1,3 @@
-## MSA Feedback
 
 ### Background
 
