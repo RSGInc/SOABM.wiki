@@ -24,7 +24,8 @@ The MSA averaging was implemented on link times for SOABM feedback. The main cha
    - Perform assignment
    - Run the existing skimming process for each DSeg. Visum assigns a sequential matrix number to each skim. These same skims numbers are used in CT-RAMP UECs. Therefore, the existing skimming process is run to generate skims with same matrix numbers.
    - For each DSeg:
-     - Compute MSA link times as `t_previous * (1-1/iteration) + t_current * (1/iteration)`
+     - Compute MSA link times as:
+       `t_previous * (1-1/iteration) + t_current * (1/iteration)`
      - Compute MSA generalized cost using the MSA time
      - Compute shortest path skims using MSA generalized cost. Compute MSA time skim in addition to all other skims
      - Since all other skims exist, they get overwritten by the skimming process
