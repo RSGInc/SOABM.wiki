@@ -208,5 +208,5 @@ A standard check log is generated for each check. The table below shows the elem
 
 
 #### Summary file
-In addition to the log file, inputChecker also produces a text file (`inputCheckerSummary.txt`) with a summary of inputChecker fail by their severity levels. This file is read by the main ABM batch script to present the summary at the end of the model run.
+In addition to the log file, inputChecker also produces a text file (`inputCheckerSummary.txt`) with a summary of number of inputChecker fails by their severity levels. This file is read by the main ABM batch script to present the summary at the end of the model run.
 
