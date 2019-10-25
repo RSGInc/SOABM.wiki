@@ -14,8 +14,8 @@ where, N is the iteration count.
 For the Visum-based SOABM, MSA feedback was implemented on link times. Link volumes and link times are read-only variables in Visum. Link volumes are computed by the assignment module and the link times are computed using a volume-delay function. Therefore, direct averaging of link volumes or times is not possible in Visum. However, MSA-averaged travel time skims can be computed from a user-defined MSA link time variable. Therefore the assignment-skimming process was updated to calculate MSA link times and compute shortest path skims. The implementation steps are as follows:
 
 1.  Initial preparation
-    - Create link-level user-defined-attributes (UDA) to store previous iteration link times for each demand segment (DSeg)
-      e.g., tCur_SOV, tCur_HOV2, etc.
+    - Create link-level user-defined-attributes (UDA) to store previous iteration link times for each demand segment (DSeg)<br/>
+      tCur_SOV, tCur_SOVToll, tCur_HOV2, tCur_HOV2Toll, tCur_HOV3, tCur_HOV3Toll, tCur_TRUCK, tCur_TRUCKToll
     - Initialize the travel time UDAs to zero for the first iteration
 2. For each iteration
    - Perform assignment
