@@ -9,15 +9,11 @@ Activity-based travel models rely on data from a variety of sources (zonal data,
 
 The Input Checker Tool (inputChecker) was implemented in Python and makes heavy use of the [pandas](http://pandas.pydata.org) and [numpy](http://www.numpy.org) packages. The main inputs to inputChecker are a list of ABM input tables, a list of QA/QC checks to be performed on these input tables and the actual ABM inputs in CSV format. All CSV inputs are read as pandas DataFrames (2-dimensional data tables). The input checks are specified by the user as pandas expressions which are solved by the inputChecker on the input pandas DataFrames. The inputChecker generates a LOG file summarizing the results of all of the input checks. 
 
-The inputChecker directory structure is shown below, followed by description of each element.
-
-![](wiki_images/InputCheckerDirectoryStructure.jpg)
-
-The inputChecker setup is described in the table below:
+The [inputChecker setup](https://github.com/RSGInc/SOABM/tree/master/template/inputChecker) is described in the table below:
 
 | Directory/File         | Description                                                            |
 |------------------------|------------------------------------------------------------------------|
-| config directory       | Contains list of inputs (inputs_list.csv), list of checks (inputs_checks.csv) and a settings file (settings.csv) |
+| config directory       | Contains [list of inputs](https://github.com/RSGInc/SOABM/blob/master/template/inputChecker/config/inputs_list.csv), [list of checks](https://github.com/RSGInc/SOABM/blob/master/template/inputChecker/config/inputs_checks.csv) and a [settings file](https://github.com/RSGInc/SOABM/blob/master/template/inputChecker/config/settings.csv) |
 | inputs directory       | All the inputs specified in the inputs list are exported or copied to this directory |
 | logs directory         | The Log and summary files from different runs are outputted to this directory |
 | scripts directory      | Contains the main inputChecker Python script (inputChecker.py) |
