@@ -12,4 +12,22 @@ where, N is the iteration count.
 For travel demand models, the MSA feedback is implemented either on link volumes, link times or travel time matrices. The actual choice depends on the options available for a given travel modeling software. Visum's user manual recommends using the warm start assignment method as a substitute for feedback. However, this method is not guaranteed to converge to a stable set of travel times in feedback under conditions where the demand changed significantly from one iteration to the next. The Visum's modeling framework does not provide a straightforward method to implement MSA on link volumes. The next best choice is to implement MSA for link travel times. For the Visum-based SOABM, MSA feedback was implemented on link times. The details of the implementation are provided in next section.
 
 
-### MSA Implementation in SOABM
+### MSA Implementation in SOABM Feedback
+
+The MSA averaging was implemented on link times for SOABM feedback. The main challenge was to work around the limitations of Visum modeling framework. The link volumes and link times are read-only variables in Visum. The link volumes are computed by the assignment module and the link times are computed by a volume-delay function. Therefore, direct averaging of link volumes or times is not possible in Visum. But MSA averaged travel time skims can be computed from a user-defined MSA link time variable. Based on this idea, the assignment-skimming process was updated to calculate MSA link times and compute shortest path skims. The implementation steps are as follows:
+
+1.  Initial preparation
+    - Create link-level user-defined-attributes (UDA) to store previous iteration link times for each demand segment (DSeg)
+      e.g., tCur_SOV, tCur_HOV2, etc.
+    - Initialize the travel time UDAs to zero for the first iteration
+2. For each iteration
+   - Perform assignment
+   - Run the existing skimming process for each DSeg. Visum assigns a sequential matrix number to each skim. These same skims numbers are used in CT-RAMP UECs. Therefore, the existing skimming process is run to generate skims with same matrix numbers.
+   - Compute MSA link times as `t_previous * (1-1/iteration) + t_current * (1/iteration)`
+   - Compute MSA generalized cost using the MSA time
+   - Compute shortest path skims using MSA generalized cost. Compute MSA time skim in addition to all other skims
+   - Since all other skims exist, they get overwritten by the skimming process
+   - Overwrite the tCur skim with the newly computed MSA time skim
+
+
+
