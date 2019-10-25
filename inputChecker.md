@@ -134,7 +134,7 @@ Below are some example expressions for different types of checks
   households.np>0
   ```
   
-###### Pre-defined value checks
+###### Predefined value checks
   Check if each person's occupation code ('occp') matches the pre-defined occupation codes
   ```
   persons.occp.apply(lambda x: True if x in [1,2,3,4,5,6,999] else False)
@@ -175,7 +175,7 @@ Below are some example expressions for different types of checks
   ```
   The design of network level checks will depend on the transportation modeling software being used.  
 
-### Analyzing Input Checker Log
+### Analyzing inputChecker Log
 The final output from inputChecker is a log file which is outputted to the `inputChecker/logs` directory. The log file is named as `inputCheckerLog[RUN_DATE].LOG`. The log file can be opened using any text editor. The results of all checks are summarized in this log file. The following sections describe the organization and details of the log file.
 
 #### Organization
