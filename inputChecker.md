@@ -16,8 +16,8 @@ The [inputChecker setup](https://github.com/RSGInc/SOABM/tree/master/template/in
 | config directory       | Contains [list of inputs](https://github.com/RSGInc/SOABM/blob/master/template/inputChecker/config/inputs_list.csv), [list of checks](https://github.com/RSGInc/SOABM/blob/master/template/inputChecker/config/inputs_checks.csv) and a [settings file](https://github.com/RSGInc/SOABM/blob/master/template/inputChecker/config/settings.csv) |
 | inputs directory       | All the inputs specified in the inputs list are exported or copied to this directory |
 | logs directory         | The Log and summary files from different runs are outputted to this directory |
-| scripts directory      | Contains the main inputChecker Python script (inputChecker.py) |
-| RunInputChecker.bat    | The batch file to run inputChecker |
+| scripts directory      | Contains the main [inputChecker Python script](https://github.com/RSGInc/SOABM/blob/master/template/inputChecker/scripts/inputChecker.py) |
+| RunInputChecker.bat    | The [batch file](https://github.com/RSGInc/SOABM/blob/master/template/inputChecker/RunInputChecker.bat) to run inputChecker |
 
 The [RunInputChecker.bat DOS batch file](https://github.com/RSGInc/SOABM/blob/master/template/inputChecker/RunInputChecker.bat) is called by the [RunModel.bat DOS batch file](https://github.com/RSGInc/SOABM/blob/master/template/RunModel.bat) to run the inputChecker at the beginning of each SOABM run. The user can also launch the inputChecker independently by simply double-clicking the [RunInputChecker.bat DOS batch file](https://github.com/RSGInc/SOABM/blob/master/template/inputChecker/RunInputChecker.bat). However, the inputChecker working directory must be inside the SOABM working directory to read inputs from the appropriate input sub-directories. 
 
