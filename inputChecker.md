@@ -3,17 +3,17 @@
 
 ### Background
 
-An ABM's performance is highly correlated to the quality and accuracy of its inputs. A problem in an input can affect the accuracy of the ABM outputs or can result in a run time or logical error during the model run. ABMs have a very complex design and uses various software (Visum, Python, Java, R, etc.) for different sub-modules. As a result, debugging an input related error can be a time-consuming and cumbersome process. Therefore, data must be prepared with utmost care to resolve most issues before starting the model run. However, even with the best of manual QA/QC efforts, it is not always possible to keep the input data 100% error-free. Specifically, with frequent input updates to run future year scenarios, sensitivity testing and software updates, the task of performing manual QA/QC checks on inputs becomes even more difficult. In this context, a process to automate the QA/QC checks on model inputs is highly desirable. The goal of these QA/QC checks must be to prevent errors during model run and result in meaningful outputs from the model run. The Input Checker Tool was developed with this goal in mind. The following sections give details of the setup and application of this tool.
+Activity-based travel models rely on data from a variety of sources (zonal data, highway networks, transit networks, synthetic population, etc). A problem in any of these inputs can affect the accuracy of model outputs and/or can result in run time error(s) during the model run. It is very important that the analyst carefully prepare and review all inputs prior to running the model. However, even with the best of efforts, sometimes errors in input data remain undetected. In order to aid the analyst in the input checking process, an automated Input Checker Tool was developed for use with the SOABM. The following sections describe the setup and application of this tool.
 
 ### Input Checker Implementation
 
-The Input Checker Tool (inputChecker) was implemented in Python and makes heavy use of the [pandas](http://pandas.pydata.org) and [numpy](http://www.numpy.org) packages. The main inputs to inputChecker are a list of ABM input tables, a list of QA/QC checks to be performed on these input tables and the actual ABM inputs in CSV format. All CSV inputs are read as pandas data tables. The input checks are specified as Pandas expressions. The inputChecker solves these pandas expressions that operate on the input pandas data tables. The inputChecker goes through the list of all input checks and generates a LOG file summarizing the results of all input checks. 
+The Input Checker Tool (inputChecker) was implemented in Python and makes heavy use of the [pandas](http://pandas.pydata.org) and [numpy](http://www.numpy.org) packages. The main inputs to inputChecker are a list of ABM input tables, a list of QA/QC checks to be performed on these input tables and the actual ABM inputs in CSV format. All CSV inputs are read as pandas DataFrames (2-dimensional data tables). The input checks are specified by the user as pandas expressions which are solved by the inputChecker on the input pandas DataFrames. The inputChecker generates a LOG file summarizing the results of all of the input checks. 
 
 The inputChecker directory structure is shown below, followed by description of each element.
 
 ![](wiki_images/InputCheckerDirectoryStructure.jpg)
 
-The elements of the inputChecker setup are described in the table below:
+The inputChecker setup is described in the table below:
 
 | Directory/File         | Description                                                            |
 |------------------------|------------------------------------------------------------------------|
@@ -27,16 +27,16 @@ The [RunInputChecker.bat DOS batch file](https://github.com/RSGInc/SOABM/blob/ma
 
 ### Process Overview
 
-An inputChecker run includes the following steps:
+inputChecker executes the following steps:
 
 #### 1. Read Inputs:
-The inputChecker first reads all the inputs specified in the list of inputs from the `inputChecker/inputs` directory. After assembling all inputs in the `inputChecker/inputs` directory, all the inputs are loaded as pandas data-frames. 
+Read all the inputs specified in the list of inputs from the `inputChecker/inputs` directory. After assembling all inputs in the `inputChecker/inputs` directory, all the inputs are loaded as pandas DataFrames. 
 
 #### 2. Run Checks
-Next, the list of input checks is read. The inputChecker loops through the list of input checks and evaluates the checks. The result of each check is sent to the logging module. The user must specify the severity level of each check as - Fatal, Logical or Warning. 
+Next, the list of input checks is read. inputChecker loops through the list of input checks and evaluates the checks. The result of each check is sent to the logging module. The user must specify the severity level of each check as - Fatal, Logical or Warning. 
 
 #### 3. Run Self Diagnostics 
-Besides the checks specified by the user, the inputChecker also performs self-diagnostics to check for missing values in inputs. The severity level for the automated missing value checks is set via the `config/settings.csv` file.
+Besides the checks specified by the user, inputChecker also performs self-diagnostics to check for missing values in inputs. The severity level for the automated missing value checks is set via the `config/settings.csv` file.
 
 #### 4. Generate LOG File and Return Error Status
 The final step is to generate the inputChecker log file. The inputChecker log includes results of all checks. The checks that failed are moved up in order of the severity-level specified for the test. A summary of inputChecker results is also generated to be read by the [RunModel.bat DOS batch file](https://github.com/RSGInc/SOABM/blob/master/template/RunModel.bat) to generate a reminder message for the user at the end of the SOABM run. An appropriate exit code is returned depending on the outcome of the inputChecker run. The table below describes the various outcomes and the associated exit codes:
@@ -51,7 +51,7 @@ With a return code of 0, the [RunModel.bat DOS batch file](https://github.com/RS
 
 ### Configuring Input Checker
 
-Configuring inputChecker involves specifying inputs and checks. This section describes the configuration details of the two settings file - `config/inputs_list.csv` and `config/inputs_checks.csv`.
+Configuring inputChecker involves specifying both the inputs and and the checks to be performed on them. This section describes the configuration details of the two settings file - `config/inputs_list.csv` and `config/inputs_checks.csv`.
 
 #### Specifying inputs
 Inputs on which QA/QC checks are to be performed are specified in the `config/inputs_list.csv` file. Each row in `inputs_list.csv` represents an ABM input. The attributes that user must specify for each input are described in the table below:
@@ -63,10 +63,10 @@ Inputs on which QA/QC checks are to be performed are specified in the `config/in
 | Visum_Object      | The name of the Visum Object whose attributes must be exported. Must be specified as 'NA' for CSV inputs |
 | Input_ID_Column   | The name of the unique ID column. inputChecker creates an ID column by specified name if the column is missing from the input table |
 | Fields            | The list of attributes to be exported from the Visum network object. All the fields are read for CSV inputs |
-| Column_Map        | A column name can be specified is some columns must be renamed for easy reference |
+| Column_Map        | A column name can be specified if some columns must be renamed for easy reference |
 | Input_Description | The description of the input file. |
 
-All the inputs must be in CSV format. Some ABM inputs may not be available in CSV format. Specifically, network related inputs are usually embedded in a transportation modeling software database. For the Visum-based SOABM, the Visum version file, `SOABM.ver`, contains the multiple zone systems, all zonal attributes, the highway network, and the transit network. The `export_csv` module of inputChecker loads the `SOABM.ver` file and exports attributes of the specified Visum network objects to the `inputChecker/inputs` directory in CSV format. The inputChecker assumes that the `SOABM.ver` file exists within the `input` sub-directory of the SOABM working directory. The user must specify each input either as a Visum object (e.g., Visum.Net.Links) or a csv file in the `inputs` or `uec`  sub-directories. The non-CSV inputs are copied from the specified sub-directory to the `inputChecker/inputs` directory. Columns are renamed as per user specification and an ID column is generated if not specified.
+All the inputs must be in CSV format. Some ABM inputs may not be available in CSV format. Specifically, network related inputs are usually embedded in a transportation modeling software database. For the Visum-based SOABM, the Visum version file, `SOABM.ver`, contains the zone system geography, all zonal attributes, the highway network, and the transit network. The `export_csv` module of inputChecker loads the `SOABM.ver` file and exports attributes of the specified Visum network objects to the `inputChecker/inputs` directory in CSV format. The inputChecker assumes that the `SOABM.ver` file exists within the `input` sub-directory of the SOABM working directory. The user must specify each input either as a Visum object (e.g., Visum.Net.Links) or a csv file in the `inputs` or `uec`  sub-directories. The non-CSV inputs are copied from the specified sub-directory to the `inputChecker/inputs` directory. Columns are renamed as per user specification and an ID column is generated if not specified.
 
 *The user has an option to comment out inputs that should not to be loaded. To comment out a line in `inputs_list.csv`, add a "#" in front of the table name. All inputs whose table name starts with a "#" are ignored by inputChecker*
 
@@ -81,15 +81,15 @@ The QA/QC checks to be performed on the ABM inputs are specified in the `config/
 | Severity          | The severity level of the test - Fatal, Logical or Warning |
 | Type              | The type of operation - `Test` or `Calculation` |
 | Expression        | The pandas expression to be evaluated |
-| Test_Vals         | A list of values on which the test needs to be repeated. List must be comma seperated. Test for each value is logged separately |
+| Test_Vals         | A list of values on which the test needs to be repeated. List must be comma separated. Test for each value is logged separately |
 | Report-Statistic  | Any additional statistics from the test that must be reported to the log file |
 | Test_Description  | The description of the check that is being performed |
 
 ##### Severity levels
-An important step in specifying checks is assigning a severity level to each check. inputChecker allows user to specify three severity levels for each QA/QC check - Fatal, Logical, Warning. Careful thought must be given while assigning severity level to each check. Some general principles to help decide the severity level of a check are described below:
+An important step in specifying checks is assigning a severity level to each check. inputChecker allows the user to specify three severity levels for each QA/QC check - Fatal, Logical, Warning. Careful thought must be given while assigning severity level to each check. Some general principles to help decide the severity level of a check are described below:
 
 ###### Fatal
-The failure of fatal checks would result in a fatal runtime errors in the ABM run. In case of a fatal failure, inputChecker returns an exit code of 2 to the main ABM procedure, causing the ABM run to halt. Therefore, only check that are guaranteed to result in a fatal model error must be assigned a `FATAL` severity level.
+If inputChecker fails a fatal check, it returns an exit code of 2 to the main ABM procedure, causing the ABM run to halt. Therefore, the analyst should only set the severity level of Fatal for checks that must pass in order to proceed with a model run.
 
 ###### Logical
 The failure of these checks indicates logical inconsistencies in the inputs. With logical errors in inputs, the ABM outputs may not be very meaningful.
@@ -98,9 +98,9 @@ The failure of these checks indicates logical inconsistencies in the inputs. Wit
 The failure of warning checks would indicate an issue in the input data which are not significant enough to cause a run-time error or affect model outputs. However, these checks might reveal other problems related to data processing or data quality.
 
 #### Expressions
-At the heart of an input data check is the pandas expression that is evaluated on an input data table. Each `Test` expression must evaluate to a single logical value (`TRUE` or `FALSE`) or a vector of logical values. Therefore, the `Test` expression must be a logical test. For most applications, this involves creating logical relationships such as equalities, inequalities and ranges using standard logical operators (`AND`, `OR`, `EQUAL`, `GREATER THAN`, `LESS THAN`, `IN`, etc.). The length of the result vector must be equal to the length of the input on which the check was performed. The result of a `Calculation` expression can be any Python data type to be used by a sub-sequent expression.   
+At the heart of an input data check is the pandas expression that is evaluated on an input data table. Each `Test` expression must evaluate to a single logical value (`TRUE` or `FALSE`) or a vector of logical values. Therefore, the `Test` expression must be a logical test. For most applications, this involves creating logical relationships such as equalities, inequalities and ranges using standard logical operators (`AND`, `OR`, `EQUAL`, `GREATER THAN`, `LESS THAN`, `IN`, etc.). The length of the result vector must be equal to the length of the input on which the check was performed. The result of a `Calculation` expression can be any Python data type to be used by a subsequent expression.   
 
-The success or failure of a check is decided based on the test result. In case of a single value result, the check fails if the result is `FALSE`. In case of a vector result, the test is declared as failed if any value is `FALSE`. Therefore, the expression must be designed to evaluate to `TRUE` if there are no problems in the input data.
+The success or failure of a check is decided based on the test result. In case of a single value result, the check fails if the result is `FALSE`. In case of a vector result, the test is declared as failed if any value in the vector is `FALSE`. Therefore, the expression must be designed to evaluate to `TRUE` if there are no problems in the input data.
 
 ##### Conventions for writing expressions
 Rules and conventions for writing inputChecker expressions are summarized below:
@@ -108,7 +108,7 @@ Rules and conventions for writing inputChecker expressions are summarized below:
 * Expressions must be a valid Python/pandas expression
 * Expressions must be designed to evaluate to `FALSE` to indicate any errors in data
 * Each expression must evaluate to logical value(s)
-* Each expression must be applied to valid input table specified in `inputs_list.csv` and make use of intermediate tables created by preceding `Calculation` expressions
+* Each expression must be applied to valid input table specified in `inputs_list.csv` or make use of intermediate tables created by preceding `Calculation` expressions
 * Expressions must use the same table names as specified in `inputs_list.csv` or the *Test* name of the `Calculation` object
 * Expressions must use the same field names as specified in `inputs_list.csv`. If a column map was specified, then the new names must be used
 * Expressions can be looped over a list of `Test_Vals` to reduce number of expressions
@@ -162,14 +162,14 @@ Below are some example expressions for different types of checks
   ```
 
 ###### Logical checks
-  To ensure that ABM outputs are meaningful, it is important to perform logical checks on input data. One such check is to compare the number of workers against available jobs in each industry. While they may not match exactly but the difference must not exceed 10%. For this check, first the number of workers and jobs by industry type must be calculated. This can be achieved by a series of `Calculate` operations. Next, the check can be performed for each industry type separately
+  To ensure that ABM outputs are meaningful, it is important to perform logical checks on input data. One such check is to compare the number of workers against available jobs in each industry. While they may not match exactly, the difference must not exceed 10%. For this check, first the number of workers and jobs by industry type must be calculated. This can be achieved by a series of `Calculate` operations. Next, the check can be performed for each industry type separately
   ```
   0.9 < maz_occp_jobs[0]/person_occ_workers[1] < 1.1
   ```
-  More than the test result, user might be interested in knowing the actual ratio of job to employment. Therefore, a `Report_Statistic` can be specified for this test as `maz_occp_jobs[0]/person_occ_workers[1]`
+  In addition to the result of this test, an analyst might be interested in knowing the actual ratio of jobs to workers. Therefore, a `Report_Statistic` can be specified for this test as `maz_occp_jobs[0]/person_occ_workers[1]`
 
 ###### Network checks
-  While most of the above checks apply to link and node level attributes, some checks might be unique to some specific network objects. In Visum, the transit line route names must be unique. This requires performing a check on transit line route data as follows:
+  While most of the above checks apply to link and node level attributes, some checks might be unique to some other network objects such as transit routes. In Visum, the transit line route names must be unique. This requires performing a check on transit line route data as follows:
   ```
   len(set(lineroute_data.NAME)) == len(lineroute_data.NAME)
   ```
@@ -208,5 +208,5 @@ A standard check log is generated for each check. The table below shows the elem
 
 
 #### Summary file
-In addition to the log file, inputChecker also produces a text file (`inputCheckerSummary.txt`) with a summary of number of inputChecker fails by their severity levels. This file is read by the main ABM batch script to present the summary at the end of the model run.
+In addition to the log file, inputChecker also produces a text file (`inputCheckerSummary.txt`) containing a summary of number of inputChecker fails by their severity levels. This file is read by the main ABM batch script to present the summary at the end of the model run.
 
