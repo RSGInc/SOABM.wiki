@@ -176,7 +176,7 @@ Below are some example expressions for different types of checks
   The design of network level checks will depend on the transportation modeling software being used.  
 
 ### Analyzing Input Checker Log
-The final output from the inputChecker is a log file which is outputted to the `inputChecker/logs` directory. The log file is named as `inputCheckerLog[RUN_DATE].LOG`. The log file can be opened using any text editor. The results of all checks are summarized in this log file. The following sections describe the organization and details of the log file.
+The final output from inputChecker is a log file which is outputted to the `inputChecker/logs` directory. The log file is named as `inputCheckerLog[RUN_DATE].LOG`. The log file can be opened using any text editor. The results of all checks are summarized in this log file. The following sections describe the organization and details of the log file.
 
 #### Organization
 The log file summarizes results from all checks. However, the order in which they are presented depends upon the severity level and the output of the check. inputChecker organizes the check results under the following headings:
