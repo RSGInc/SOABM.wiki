@@ -49,7 +49,7 @@ The final step is to generate the inputChecker log file. The inputChecker log in
 
 With a return code of 0, the [RunModel.bat DOS batch file](https://github.com/RSGInc/SOABM/blob/master/template/RunModel.bat) resumes the SOABM run. A reminder message is generated at the end to check the inputChecker log file. In case the inputChecker errors out, the model run is aborted. If the inputChecker completes with at least one fatal check fails, the [RunModel.bat DOS batch file](https://github.com/RSGInc/SOABM/blob/master/template/RunModel.bat) aborts the SOABM run and user is directed to check the inputChecker log file.
 
-### Configuring Input Checker
+### Configuring inputChecker
 
 Configuring inputChecker involves specifying both the inputs and and the checks to be performed on them. This section describes the configuration details of the two settings file - `config/inputs_list.csv` and `config/inputs_checks.csv`.
 
