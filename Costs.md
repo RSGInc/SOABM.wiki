@@ -9,7 +9,7 @@ The various costs input into the model are summarized in below. All costs are fo
 | Transit fare matrix    | VISUM Python script SOABM.py createTapFareMatrix()    |    100,   200 cents (GP, RV)    |
 | Parking costs    | VISUM master version file SOABM.ver MAZ attributes HPARKCOST (Hourly), DPARKCOST (Daily), MPARKCOST (Monthly)    | Max Hourly = $1.00 (69 MAZs have an hourly rate)<br>Max Daily = $5.00 (24 MAZs have a daily rate)<br>Max Monthly = $40.00 (32 MAZs have a monthly rate)  |
 | Link toll    | VISUM master version file SOABM.ver link attributes Toll_PrTSys(Dseg)    | 0 dollars    |
-| Auto operating cost    | [Orramp.properties](https://github.com/RSGInc/SOABM/wiki/Activity-Based-Model#properties-file---scenario-properties) file for reference in the OR-RAMP UECs    | aoc.fuel =13.5 cents/mile   aoc.maintenance =6.3 cents/mile    |
+| Auto operating cost    | [Orramp.properties](https://github.com/RSGInc/SOABM/wiki/Activity-Based-Model#properties-file---scenario-properties) file for reference in the OR-RAMP UECs    | aoc.fuel =12.4 cents/mile   aoc.maintenance =5.6 cents/mile    |
 
 
 Capturing note - to make consistent with GreenSTEP (which seems like a good idea);<br> 
