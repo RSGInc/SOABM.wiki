@@ -99,7 +99,7 @@ The first set of skims created are the TAZ (auto) skims. The TAZ skims are creat
    6. The procedures define the link generalized cost by demand segment and volume-delay functions under Calculate + Procedures + General Procedure Settings + PrT Settings + Impedance & Volume-delay functions as:
       * GenCost = 1 * Tcur_PrTSys([DSEG]) + (3600/[VOT]) * Toll_PrTSys([DSEG]) + (3600 * [AOC]/[VOT] * Length)
       * VOT = Value-of-time, for autos is currently $21.62/hour; The value is coded as 166.5 since 3600/21.62 = 166.5.  **However, note that this value is from Metro in 2017 dollars and has not been deflated to the correct year**.  **A similar issue is that the truck value of time is $43.75/hour which is also in 2017 dollars and is only used in the distance term for trucks and not the toll term.**
-      * AOC = Auto Operating Cost is currently set at 0.12 $/hour.  Which is not consistent with other assumptions around auto operating costs for the ABM.  ** Additionally, the same AOC assumption is currently being used for both Autos and Trucks**
+      * AOC = Auto Operating Cost is currently set at 0.12 $/hour.  Which is not consistent with other assumptions around auto operating costs for the ABM.  **Additionally, the same AOC assumption is currently being used for both Autos and Trucks.**
       * Of important note - **The distance term currently has be divided by 1000.  It seems length is in 1/1000 of a mile when in the impedance function, which is not consistent and is hard to describe / explain.  ODOT is in the process of improving this and the other bold issues above as of 11-7-19.**
       * VDF = [Modified BPR](soabm-volume-delay-function-definition); connectors have fixed travel times
 
