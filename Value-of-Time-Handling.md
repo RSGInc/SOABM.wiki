@@ -32,7 +32,7 @@ double mu = Math.log(meanValueOfTime[i] * meanValueOfTimeMultiplierBeforeLogForM
 valueOfTimeDistribution[i] = new LognormalDist(mu, valueOfTimeLognormalSigma); 
 ```
 
-The value of time is set at the household level and everyone in the household gets the same VOT (could be improved as a future enhancement) except for persons under 18 which get a [multiplier](https://github.com/RSGInc/SOABM/blob/master/template/config/orramp.properties#L69) to generate a lower VOT (higher cost sensitivity) for them. The value of time is capped and there is a minimum value as well as per the properties link above, expressed in dollars per hour.
+The value of time is set at the household level and everyone in the household gets the same VOT (could be improved as a future enhancement) except for persons under 18 which get a [multiplier](https://github.com/RSGInc/SOABM/blob/master/template/config/orramp.properties#L71) to generate a lower VOT (higher cost sensitivity) for them. The value of time is capped and there is a minimum value as well as per the properties link above, expressed in dollars per hour.
 
 Then in mode choice the cost coefficient is calculated based on the in-vehicle time coefficient (in utiles/cent) and the value of time (in dollars/hour). Divide VOT by 60 to convert to dollars/minute, multiply by 100 to convert to cents/minute. Divide in-vehicle time coefficient by converted VOT to calculate the cost coefficient; (0.6*c_ivt)/vot. This calculation is done in the tour and trip mode choice [UECs](https://github.com/RSGInc/SOABM/tree/master/template/uec).
 
