@@ -10,7 +10,6 @@
   * [Editing Land Use Data](editing-land-use-data)
   * [[Running the Population Synthesizer]]
   * [Input Checker](inputChecker)
-  * [Running Transit Everywhere Scenario](Transit-Everywhere-Scenario)
   * [[Analyzing Model Outputs]]
   * [Commercial Vehicle Model](CVM)
   * [External Model](external-model)
@@ -21,12 +20,13 @@
   * [Model Outputs](Model-Outputs)
 ### Appendix
   * [Model Cost Inputs](Costs)
+  * [Person Type Coding Logic](Person-Type-Coding-in-SOABM)
   * [Methodology for Developing TAZ Boundaries](Model-Development#methodology-for-developing-taz-boundaries)
   * [Methodology for Developing MAZ Boundaries](Model-Development#methodology-for-developing-maz-boundaries)
   * [Methodology for Developing TAPS](Model-Development#methodology-for-developing-taps)
   * [Source of Land-Use Inputs](Model-Development#source-of-land-use-inputs)
   * [Major University Model (Optional)](Major-University-Model-(Optional))
+  * [Running Transit Everywhere Scenario](Transit-Everywhere-Scenario)
   * [[Building the ABM Java Program]]
   * [[Debugging SOABM Python Code]]
-  * [Person Type Coding Logic](Person-Type-Coding-in-SOABM)
   * [[MSA Feedback]]
