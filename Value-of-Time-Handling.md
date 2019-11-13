@@ -1,10 +1,10 @@
 The ABM represents Value of Time in both the travel model (trip/tour making) and in traffic assignment.  The tour/trip making component breaks value of time out by income resulting in the following values:
-•	Household Income $0-$30k = $6.01/hr ($2010)
-•	Household Income $30-$60k = $8.81/hr ($2010)
-•	Household Income $60-$100k = $10.44/hr ($2010)
-•	Household Income >$100k = $12.86/hr ($2010)
+  * Household Income $0-$30k = $6.01/hr ($2010)
+  * Household Income $30-$60k = $8.81/hr ($2010)
+  * Household Income $60-$100k = $10.44/hr ($2010)
+  * Household Income >$100k = $12.86/hr ($2010)
 
-These values and additional value of time related controls are [found in the properties configuration file](https://github.com/RSGInc/SOABM/blob/master/template/config/orramp.properties#L64)
+These values and additional value of time related controls are found in the [properties configuration file](https://github.com/RSGInc/SOABM/blob/master/template/config/orramp.properties#L64)
 
 A key aspect of implementation of value of time in the ABM is that the ABM assigns a unique value of time to each household based on a distribution.  The above values are the mean values of time by income category.  The following describes how value of time is assigned for each household, noting that a minimum value ($1/hr) and a maximum value of time ($50/hr) are also inputs that have been set.
 
