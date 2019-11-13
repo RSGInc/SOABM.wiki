@@ -20,6 +20,7 @@
   * [Model Outputs](Model-Outputs)
 ### Appendix
   * [Model Cost Inputs](Costs)
+  * [Value of Time](Value-of-Time-Handling)
   * [Person Type Coding Logic](Person-Type-Coding-in-SOABM)
   * [[MSA Feedback]]
   * [Methodology for Developing TAZ Boundaries](Model-Development#methodology-for-developing-taz-boundaries)
