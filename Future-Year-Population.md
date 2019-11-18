@@ -22,6 +22,10 @@ As is introduced above, building a future population should include aging the po
 
 Each of these steps is now discussed in greater detail.
 
+### Note on Adjusting PUMS Weights for Future Occupation Distribution
+
+It should also be noted that setting the future occupation mix is done in the same step as aging the population.  Testing with the "aging" process resulted in a new distribution of occupations that varied from the base year distribution and the proposed future occupation distribution provided by OED projects (noted above).  Population Synthesis controls could be used to achieve the occupation desired, but matching all of the controls proved difficult or problematic.  The solution was to adjust the PUMS weights for both future age distribution and the desired occupation distribution at the same time.  This allowed for the population synthesizer to achieve the controls with minimal deviation, but does cause a much larger spread in adjustments to PUMS weights (as is shown / discussed below).  It remains an open question as to whether the adjustment (divation from original record weights) is better made in the "pre-processor" steps laid out on this page, or in the balancing that occurs in the tool itself.  As of this time the approach is to re-weight PUMS data for the future based on both prescribed age and occupation distributions as a pre-processor to the population synthesizer (as is described on this page).
+
 ### Base Year Controls and Seed Data
 
 The Process begins with reading in base/existing year level controls, including the raw PUMS data.  The PUMS data is then processed (adding ABM specific fields, like the 6 occupation types) in the exact way that it is processed prior to population synthesis, giving access to all the fields used to control the population synthesis.  Part of processing also includes filtering up to just PUMAs for the region.
@@ -35,9 +39,9 @@ While not required, the process has some initial review steps and plots for unde
   - The number of zero children households increases
   - Jobs decrease across the board, but specifically blue collar and "Natural Resources, Construction, and Maintenance" occupations get the biggest decreases
 
-### Adjust PUMS Weights to Base Year Age Distribution
+### Adjust PUMS Weights to Base Year Age and Occupation Distributions
 
-This may be considered an optional step.  Overall the process re-weights PUMS data to the future year age and occupation distributions.  This process could be applied directly to the original (raw) PUMS weights.  However, the original PUMS weights don't align perfectly with the base year age distribution that has been specified.  This could be due to the fact that PUMAs don't perfectly nest within the model boundary, the model age distribution is established separately from the census data, and/or that there are ranges of uncertainty around any of the ACS data within the PUMS records.  All of those contribute to the slight differences between the age distribution found in the PUMS data from using the original PUMS weights and the age distribution input to the population synthesizer for the base year.  Because of these differences the first step is to apply the IPF process to the shift the PUMS weight to match the base year age and occupation totals before the IPF is used to shift the PUMS weights further to match the future year age and occupation totals.
+This may be considered an optional step.  Overall the process re-weights PUMS data to the future year age and occupation distributions.  This process could be applied directly to the original (raw) PUMS weights.  However, the original PUMS weights don't align perfectly with the base year distributions that has been specified.  This could be due to the fact that PUMAs don't perfectly nest within the model boundary, the model age distribution is established separately from the census data, and/or that there are ranges of uncertainty around any of the ACS data within the PUMS records.  All of those contribute to the slight differences between the age distribution found in the PUMS data from using the original PUMS weights and the age distribution input to the population synthesizer for the base year.  Because of these differences the first step is to apply the IPF process to the shift the PUMS weight to match the base year age and occupation totals before the IPF is used to shift the PUMS weights further to match the future year age and occupation totals.
 
 In either case (for the base year age distribution or the future year age distribution) the steps to IPF (adjust) the PUMS weights are the same:
 
@@ -58,11 +62,11 @@ In either case (for the base year age distribution or the future year age distri
   5. A While loop is then run.  In that while loop the change needed for each of the 12 age categories plus 6 occupation categories is calculated as a factor.  A given household weight can apply to multiple age and occupation categories, the factor for each age/occ category is repeated for every person in the household and then an average is taken.  For household ID 20 in the table above this would mean that the factor for Age1 would be included once, Age2 twice, Age7 twice, Occ4 once, and Occ5 once.  So the factor applied to HHID 20 would be = (Age1_Factor + Age2_Factor + Age2_Factor + Age7_Factor + Age7_Factor + Occ4_Factor + Occ5_Factor) / 7 
   6. The while loop is iterated until the adjusted weights by household times the persons in each age/occ category summed by age and occupation category equals the global control totals by the 12 age and 6 occupation categories within a set tolerance, or until a maximum number of iterations is hit. For the base year it takes 65 iterations of this loop to achieve all 12 age and 6 occupation category totals are within 0.01% of the total number of people specified per age/occ category.
 
-### Future Year Controls (Age Category Totals)
+### Future Year Controls (Age and Occupation Category Totals)
 
 This step is a simple reading in of the desired future year totals by age/occ category, providing the IPF with the controls needed to re-balance the PUMS weights to the future year (aged) populations by age/occ category.
 
-### Adjust PUMS Weights to Future Year Age Distribution
+### Adjust PUMS Weights to Future Year Age and Occupation Distributions
 
 This process is identical to the steps for the base year, except now the starting point is the weights that were adjusted for the base year age and occupation totals, as opposed to raw PUMS weights, and the controls are now the future age and occupation totals.  In this SOABM example, it took 79 iterations for the IPF while loop to achieve all 12 age and 6 occupation category totals are within 0.01% of the total number of people specified per age/occ category.
 
