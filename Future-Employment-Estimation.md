@@ -5,3 +5,11 @@ For Oregon modeling work there is no official (mandated) source or control for t
 Historically with trip-based model work, future employment was allocated at the TAZ level (using various methods) and then totaled up and compared to the population for reasonableness (one could think of this as a bottom up approach).  The ABM is approach with a top-down method.  Where overall job and worker totals for the region are established and then allocated down to the zones (in this case MAZs).  There is no required source of information to build the regional totals; ODOT-TPAU has opted to use the 10-year employment forecasts published by the [State of Oregon Employment Department (OED)](https://www.qualityinfo.org/projections#1) and then continue the 10 year growth assumptions linearly out to the model's future year.  ODOT's [Statewide Integrated Model (SWIM)](https://github.com/tlumip/tlumip/wiki) can also be used to assess future employment estimates.  In the case of SOABM, SWIM was reviewed, but ultimately the team decided to use OED's 10-year forecast as a more official and statewide consistent approach.  The use of that data to inform the future year employment development is further described in the steps below.
 
 # Future Year Employment Development Steps
+
+The overall steps to develop the future year employment and worker totals are as follows:
+  - Download (obtain) OED 10 year forecasts for the area
+  - Map ABM employment categories to OED employment categories and sum base (or existing) year ABM employment totals to the OED categories
+  - Apply 10 year OED employment growth rates for the required number of years to reach the ABM future year to obtain future year employment totals.
+  - Map ABM occupation categories to employment groups to growth works by occupation category in a similar fashion as employment (jobs) were grown.
+
+Each of these steps is described in greater detail below.
