@@ -24,7 +24,7 @@ For the Visum-based SOABM, MSA feedback was implemented on link times. Link volu
      - Compute MSA link times as:<br/>
        `t_MSA = t_previous * (1-1/iteration) + t_current * (1/iteration)`<br/>
        The t_previous is zero for the 1st iteration as initialized in the initial preparation step. For 1st iteration, t_MSA simply becomes: <br/>
-       `t_MSA = 0* (1-1/1) + t_current * (1/1) = t_current`
+       `t_MSA = 0 * (1-1/1) + t_current * (1/1) = t_current`
      - Compute MSA generalized cost using `t_MSA`
      - Compute shortest path skims using MSA generalized cost. Compute `t_MSA` skim in addition to all other skims
      - Since all other skims already exist, they get overwritten by the skimming process
