@@ -26,7 +26,7 @@ The [RunInputChecker.bat DOS batch file](https://github.com/RSGInc/SOABM/blob/ma
 inputChecker executes the following steps:
 
 #### 1. Read Inputs:
-Read all the inputs specified in the list of inputs from the `inputChecker/inputs` directory. After assembling all inputs in the `inputChecker/inputs` directory, all the inputs are loaded as pandas DataFrames. 
+First, inputChecker reads all the inputs specified in the list of inputs and copies them to the `inputChecker/inputs` directory. After assembling all inputs in the `inputChecker/inputs` directory, all the inputs are loaded as pandas DataFrames. 
 
 #### 2. Run Checks
 Next, the list of input checks is read. inputChecker loops through the list of input checks and evaluates the checks. The result of each check is sent to the logging module. The user must specify the severity level of each check as - Fatal, Logical or Warning. 
@@ -62,7 +62,7 @@ Inputs on which QA/QC checks are to be performed are specified in the `config/in
 | Column_Map        | A column name can be specified if some columns must be renamed for easy reference |
 | Input_Description | The description of the input file. |
 
-All the inputs must be in CSV format. Some ABM inputs may not be available in CSV format. Specifically, network related inputs are usually embedded in a transportation modeling software database. For the Visum-based SOABM, the Visum version file, `SOABM.ver`, contains the zone system geography, all zonal attributes, the highway network, and the transit network. The `export_csv` module of inputChecker loads the `SOABM.ver` file and exports attributes of the specified Visum network objects to the `inputChecker/inputs` directory in CSV format. The inputChecker assumes that the `SOABM.ver` file exists within the `input` sub-directory of the SOABM working directory. The user must specify each input either as a Visum object (e.g., Visum.Net.Links) or a csv file in the `inputs` or `uec`  sub-directories. The non-CSV inputs are copied from the specified sub-directory to the `inputChecker/inputs` directory. Columns are renamed as per user specification and an ID column is generated if not specified.
+All the inputs must be in CSV format. Some ABM inputs may not be available in CSV format. Specifically, network related inputs are usually embedded in a transportation modeling software database. For the Visum-based SOABM, the Visum version file, `SOABM.ver`, contains the zone system geography, all zonal attributes, the highway network, and the transit network. The `export_csv` module of inputChecker loads the `SOABM.ver` file and exports attributes of the specified Visum network objects to the `inputChecker/inputs` directory in CSV format. The inputChecker assumes that the `SOABM.ver` file exists within the `input` sub-directory of the SOABM working directory. The user must specify each input either as a Visum object (e.g., Visum.Net.Links) or a csv file in the `inputs` or `uec`  sub-directories. The nCSV inputs are copied from the specified sub-directory to the `inputChecker/inputs` directory. Columns are renamed as per user specification and an ID column is generated if not specified.
 
 *The user has an option to comment out inputs that should not to be loaded. To comment out a line in `inputs_list.csv`, add a "#" in front of the table name. All inputs whose table name starts with a "#" are ignored by inputChecker*
 
