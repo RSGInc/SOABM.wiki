@@ -117,7 +117,7 @@ Below are some example expressions for different types of checks
 ###### Data completeness checks
   Check if household income field exists in the input synthetic population
   ```
-  'adjinc' in households.columns
+  ![](wiki_images/adjincExp.JPG)
   ```
   For performing this check for multiple fields, write the expression as follows and specify the list of field names under `Test_Vals` token (separated by comma):
   ```
