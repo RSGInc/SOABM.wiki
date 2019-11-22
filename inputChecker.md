@@ -120,9 +120,9 @@ Below are some example expressions for different types of checks
   ![](wiki_images/adjincExp.JPG)
   
   For performing this check for multiple fields, write the expression as follows and specify the list of field names under `Test_Vals` token (separated by comma):
-  ```
-  test_val in households.columns
-  ```
+  
+  ![](wiki_images/adjincExp_testval.JPG)
+  
   
 ###### Boundary checks
   Check if household size ('np') is greater than zero for each household
