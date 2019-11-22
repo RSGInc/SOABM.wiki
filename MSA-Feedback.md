@@ -17,12 +17,14 @@ For the Visum-based SOABM, MSA feedback was implemented on link times. Link volu
     - Create link-level user-defined-attributes (UDA) to store previous iteration link times for each demand segment (DSeg)<br/>
       tCur_SOV, tCur_SOVToll, tCur_HOV2, tCur_HOV2Toll, tCur_HOV3, tCur_HOV3Toll, tCur_TRUCK, tCur_TRUCKToll
     - Initialize the travel time UDAs to zero for the first iteration
-2. For each iteration
+2. For each ABM feedback iteration
    - Perform assignment
    - Run the existing skimming process for each DSeg. Visum assigns a sequential matrix number to each skim. These same skim numbers are used in CT-RAMP UECs. Therefore, the existing skimming process is run to generate skims with the same matrix numbers.
    - For each DSeg:
      - Compute MSA link times as:<br/>
-       `t_MSA = t_previous * (1-1/iteration) + t_current * (1/iteration)`
+       `t_MSA = t_previous * (1-1/iteration) + t_current * (1/iteration)`<br/>
+       The t_previous is zero for the 1st iteration as initialized in the initial preparation step. For 1st iteration, t_MSA simply becomes: <br/>
+       `t_MSA = 0* (1-1/1) + t_current * (1/1) = t_current`
      - Compute MSA generalized cost using `t_MSA`
      - Compute shortest path skims using MSA generalized cost. Compute `t_MSA` skim in addition to all other skims
      - Since all other skims already exist, they get overwritten by the skimming process
