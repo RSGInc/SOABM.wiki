@@ -19,7 +19,7 @@ For the Visum-based SOABM, MSA feedback was implemented on link times. Link volu
     - Initialize the travel time UDAs to zero for the first iteration
 2. For each ABM feedback iteration
    - Perform assignment
-   - Generate initial skims for each DSeg. The skim numbers must match the skim number specified in CT-RAMP UECs. 
+   - Generate initial skims for each DSeg. The skim numbers must match the skim numbers specified in CT-RAMP UECs. 
    - For each DSeg:
      - Compute MSA link times as:<br/>
        `t_MSA = t_previous * (1-1/iteration) + t_current * (1/iteration)`<br/>
