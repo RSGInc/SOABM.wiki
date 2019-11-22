@@ -18,8 +18,8 @@ For the Visum-based SOABM, MSA feedback was implemented on link times. Link volu
      - Create link-level user-defined-attributes (UDA) to store previous iteration link times for each demand segment (DSeg)<br/>
       tCur_SOV, tCur_SOVToll, tCur_HOV2, tCur_HOV2Toll, tCur_HOV3, tCur_HOV3Toll, tCur_TRUCK, tCur_TRUCKToll
      - Set travel time UDAs to previous iteration link times. For the first iteration, these are set to zero
-   - Run [assignment and skimming](https://github.com/RSGInc/SOABM/wiki/Model-Steps#step-7--create-skims-and-assignments-using-congested-speeds)
-   - Generate initial skims for each DSeg (demand segment). The skim numbers must match the skim numbers specified in CT-RAMP UECs 
+   - Perform [assignment and skimming](https://github.com/RSGInc/SOABM/wiki/Model-Steps#step-7--create-skims-and-assignments-using-congested-speeds) by running the procedures stored in config/visum/taz_skim_[TOD].xml
+   - Generate initial skims for each DSeg (demand segment) as described [here](https://github.com/RSGInc/SOABM/wiki/Model-Steps#step-7--create-skims-and-assignments-using-congested-speeds). The skim numbers must match the skim numbers specified in CT-RAMP UECs 
    - For each DSeg:
      - Compute MSA link times as:<br/>
        `t_MSA = t_previous * (1-1/iteration) + t_current * (1/iteration)`<br/>
