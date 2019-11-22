@@ -32,5 +32,5 @@ For the Visum-based SOABM, MSA feedback was implemented on link times. Link volu
      - Since all other skims already exist, they get overwritten by the skimming process
      - Overwrite the `tCur` skim with the newly computed `t_MSA` skim to be used by person travel demand process in next iteration
 
-The model is currently configured to run 5 feedback iterations. The ABM sample rate is increased steadily from 10% in the first iteration to 100% in the last iteration. Generally, 5 feedback loops is sufficient to reach convergence. Convergence can also be checked by computing %RMSE between the current and previous link volumes for the peak period. A %RMSE value of less than 5% indicates that convergence has reached. 
+The model is currently configured to run 5 feedback iterations. The ABM sample rate is increased steadily from 10% in the first iteration to 100% in the last iteration. Generally, 5 feedback loops are sufficient to achieve convergence. Convergence can be checked by computing %RMSE between the current and previous link volumes for the peak period. A %RMSE value of less than 5% indicates that convergence has reached. 
 
