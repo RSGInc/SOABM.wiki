@@ -174,7 +174,7 @@ Below are some example expressions for different types of checks
   The design of network level checks will depend on the transportation modeling software being used.  
 
 ### Running inputChecker
-The inputChecker is launched by the [RunModel.bat DOS batch file](https://github.com/RSGInc/SOABM/blob/master/template/RunModel.bat). The user also has an option to run inputChecker independent of the ABM run. inputChecker can be launched independetly by running the [inputChecker/RunInputChecker.bat](https://github.com/RSGInc/SOABM/blob/master/template/inputChecker/RunInputChecker.bat) file.
+inputChecker is launched by the [RunModel.bat DOS batch file](https://github.com/RSGInc/SOABM/blob/master/template/RunModel.bat). The user also has an option to run inputChecker independent of the ABM run. In order to run inputChecker by itself, run the [inputChecker/RunInputChecker.bat](https://github.com/RSGInc/SOABM/blob/master/template/inputChecker/RunInputChecker.bat) file.
 
 ### Analyzing inputChecker Log
 The final output from inputChecker is a log file which is outputted to the `inputChecker/logs` directory. The log file is named as `inputCheckerLog[RUN_DATE].LOG`. The log file can be opened using any text editor. The results of all checks are summarized in this log file. The following sections describe the organization and details of the log file.
