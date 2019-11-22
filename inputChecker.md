@@ -158,10 +158,11 @@ Below are some example expressions for different types of checks
   ```
 
 ###### Logical checks
-  To ensure that ABM outputs are meaningful, it is important to perform logical checks on input data. One such check is to compare the number of workers against available jobs in each industry. While they may not match exactly, the difference must not exceed 10%. For this check, first the number of workers and jobs by industry type must be calculated. This can be achieved by a series of `Calculate` operations. Next, the check can be performed for each industry type separately
+  To ensure that ABM outputs are meaningful, it is important to perform logical checks on input data. One such check is to compare the number of workers against available jobs in each industry. While they may not match exactly, the difference must not exceed 10%. For this check, first the number of workers and jobs by industry type must be calculated. This can be achieved by a series of `Calculate` operations. 
   
   ![](wiki_images/maz_total_emp.JPG)
-  
+  Next, the check can be performed for each industry type separately
+  ![](wiki_images/report_statistic.JPG)
   It can be noted in the above example that the indexing between the two arrays is off by one. This is because the `maz_occ_jobs` array is indexed on array position (starting from 0) whereas the `person_occ_workers` array is indexed on occupation type code which goes from 1 to 6. A consistent indexing must be used wherever possible to avoid coding errors.
 
   In addition to the result of this test, an analyst might be interested in knowing the actual ratio of jobs to workers. Therefore, a `Report_Statistic` can be specified for this test as:
