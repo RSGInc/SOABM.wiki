@@ -162,6 +162,7 @@ Below are some example expressions for different types of checks
   ```
   0.9 < maz_occp_jobs[0]/person_occ_workers[1] < 1.1
   ```
+  It can be noted in the above example that the indexing between the two arrays is off by one. This is because the `maz_occ_jobs` array is indexed on array position (starting from 0) whereas the `person_occ_workers` array is indexed on occupation type code which goes from 1 to 6. A consistent indexing must be used wherever possible to avoid coding errors.
   In addition to the result of this test, an analyst might be interested in knowing the actual ratio of jobs to workers. Therefore, a `Report_Statistic` can be specified for this test as `maz_occp_jobs[0]/person_occ_workers[1]`
 
 ###### Network checks
