@@ -15,6 +15,7 @@ This page describes multiple ways to interactively debug the SOABM Python code.
     - Go to Project + Properties:
       - Under General, set the working directory to the template folder (i.e. the same place as RunModel.bat).
       - Under Debug tab (still in the properties window), add a script arguments for the SOABM runmode to debug.  For example, type *taz_initial* in this setting in order to debug this step of the SOABM Python program.
+    - Make sure to click save to save the updated project properties.
   - Example
     - Set a breakpoint for when you debug the program.  Select a line in the source code and click on the grey area just left of the script to set a red breakpoint.  The print line in the startVisum() method is a good starting point.
     - Go to Debug + Start Debugging to start the program.  The debugger should highlight the line with the breakpoint and print some info to the console.
