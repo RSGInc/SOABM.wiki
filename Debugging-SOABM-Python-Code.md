@@ -20,7 +20,7 @@ This page describes multiple ways to interactively debug the SOABM Python code.
     - Set a breakpoint for when you debug the program.  Select a line in the source code and click on the grey area just left of the script to set a red breakpoint.  The print line in the startVisum() method is a good starting point.
     - Go to Debug + Start Debugging to start the program.  The debugger should highlight the line with the breakpoint and print some info to the console.
     - Go to Debug + Step Over to execute the next line, which is to load the version file.
-    - Next explore variables with the Locals Window or execute Python commands via Tools + Python + Python Debug Interactive console.
+    - Next explore variables with the Locals Window or execute Python commands via Debug > Windows > Python Debug Interactive.
   - If you need to start over, go to Debug + Stop Debugging.
   - Further information on debugging Python with Visual Studio is [here](https://docs.microsoft.com/en-us/visualstudio/python/debugging-python-in-visual-studio?view=vs-2019).
 
