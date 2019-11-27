@@ -1,8 +1,8 @@
 This page describes multiple ways to interactively debug the SOABM Python code.
 
-## Visual Studio Community edition
+## Visual Studio Community edition - v2019
   - Setup
-    - Install [Visual Studio Community Edition](https://visualstudio.microsoft.com/vs/features/python/).  Make sure to install the Python development version/package.
+    - Install [Visual Studio Community Edition](https://visualstudio.microsoft.com/vs/features/python/) (version 2019).  Make sure to install the Python development version/package.
     - Open Visual Studio.
     - Go to File + New Project + and select Python + New Application.  Save the project in a location for later use.  
     - Go to View + Solution Explorer, then right click on Python Environments and select View all Python environments.
