@@ -11,8 +11,7 @@ This page describes multiple ways to interactively debug the SOABM Python code.
     - The environment that was just added should show up in the Python Environments window as "Python27 Custom environment".  Switch the drop down menu set to "Overview" to "Configure" or click "Configure or remove environment".  The Change the Description to something more meaningful like "SOABM" and click Apply.
     - Go to View + Solution Explorer, then right click on Python Environments and select Add/ environments and select PythonSOABM choose "Existing environment" and set "Environment" to the custom environment that was just created and named above. Click Add.
   - Debugging
-    - Right click on the Python application in the Solutions Explorer and select Add and then Existing Item.  Browse to and select the SOABM.py script in order to add it to the project.
-    - Once added to the project, right click and select Set as Startup File.
+    - Right click on the Python Project in the Solutions Explorer and select Add and then Existing Item.  Browse to and select the SOABM.py script in order to add it to the project.
     - Go to Project + Properties:
       - Under General, set the working directory to the template folder (i.e. the same place as RunModel.bat).
       - Under Debug tab (still in the properties window), add a script arguments for the SOABM runmode to debug.  For example, type *taz_initial* in this setting in order to debug this step of the SOABM Python program.
