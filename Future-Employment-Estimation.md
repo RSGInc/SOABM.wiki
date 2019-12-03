@@ -16,4 +16,4 @@ Each of these steps is described in greater detail below.
 
 ## Obtain OED Forecast
 
-The Oregon Employment Department provides 10 year employment forecasts for every economic region (clusters of counties) in Oregon.  At the time of this documentation the 2017-27 forecast could be downloaded [here](https://www.qualityinfo.org/documents/10182/92203/Oregon+Occupational+Employment+Projections+2017-2027?version=1.10).
+The Oregon Employment Department provides 10 year employment forecasts for every economic region (clusters of counties) in Oregon.  At the time of this documentation the 2017-27 forecast for the Rouge Valley Area could be downloaded [here](https://www.qualityinfo.org/more-articles?assetPubId=101_INSTANCE_zzQVrB7aEq2k).
