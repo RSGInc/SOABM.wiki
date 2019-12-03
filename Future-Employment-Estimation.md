@@ -13,3 +13,7 @@ The overall steps to develop the future year employment and worker totals are as
   - Map ABM occupation categories to employment groups to growth works by occupation category in a similar fashion as employment (jobs) were grown.
 
 Each of these steps is described in greater detail below.
+
+## Obtain OED Forecast
+
+The Oregon Employment Department provides 10 year employment forecasts for every economic region (clusters of counties) in Oregon.  At the time of this documentation the 2017-27 forecast could be downloaded [here](https://www.qualityinfo.org/documents/10182/92203/Oregon+Occupational+Employment+Projections+2017-2027?version=1.10).
