@@ -136,8 +136,8 @@ The third set of skims created are the TAP (transit stop-to-stop) skims. The TAP
    2. Link runtime for other facilities = tCur / 0.75
    3. Node dwell time = 120 seconds per mile traveled
    4. Path finding choice using ‘optimal strategies’
-   5. Path finding weights for set 1 <sup>*</sup> = IVT=1, WLK=2, OWT=2, TWT=2, NTR=10min
-   6. Path finding weights for set 2 <sup>*</sup> = IVT=1, WLK=2, OWT=2, TWT=2, NTR=20min
+   5. Path finding weights for set 1 <sup>*</sup> = IVT=1, WLK=2, OWT=2, TWT=2, NTR=10min (typical rider)
+   6. Path finding weights for set 2 <sup>*</sup> = IVT=1, WLK=2, OWT=2, TWT=2, NTR=20min (rider who prefers not to transfer)
    7. Path finding weights for set 3 <sup>*</sup> = IVT=1, WLK=2, OWT=2, TWT=2, NTR=20min (same as set2 for now)
    8. Headway attribute = LineRoute\[TOD]_HEADWAY (seconds)
    9. Transit walk links are permitted and max walk time is set to 30 minutes 
