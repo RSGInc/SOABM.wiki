@@ -172,6 +172,7 @@ SOABM produces multiple types of network LOS indicators, often called skim matri
 | IVTT(ComRail)    | In-Vehicle Time Tsys ComRail    | 8    |
 | IVTT(ExpBus)    | In-Vehicle Time Tsys ExpBus    | 9    |
 | IVTT(LightRail)    | In-Vehicle Time Tsys LightRail    | 10    |
+| Demand    | The OD matrix for the TOD and SETID   | 107    |
 
 
 ### TAP to TAP Fare Matrix - skims\fare.omx
