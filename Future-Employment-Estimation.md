@@ -23,7 +23,7 @@ The Oregon Employment Department (OED) provides 10 year employment forecasts for
 OED publishes a very rich set of projections for both industry employment (jobs) and occupational employment (workers).  Each of these is more detailed than the categories the ABM, so aggregation is needed to take the information published by OED and align it (use it) in the ABM.  The following table maps the industry categories:
 
 ### Industry Category Mapping
-| Description                                                                        | ABM Employment Inputs | OED Projected categories                                        | High Level Grouping for Future Allocation |
+| Description                                                                        | ABM Employment Categories | OED Projected Categories                                        | High Level Grouping for Future Allocation |
 |------------------------------------------------------------------------------------|-----------------------|-----------------------------------------------------------------|-------------------------------------------|
 | Accommodation and Food Services   employment (NAICS 72)                            | EMP_ACCFD             | Accommodation and Food Services                                 | Service                                   |
 | Administrative   and Support and Waste Management employment (NAICS 56)            | EMP_ADMIN             | Professional and Business Services                              | Service                                   |
