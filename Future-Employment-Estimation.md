@@ -49,3 +49,15 @@ OED publishes a very rich set of projections for both industry employment (jobs)
 | Utilities   employment (NAICS 22)                                                  | EMP_UTIL              | Transportation, Warehousing, and Utilities                      | Service                                   |
 | Wholesale   Trade employment (NAICS 42)                                            | EMP_WHOLE             | Wholesale Trade                                                 | Retail                                    |
 | Wood   Product Manufacturing employment (NAICS 32)                                 | EMP_WOOD              | Wood Product Manufacturing                                      | Industry                                  |
+
+Occupation, or workers, is not represented in as much detail as the industry (jobs) side (above).  The ABM is broken into 6 occupational categories, which are an aggregation of the Standard Occupational Classification [(SOC)](https://www.bls.gov/soc/) used in Census (which then aligns with NAICS on the employment/industry side).  The following table maps the occupation categories used in the ABM:
+
+### Occupation Category Mapping
+| Description                                       | ABM Occupation Categories | OED / SOC Title | SOC Codes             |
+|---------------------------------------------------|---------------------------|-----------------|-----------------------|
+| Management, Business, Science and Arts                  | OCCP1                     | Management; Business and Financial Operations; Computer and Mathematical; Architecture and Engineering; Life, Physical, and Social Science; Arts, Design, Entertainment, Sports, and Media; Personal Care and Service  | 11, 13, 15, 17, 19, 27, 39 |
+| White Collar Service                              | OCCP2                     |  Community and Social Service; Legal; Education, Training, and Library; Healthcare Practitioners and Technical; Healthcare Support    | 21, 23, 25, 29, 31    |
+| Blue Collar Service                               | OCCP3                     |  Protective Service; Food Preparation and Serving Related; Building and Grounds Cleaning and Maintenance;   | 33, 35, 37            |
+| Sales and Office Support                             | OCCP4                     |  Sales and Related; Office and Administrative Support               | 41, 43                |
+| Natural Resource, Construction and Maintenance  | OCCP5                     |  Farming, Fishing, and Forestry; Construction and Extraction; Installation, Maintenance, and Repair      | 45, 47, 49            |
+| Production, Transportation and Material Moving   | OCCP6                     |  Production; Transportation and Material Moving; Military Specific               | 51, 53, 55            |
