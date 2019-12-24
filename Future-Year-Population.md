@@ -74,7 +74,7 @@ The adjusted (aged) PUMS data for the model area provides the relationship neede
 
 ### Total Households
 
-As is discussed in the introduction the population total by age is the one "known" input to the future population synthesis.  The total number of households is informed by the population.  It's an outcome of the population input.  After using the PUMS aged weights, the 2045 SOABM average household size was determined to be **2.12** across the three PUMAs covered by SOABM.  This was a decrease from the 2010 model region average household size of 2.45.  For SOABM, 351,200 persons were generated for 2045, with a corresponding **165,600 households**.  This total number of households was then distributed across the MAZs (as informed by land use allocation processes and consolation with local partners).  Then the MAZ totals were used as aged PUMS data was used to proportion the total future households across the various household level demographics at the MAZ and TAZ level.  As is discussed in the following sections.
+As is discussed in the introduction the population total by age is the one "known" input to the future population synthesis.  The total number of households is informed by the population.  It's an outcome of the population input.  After using the PUMS aged weights, the 2045 SOABM average household size was determined to be **2.2** (345,220/156,752) across the three PUMAs covered by SOABM (which were converted to the original two PUMA system to accommodate UGB level controls).  This was a decrease from the 2010 model region average household size of 2.46 (262,899/106,873) and the 2017 regional average household size of 2.32 (267,852/115,275).  For SOABM, 345,220 persons were generated for 2045, with a corresponding **157,600 households**.  This total number of households was then distributed across the MAZs (as informed by land use allocation processes and consolation with local partners).  Then the MAZ totals were used as aged PUMS data was used to proportion the total future households across the various household level demographics at the MAZ and TAZ level.  As is discussed in the following sections.
 
 It should be further noted that the existing year demographic trends by MAZ and TAZ are used as the starting point.  The region wide trends from the aged PUMS analysis is then used (along with the future year total households by MAZ) to just the existing year demographic trends into the future.  The adjustments are made consistently across all zones in the region.
 
@@ -84,8 +84,9 @@ After the aged PUMS data trends were applied the overall housing type by MAZ shi
 
 |          | SF_HH | DUPLEX_HH | MF_HH | MH_HH |
 |----------|-------|-----------|-------|-------|
-| Current | 73%   | 3%        | 14%   | 9%    |
-| Future   | 64%   | 4%        | 16%   | 16%   |
+| Base (2010) | 73%   | 3%        | 14%   | 9%    |
+| Current (2017) | 69%   | 4%        | 15%   | 13%    |
+| Future (2045)  | 62%   | 5%        | 17%   | 15%   |
 
 With a shift away from single family to other types, specifically mobile home.
 
@@ -93,26 +94,19 @@ With a shift away from single family to other types, specifically mobile home.
 
 |          | HHINC1 | HHINC2 | HHINC3 | HHINC4 | HHINC5 | HHINC6 | HHINC7 | HHINC8 |
 |----------|--------|--------|--------|--------|--------|--------|--------|--------|
-| Current | 15%    | 13%    | 13%    | 16%    | 19%    | 11%    | 8%     | 4%     |
-| Future   | 19%    | 15%    | 14%    | 16%    | 17%    | 9%     | 7%     | 4%     |
+| Base (2010) | 15%    | 13%    | 14%    | 16%    | 19%    | 11%    | 8%     | 4%     |
+| Current (2017)  | 15%    | 13%    | 14%    | 16%    | 19%    | 11%    | 8%     | 4%     |
+| Future (2045)  | 17%    | 14%    | 13%    | 16%    | 18%    | 9%     | 8%     | 5%     |
 
 This table shows that the aged PUMS data shifts overall income slightly lower.
-
-### Households by Size
-
-|          | HHSIZE1 | HHSIZE2 | HHSIZE3 | HHSIZE4 |
-|----------|---------|---------|---------|---------|
-| Current | 27%     | 39%     | 15%     | 19%     |
-| Future   | 33%     | 42%     | 12%     | 13%     |
-
-This table shows that the aged PUMS data shifts overall smaller homes.
 
 ### Households with Children
 
 |          | HHWCHILD | HHWOCHILD |
 |----------|----------|-----------|
-| Current | 29%      | 71%       |
-| Future   | 20%      | 80%       |
+| Base (2010) | 29%      | 71%       |
+| Current (2017) | 29%      | 71%       |
+| Future (2045)  | 23%      | 77%       |
 
 This table shows that the aged PUMS data shifts overall to more households without children.
 
@@ -120,30 +114,32 @@ This table shows that the aged PUMS data shifts overall to more households witho
 
 |          | HHWORK0 | HHWORK1 | HHWORK2 | HHWORK3 |
 |----------|---------|---------|---------|---------|
-| Current | 37%     | 35%     | 24%     | 3%      |
-| Future   | 47%     | 30%     | 19%     | 3%      |
+| Base (2010) | 37%     | 35%     | 25%     | 3%      |
+| Current (2017) | 37%     | 35%     | 25%     | 3%      |
+| Future (2045)   | 41%     | 32%     | 23%     | 4%      |
 
-This table shows that the aged PUMS data shifts to less workers overall with a large shift to zero worker households.   This represents an overall shift to about 38% have the total population having a full time occupation (~132,000 workers).
+This table shows that the aged PUMS data shifts to less workers overall with a large shift to zero worker households.   This represents an overall slight shift (reduction) to about 41% have the total population having a full time occupation (~143,000 workers).  The 2017 year represented approximately 42% of the population having a full time job.
 
 ### Total Workers by Occupation
 
-As is noted above overall workers decreases.  The original 2017 controls (and census data) had 41% of the population having a full time job.  After the aging process only 38% of the total population had an occupation.  Overall the distribution of those jobs by occupation type doesn't shift significantly.  
+If the population is only aged (without an occupation control), the overall number of workers decreases.  Additionally, the shifts from the above demographics all follow the same trend but are slightly more pronounced.  In the configuration described on this page, both age and occupation are controlled for.  What that results in is the older part of the population that is still working getting higher weights.  As a result the table below is not an artifact of the "aging" process, like the tables above. Instead it is just a reflection of the controls provided.  However, they are still presented here to show how the occupational make up for the region is assumed to shift over time; which is not very much, but there are slight differences (Management-OCCP1 and Blue Collar-OCCP3 slightly increase while White Collar-OCCP2 slightly decreases).
 
 |          | OCCP1 | OCCP2 | OCCP3 | OCCP4 | OCCP5 | OCCP6 |
 |----------|-------|-------|-------|-------|-------|-------|
-| Current | 23%   | 19%   | 12%   | 25%   | 9%    | 12%   |
-| Future  | 22%   | 17%   | 13%   | 24%   | 10%   | 13%   |
+| Base (2010) | 23%   | 19%   | 12%   | 25%   | 9%    | 12%   |
+| Current (2017) | 23%   | 19%   | 12%   | 25%   | 9%    | 12%   |
+| Future (2045)  | 24%   | 17%   | 13%   | 25%   | 9%   | 12%   |
 
 ### Review of Weight Adjustments
 
-As part of the review of the results, the extent to which the PUMS weights were adjusted was also reviewed.  The following figure has a black line depicting the unaltered PUMS weight for each Southern Oregon (PUMAs 901, 902, and 800) PUMS household record used ordered from smallest (left) to largest (right).  The red scatter dots around the black line show how each PUMS household weight was altered by the IPF in order to achieve the 2017 age distribution for the model area.  The blue does represent the further adjustment needed to achieve the 2045 age distribution using the existing PUMS data.  One can see that there is a distinct upper adjustment line in the blue dots.  These are likely older households that get used more often via the weights to achieve the older age distribution.  The larger population (the majority population) is shifted down, but not as much, as the weight adjustment is distributed over a larger record (population) sample.
+As part of the review of the results, the extent to which the PUMS weights were adjusted was also reviewed.  The following figure has a black line depicting the unaltered PUMS weight for each Southern Oregon (PUMAs 901, 902, and 800, noting 901 and 902 were combined to the 900 PUMA) PUMS household record used ordered from smallest (left) to largest (right).  The red scatter dots around the black line show how each PUMS household weight was altered by the IPF in order to achieve the 2017 age distribution for the model area.  The blue does represent the further adjustment needed to achieve the 2045 age/occupation distribution using the existing PUMS data.  One can see that there are two distinct upper adjustment lines in the blue dots.  These are likely older households that get used more often via the weights to achieve the older age distribution and then again older population households that still have members of the household in the workforce.  The larger population (the majority population) is shifted down, but not as much, as the weight adjustment is distributed over a larger record (population) sample.
 
-An important note for both of the following plots - The weights have been normalized so that each set of weights produces the same number of total households (in this case, each set of weights produces 154,898 households).  In actual execution the 2045 weights produce the number of households needed in 2045 (~165,600) and the 2017 weights produce the number of households specified for 2017 (115,275).  But for an apples-to-apples comparison all the weights were normalized the the original household total of the three PUMA region so that all the weights would sum to the same answer, and no overall skewing to a higher or lower total population would be present in the comparisons.
+An important note for both of the following plots - The weights have been normalized so that each set of weights produces the same number of total households.  For an apples-to-apples comparison all the weights were normalized the the original household total of the three PUMA region so that all the weights would sum to the same answer, and no overall skewing to a higher or lower total population is therefore present in the comparisons.
 
 ![](wiki_images/WeightAdjustmentPlot.png)
 
-The second plot below shows how the percent change is established when adjusting the weights to 2017 and is then increased when adjusting the weights to 2045.  The 2017 percent change is clustered around zero with no percent change being greater than 30%.  When pushing the PUMS weights to 2045, the older households are pushed to change by as much as 100%.  The younger households are decreased by up-to ~50% to compensate for the aging.  Fewer households have a change near 0%, as this overall shifting seems relatively evenly distributed across all households (weights).
+The second plot below shows how the percent change is established when adjusting the weights to 2017 and is then increased when adjusting the weights to 2045.  The 2017 percent change is within a 100% change, noting that there seems to be a lack of records with very little change (few households clustered around 0% change).  On the positive side that shows that all households are being used in the adjustment to achieve the age and occupation controls.  On the downside it would be preferred if the 5% PUMS sample didn't need to be adjusted to the level show in the red bars just to achieve the existing year inputs.  When pushing the PUMS weights to 2045, the older households are pushed to change by as much as 200%.  The younger households are decreased by up-to ~100% to compensate for the aging.  
 
 ![](wiki_images/WeightPercentChangePlot.png)
 
-Overall the adjustments to the PUMS weights seem reasonable.
+Overall the adjustments to the PUMS weights seem reasonable given that the weights are being adjusted on two dimensions to both be aged while also assuming that relative percentage of persons in the workforce was relatively unchanged (only a 1% reduction for the region, 42% to 41%).
