@@ -10,6 +10,7 @@ The overall steps to develop the future year employment and worker totals are as
   - Download (obtain) OED 10 year forecasts for the area
   - Map ABM industry (employment/jobs) and occupation (workers) categories to OED employment categories and sum base (or existing) year ABM employment totals to the OED categories
   - Apply 10 year OED industry and occupation growth rates for the required number of years to reach the ABM future year to obtain future year employment totals.
+  - Compare and adjust as needed the end result of the regional forecasted occupation and industry totals.  Current guidance is that each occupation category should be within 10% of the regional forecasted job supply (employment by MAZ).
 
 Each of these steps is described in greater detail below.
 
@@ -77,3 +78,19 @@ With 10 year forecasts for both industry (jobs) and occupation (workers) obtaine
 | Production, Transportation and Material Moving   | 51, 53, 55  | 15,992  | 17,381 | 1,389   | 8.7% | 0.87%          |
 
 These growth rates are then applied to the existing year developed occupation or employment (job) totals to create PUMA or region (like County or UGB) level control totals for the area.  In the case of employment there is a separate process to do an initial allocation of the employment down to the TAZ and then MAZ level.  The MAZ level employment data is then reviewed and adjusted as needed by local officials and representatives to ensure that employment growth is in alignment with current and anticipated development plans and projects.  For occupation (workers), currently the process only allocates those totals down to the PUMA level, and so the end result is the product from applying the annual growth rates developed above to the PUMA level existing occupation totals.
+
+## Review and Adjust Regional Employment Totals
+
+It is possible and likely that this work will not result in a perfectly balanced set of inputs.  Depending on the region, there can be some imbalance between workers (by occupation) and the job supply, however in most cases they should be roughly equal for a given modeled region.  Current guidance suggests that no occuptaion total should be more than 10% different (high or low) than the job supply.  The "job supply" refers to MAZ level employment by the 24 employment categories summed up to the 6 occupation categories used in ABM for the entire model region (noting that workers can travel to jobs all over the region, so sub-area totaling and balancing should not be necessary or recommended).
+
+The [Occupation Factors](https://github.com/RSGInc/SOABM/blob/master/template/uec/occFactors.csv) table allows for the 24 employment categories to be divided and re-tabulated into jobs by occupation category.  The MAZ employment should be summed by each of the 24 employment categories and then the occupation factors table can be used to develop jobs by the six occupation categories for the region.  These job totals (by occupation) are then compared to the occupation (workers) controls by category.  An example of this is provided below.  In that table one can see that "OCCP5" (Natural Resource, Construction and Maintenance) is about 20% too high when compared to the number of jobs.  Because of this a manual intervention was made to adjust OCCP5 down to about ~14,500 (or just under the 110% of the job supply total).
+
+| Category | Occupation | Employment | Comparison |
+|----------|------------|------------|------------|
+| OCCP1    | 34,521     | 34,444     | 100%       |
+| OCCP2    | 23,966     | 23,838     | 101%       |
+| OCCP3    | 18,974     | 20,804     | 91%        |
+| OCCP4    | 35,991     | 35,917     | 100%       |
+| **OCCP5**    | **15,938**     | **13,341**     | **119%**      |
+| OCCP6    | 16,212     | 16,379     | 99%        |
+
