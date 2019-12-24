@@ -70,11 +70,11 @@ With 10 year forecasts for both industry (jobs) and occupation (workers) obtaine
 
 | Category             | SOC                 | 2017Total | 2027Total | Growth | Growth% | Annual Growth% |
 |-----------------------|-----------------------|-----------|-----------|--------|---------|----------------|
-| Mgmt, Business, Science and Arts                  |  11,13,15,17,19,27,39 | 21,733     | 24,956     | 3,223   | 14.8%  | 1.48%          |
-| White Collar Service                              | 21, 23, 25, 29, 31    | 20,883     | 23,715     | 2,832   | 13.6% | 1.36%          |
-| Blue Collar Service                               |  33, 35,37            | 18,977     | 21,681     | 2,704   | 14.2% | 1.42%          |
-| Sales, Office Support                             | 41, 43                | 32,903     | 34,846     | 1,943   | 5.9% | 0.59%          |
-| Natural Resource, Construction and Maintenance  | 45, 47, 49            | 12,675     | 14,995     | 2,320   | 18.3% | 1.83%          |
-| Production, Transportation and Material Moving   | 51, 53, 55            | 15,992     | 17,381     | 1,389   | 8.7% | 0.87%          |
+| Mgmt, Business, Science and Arts |  11, 13, 15, 17, 19, 27, 39 | 21,733   | 24,956     | 3,223   | 14.8%  | 1.48%   |
+| White Collar Service     | 21, 23, 25, 29, 31    | 20,883     | 23,715     | 2,832   | 13.6% | 1.36%          |
+| Blue Collar Service    |  33, 35,37            | 18,977     | 21,681     | 2,704   | 14.2% | 1.42%          |
+| Sales, Office Support     | 41, 43                | 32,903     | 34,846     | 1,943   | 5.9% | 0.59%          |
+| Natural Resource, Construction and Maintenance  | 45, 47, 49   | 12,675   | 14,995 | 2,320   | 18.3% | 1.83%          |
+| Production, Transportation and Material Moving   | 51, 53, 55  | 15,992  | 17,381 | 1,389   | 8.7% | 0.87%          |
 
-
+These growth rates are then applied to the existing year developed occupation or employment (job) totals to create PUMA or region (like County or UGB) level control totals for the area.  In the case of employment there is a separate process to do an initial allocation of the employment down to the TAZ and then MAZ level.  The MAZ level employment data is then reviewed and adjusted as needed by local officials and representatives to ensure that employment growth is in alignment with current and anticipated development plans and projects.  For occupation (workers), currently the process only allocates those totals down to the PUMA level, and so the end result is the product from applying the annual growth rates developed above to the PUMA level existing occupation totals.
