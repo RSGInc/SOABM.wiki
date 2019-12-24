@@ -63,3 +63,18 @@ Occupation, or workers, is not represented in as much detail as the industry (jo
 | Production, Transportation and Material Moving   | OCCP6                     |  Production; Transportation and Material Moving; Military Specific               | 51, 53, 55            |
 
 Additionally, the ABM has an internal crosswalk that helps to associate workers by occupation into jobs in the right industry.  This is not a perfectly clean alignment, but the [Occupation Factors](https://github.com/RSGInc/SOABM/blob/master/template/uec/occFactors.csv) crosswalk helps split jobs into occupation categories, so that workers can be attracted to the correct locations.   This file can and should be used for total employment and workers to help ensure an approximate balance between the number of workers specified with the number of jobs specified.
+
+## Apply Growth Rates to Create Future Year Totals
+
+With 10 year forecasts for both industry (jobs) and occupation (workers) obtained from OED and crosswalks for those growth projections to the ABM employment (jobs) and occupation categories, future year totals for both (jobs and workers) can be established.  OED's forecasts come at a multi-county region (in this case Jackson and Josephine) and not the model boundary specifically, therefore the total values from the forecasts can not be used directly.  Instead the current year and forecast year values from OED are aggregated based on the crosswalks above and then used to develop an annual growth rate (trend).  Below is an example of that process for occupation for the 2017-27 OED data obtained. 
+
+| Category             | SOC                 | 2017Total | 2027Total | Growth | Growth% | Annual Growth% |
+|-----------------------|-----------------------|-----------|-----------|--------|---------|----------------|
+| Mgmt, Business, Science and Arts                  |  11,13,15,17,19,27,39 | 21,733     | 24,956     | 3,223   | 14.8%  | 1.48%          |
+| White Collar Service                              | 21, 23, 25, 29, 31    | 20,883     | 23,715     | 2,832   | 13.6% | 1.36%          |
+| Blue Collar Service                               |  33, 35,37            | 18,977     | 21,681     | 2,704   | 14.2% | 1.42%          |
+| Sales, Office Support                             | 41, 43                | 32,903     | 34,846     | 1,943   | 5.9% | 0.59%          |
+| Natural Resource, Construction and Maintenance  | 45, 47, 49            | 12,675     | 14,995     | 2,320   | 18.3% | 1.83%          |
+| Production, Transportation and Material Moving   | 51, 53, 55            | 15,992     | 17,381     | 1,389   | 8.7% | 0.87%          |
+
+
