@@ -58,7 +58,7 @@ In either case (for the base year age distribution or the future year age distri
   3. The starting household weights are saved out.
   4. The IPF control is set, which is the total number of person records per bin (meaning that the column sums of the table above needs to sum to the control given). 
   5. A While loop is then run.  In that while loop the change needed for each of the 12 age categories plus 6 occupation categories is calculated as a factor.  A given household weight can apply to multiple age and occupation categories, the factor for each age/occ category is repeated for every person in the household and then an average is taken.  For household ID 20 in the table above this would mean that the factor for Age1 would be included once, Age2 twice, Age7 twice, Occ4 once, and Occ5 once.  So the factor applied to HHID 20 would be = (Age1_Factor + Age2_Factor + Age2_Factor + Age7_Factor + Age7_Factor + Occ4_Factor + Occ5_Factor) / 7 
-  6. The while loop is iterated until the adjusted weights by household times the persons in each age/occ category summed by age and occupation category equals the global control totals by the 12 age and 6 occupation categories within a set tolerance, or until a maximum number of iterations is hit. For the base year it takes 65 iterations of this loop to achieve all 12 age and 6 occupation category totals are within 0.01% of the total number of people specified per age/occ category.
+  6. The while loop is iterated until the adjusted weights by household times the persons in each age/occ category summed by age and occupation category equals the global control totals by the 12 age and 6 occupation categories within a set tolerance, or until a maximum number of iterations is hit. For the base year it takes 41 iterations for PUMA 800 and 78 iterations for PUMA 900 (Jackson County) of this loop to achieve all 12 age and 6 occupation category totals are within 0.01% of the total number of people specified per age/occ category.
 
 ### Future Year Controls (Age and Occupation Category Totals)
 
@@ -66,13 +66,11 @@ This step is a simple reading in of the desired future year totals by age/occ ca
 
 ### Adjust PUMS Weights to Future Year Age and Occupation Distributions
 
-This process is identical to the steps for the base year, except now the starting point is the weights that were adjusted for the base year age and occupation totals, as opposed to raw PUMS weights, and the controls are now the future age and occupation totals.  In this SOABM example, it took 79 iterations for the IPF while loop to achieve all 12 age and 6 occupation category totals are within 0.01% of the total number of people specified per age/occ category.
+This process is identical to the steps for the base year, except now the starting point is the weights that were adjusted for the base year age and occupation totals, as opposed to raw PUMS weights, and the controls are now the future age and occupation totals.  In this SOABM example, it took 99 iterations for PUMA 800 and 78 interations for PUMA 900 (Jackson County) for the IPF while loop to achieve all 12 age and 6 occupation category totals are within 0.01% of the total number of people specified per age/occ category.
 
 ## Resulting Future Population Outcomes
 
 The adjusted (aged) PUMS data for the model area provides the relationship needed to grow the future population controls in a way that is consistent with the demographic area for the region.  The following summarizes how each of the population synthesizer controls for the ABM were impacted by using the aged PUMS weights.
-
-** left off on page updates here**
 
 ### Total Households
 
