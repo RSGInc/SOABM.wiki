@@ -8,9 +8,8 @@ Historically with trip-based model work, future employment was allocated at the 
 
 The overall steps to develop the future year employment and worker totals are as follows:
   - Download (obtain) OED 10 year forecasts for the area
-  - Map ABM employment categories to OED employment categories and sum base (or existing) year ABM employment totals to the OED categories
-  - Apply 10 year OED employment growth rates for the required number of years to reach the ABM future year to obtain future year employment totals.
-  - Map ABM occupation categories to employment groups to growth works by occupation category in a similar fashion as employment (jobs) were grown.
+  - Map ABM industry (employment/jobs) and occupation (workers) categories to OED employment categories and sum base (or existing) year ABM employment totals to the OED categories
+  - Apply 10 year OED industry and occupation growth rates for the required number of years to reach the ABM future year to obtain future year employment totals.
 
 Each of these steps is described in greater detail below.
 
