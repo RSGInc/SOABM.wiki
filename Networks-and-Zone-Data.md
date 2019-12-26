@@ -74,7 +74,7 @@ The version file uses the following VISUM network objects:
 | Lanes_[TOD]       | Lanes by time-of-day, which is set equal to NUMLANES by the time-of-day TAZ skimming and assignment procedures.  This attribute does not need to be edited by the user.  The code does not currently allow for the number of lanes to change throughout the day, but these fields were kept so that the functionality of having a different number of lanes by period could be quickly added back in. |
 | FFSPEED           | Used to store and get V0PrT since V0PrT is overwritten by the initial TomTom speed skimming procedures. Cannot be coded by the user as it is updated during the model run.                                                                                                     |
 | Speed[Day]        | TomTom historic speed data. Does not need to be coded by user. Documentation field.                                                                                                                                                                                     |
-| AddVal1,2,3       | Used for internal calculations. Does not need to be coded by user.            
+| AddVal1,2,3       | Used for internal calculations. Does not need to be coded by user.  |          
 
 ### TAZ (ZONE) Attributes
 
