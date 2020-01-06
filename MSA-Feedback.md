@@ -41,9 +41,9 @@ The model is currently configured to run 5 feedback iterations. The ABM sample r
 ***
 
 
-### MSA Implementation in SOABM
+### References
 
-* Boyce, D. and Bar-Gera, H. (2006) Solving the Sequential Travel Forecasting Procedure with Feedback. 16th PTV Vision User Group Meeting 2006
-* Florian, M. (2009) Comment on convergence methodology of large scale model systems, TMIP-L@LISTSERV.TAMU.EDU, February 7, 2009
-* Slavin, H., Lam, J., Nanduri, K. (2015) Traffic Assignment and Feedback Research to Support Improved Travel Forecasting. 2015. Federal Transit Administration (FTA), Final Report accessed from https://www.transit.dot.gov/sites/fta.dot.gov/files/traffic-assignment-and-feedback-research-to-support-improved-travel-forecasting.pdf
-* Travel Model Improvement Program (TMIP). (1996) Incorporating Feedback in Travel Forecasting: Methods, Pitfalls and Common Concerns, March 1996
+1. Boyce, D. and Bar-Gera, H. (2006) Solving the Sequential Travel Forecasting Procedure with Feedback. 16th PTV Vision User Group Meeting 2006
+2. Florian, M. (2009) Comment on convergence methodology of large scale model systems, TMIP-L@LISTSERV.TAMU.EDU, February 7, 2009
+3. Slavin, H., Lam, J., Nanduri, K. (2015) Traffic Assignment and Feedback Research to Support Improved Travel Forecasting. 2015. Federal Transit Administration (FTA), Final Report accessed from https://www.transit.dot.gov/sites/fta.dot.gov/files/traffic-assignment-and-feedback-research-to-support-improved-travel-forecasting.pdf
+4. Travel Model Improvement Program (TMIP). (1996) Incorporating Feedback in Travel Forecasting: Methods, Pitfalls and Common Concerns, March 1996
