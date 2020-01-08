@@ -29,7 +29,7 @@ For the Visum-based SOABM, MSA feedback was implemented on link times. Link volu
        The t_previous is zero for the 1st iteration as initialized in the initial preparation step. For 1st iteration, t_MSA simply becomes: <br/>
        `t_MSA = 0 * (1-1/1) + t_current * (1/1) = t_current`
      - Compute MSA generalized cost using `t_MSA` as follows:<br/>
-       `Generalized Cost = 1 * t_MSA + 166.5 * Toll_PrTSys([DSEG]) + 0.02 * LENGTH`<br/>
+       `Generalized Cost = 1 * t_MSA + (3600/[VOT]) * Toll_PrTSys([DSEG]) + (3600 * [AOC]/[VOT] * Length)`<br/>
        Detailed information on generalized cost can be found [here](https://github.com/RSGInc/SOABM/wiki/Model-Steps#taz-skims)
      - Compute shortest path skims using MSA generalized cost. Compute `t_MSA` skim in addition to all other skims
      - Since all other skims already exist, they get overwritten by the skimming process
