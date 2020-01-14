@@ -49,6 +49,7 @@ OED publishes a very rich set of projections for both industry employment (jobs)
 | Utilities   employment (NAICS 22)                                                  | EMP_UTIL              | Transportation, Warehousing, and Utilities                      | Service (change to Other)                          |
 | Wholesale   Trade employment (NAICS 42)                                            | EMP_WHOLE             | Wholesale Trade                                                 | Retail (change to Other)                              |
 | Wood   Product Manufacturing employment (NAICS 32)                                 | EMP_WOOD              | Wood Product Manufacturing                                      | Industry                                  |
+
 **Note - Errors were found with the original categorization used in this process.  11 corrections to the "High Level Grouping for Future Allocation" have been made as captured above.  When this allocation process is next applied the corrected categories should be used and the document should be updated to just reflect the correct categorization.  AB 1-14-20**
 
 Occupation, or workers, is not represented in as much detail as the industry (jobs) side (above).  The ABM is broken into 6 occupational categories, which are an aggregation of the Standard Occupational Classification [(SOC)](https://www.bls.gov/soc/) used in Census (which then aligns with NAICS on the employment/industry side).  The following table maps the occupation categories used in the ABM:
