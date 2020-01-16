@@ -99,19 +99,28 @@ If the amount of RAM or the number of processing threads for CT-RAMP needs to be
 ## Creating and Running a new Scenario
 
 To create and run a new model scenario (run), do the following:  
-1. On initial checkout, expand the dependencies.zip to a folder called dependencies. This includes installs of Java, Python, and R.  Every scenario is contained within its own folder, with a unique name. The folder name is the same as the scenario name. The dependencies folder must be next to the scenario folder since it is referenced in the RunModel.bat via ..\dependencies.  **Note this is only on initial checkout, so once the dependencies folder is established on a machine, it is used for all the ABM scenarios for that given model.**
-2. If running the population synthesizer, refer to [Running the Population Synthesizer](Running-the-Population-Synthesizer).  It only needs to be run once for each land use scenario.
+1. On initial checkout, expand the dependencies.zip to a folder called dependencies. This includes installs of Java, Python, and R.  Every scenario is contained within its own folder, with a unique name. The folder name is the same as the scenario name. The dependencies folder must be next to the scenario folder since it is referenced in the RunModel.bat via ..\dependencies.  **Note this is only on initial checkout, so once the dependencies folder is established on a machine, it is used for all the ABM scenarios for the ABM.**
+2. If the scenario involves household or person changes, refer to [Running the Population Synthesizer](Running-the-Population-Synthesizer).  The Population Synthesizer only needs to be run once for each land use scenario.
 3. Ensure all required inputs are in the inputs folder.
 4. Edit the necessary input files for the scenario:
-   1. Network – If there are network revisions for the scenario, edit the SOABM.ver file in VISUM before running the scenario.  
-   2. TAZ land use data – If there are population, employment, or other TAZ related revisions, edit the zones or mainzones in the SOABM.ver file before running the scenario. VISUM zones are TAZs and VISUM mainzones are MAZs. TAPs are stops in VISUM.
-   3. Model setup – If desired, set the number of feedback iterations and the OR-RAMP household sample rate in the RunModel.bat file.
-5. Open a DOS command prompt in the scenario folder via Shift + Right click then Open Command Window Here (or "Open PowerShell Window Here")
-6. As shown in below, type RunModel.bat in the DOS window to run the model (if in PowerShell type .\RunModel.bat). 
+   1. Network – If there are network revisions for the scenario, edit the SOABM.ver file in VISUM.  
+   2. MAZ land use data – If there are population, employment, or other zone related revisions, edit the zones (typically mainzones, MAZs) in the SOABM.ver file. VISUM zones are TAZs and VISUM mainzones are MAZs. TAPs are stops in VISUM.
+   3. If any edits are made in the version file, the user should ensure that the revised version file passes all relevant Network checks under the Calculate -> Network check function in Visum.  All checks may not be necessary. Typically the user should be able to ensure the follow checks complete without issue:
+      - Isolated nodes
+      - Zones not connected for PrT
+      - Check network consistency (for all auto modes)
+      - Dead-end roads PrT (for all auto modes)
+      - Links without succeed. link (for all auto modes)
+      - Links with Capacity PrT = 0 or v0 = 0
+5. Model setup – If desired, set the number of feedback iterations and the OR-RAMP household sample rate in the RunModel.bat file.
+6. If the scenario is for a different year, the user needs to update the year value in [config\swim_ext\SWIM_External_Properties.csv](https://github.com/RSGInc/SOABM/blob/master/template/config/swim_ext/SWIM_External_Properties.csv) to the correct scenario year.
+7. Open a DOS command prompt in the scenario folder via Shift + Right click then Open Command Window Here (or "Open PowerShell Window Here")
+8. As shown in below, type RunModel.bat in the DOS window to run the model (if in PowerShell type .\RunModel.bat). 
  
 ### RunModel.bat
 ![](wiki_images/figure25.jpg)
 
-7. The model runtime depends on the number of machine processors, the household sample rate, and the number of overall model feedback loops. The initial network build and skimming steps take about 1 hour, a 100% run of CT-RAMP takes about 45 minutes, and assignment/skimming takes about 30 minutes. As a result, a 3 feedback loop model run takes about 5 hours (1 hr + 45min + 30 min + 45min + 30 min + 45min + 30min). 
+9. The model runtime depends on the number of machine processors, the household sample rate, and the number of overall model feedback loops. The initial network build and skimming steps take about 1 hour, a 100% run of CT-RAMP takes about 45 minutes, and assignment/skimming takes about 30 minutes. As a result, a 3 feedback loop model run takes about 5 hours (1 hr + 45min + 30 min + 45min + 30 min + 45min + 30min). 
+10. The user should make sure to review the input check record as a QC that there were no issues with the new scenario inputs / setup.  Refer to the [Input Checker](inputChecker) page for more details.
 
 [Go to Top](#template-and-source-files)
