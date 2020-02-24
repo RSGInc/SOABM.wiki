@@ -360,7 +360,7 @@ OR-RAMP produces the following tour and trip microsimulation trip lists for both
 | dest_maz             | Destination MAZ                                                                                                                                  |
 | universityParking    | University parking (1 for   true)                                                                                                                |
 | Parking_maz          | Parking MAZ                                                                                                                                      |
-| stop_period          | Trip period (30min periods   starting at 4:30)                                                                                                   |
+| stop_period          | Trip period (30min periods see [Table](Model-Outputs#time_periodcodes))                                                                                                   |
 | trip_mode            | Trip mode (see [Table](Model-Outputs#tour-and-trip-modes-codes))                                                                                                                       |
 | Trip_board_tap       | Trip boarding tap                                                                                                                                |
 | Trip_alight_tap      | Trip alighting tap                                                                                                                               |
@@ -389,8 +389,8 @@ OR-RAMP produces the following tour and trip microsimulation trip lists for both
 | tour_participants | Household person numbers                             |
 | orig_maz          | Origin MAZ                                           |
 | dest_maz          | Destination MAZ                                      |
-| start_period      | Tour start period (30min   periods starting at 4:30) |
-| end_period        | Tour end period (30min periods   starting at 4:30)   |
+| start_period      | Tour start period 30min periods see [Table](Model-Outputs#time_periodcodes))  |
+| end_period        | Tour end period (30min periods see [Table](Model-Outputs#time_periodcodes))    |
 | tour_mode         | Tour mode (see [Table](Model-Outputs#tour-and-trip-modes-codes))                           |
 | tour_distance     | Tour distance                                        |
 | tour_time         | Tour time                                            |
@@ -423,7 +423,7 @@ OR-RAMP produces the following tour and trip microsimulation trip lists for both
 |    dest_maz    |    Destination MAZ    |
 |    Parking_maz    |    Parking MAZ    |
 |    universityParking    |    University parking (1 for   true)    |
-|    stop_period    |    Trip period (30min   periods starting at 4:30)    |
+|    stop_period    |    Trip period (30min periods see [Table](Model-Outputs#time_periodcodes))     |
 |    trip_mode    |    Trip mode (see [Table](Model-Outputs#tour-and-trip-modes-codes))    |
 |    Num_participants    |    Number of participants    |
 |    Trip_board_tap    |    Trip boarding tap    |
@@ -449,6 +449,51 @@ OR-RAMP produces the following tour and trip microsimulation trip lists for both
 | 12 | PNR_SET | Park and Ride transit tour, or   PNR-transit-walk if outbound trip, walk-transit-PNR if inbound trip |
 | 13 | KNR_SET | Kiss and Ride transit tour, or   KNR-transit-walk if outbound trip, walk-transit-KNR if inbound trip |
 | 14 | SCHBUS | School bus |
+
+### Time Period Codes
+
+**ABM Time Period**|**Time Period Definition**
+:-----:|:-----:
+1|03:00 AM to 05:00 AM
+2|05:00 AM to 05:30 AM
+3|05:30 AM to 06:00 AM
+4|06:00 AM to 06:30 AM
+5|06:30 AM to 07:00 AM
+6|07:00 AM to 07:30 AM
+7|07:30 AM to 08:00 AM
+8|08:00 AM to 08:30 AM
+9|08:30 AM to 09:00 AM
+10|09:00 AM to 09:30 AM
+11|09:30 AM to 10:00 AM
+12|10:00 AM to 10:30 AM
+13|10:30 AM to 11:00 AM
+14|11:00 AM to 11:30 AM
+15|11:30 AM to 12:00 PM
+16|12:00 PM to 12:30 PM
+17|12:30 PM to 01:00 PM
+18|01:00 PM to 01:30 PM
+19|01:30 PM to 02:00 PM
+20|02:00 PM to 02:30 PM
+21|02:30 PM to 03:00 PM
+22|03:00 PM to 03:30 PM
+23|03:30 PM to 04:00 PM
+24|04:00 PM to 04:30 PM
+25|04:30 PM to 05:00 PM
+26|05:00 PM to 05:30 PM
+27|05:30 PM to 06:00 PM
+28|06:00 PM to 06:30 PM
+29|06:30 PM to 07:00 PM
+30|07:00 PM to 07:30 PM
+31|07:30 PM to 08:00 PM
+32|08:00 PM to 08:30 PM
+33|08:30 PM to 09:00 PM
+34|09:00 PM to 09:30 PM
+35|09:30 PM to 10:00 PM
+36|10:00 PM to 10:30 PM
+37|10:30 PM to 11:00 PM
+38|11:00 PM to 11:30 PM
+39|11:30 PM to 12:00 AM
+40|12:00 PM to 03:00 AM
 
 [Go to Top](Model-Outputs)
 
