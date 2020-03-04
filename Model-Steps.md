@@ -106,7 +106,7 @@ The first set of skims created are the TAZ (auto) skims. The TAZ skims are creat
         - VOT_TRUCK_PK = 39.00 ($/hr) Value of Time for the Truck Mode for Peak Periods
         - VOT_TRUCK_OPK = 39.00 ($/hr) Value of Time for the Truck Mode for Off-Peak Periods (there is currently no research to suggest that Truck VOT varies by time of day, but the option exists in the code to change it, if new time-of-day VOT information for Trucks is found or desired to be tested) 
       * The above parameters use Metro VOT assumptions in 2010 dollars exactly as provided from Metro - $39.00/hr for trucks, $19.27/hr for auto peak, and $12.82/hr for auto off-peak. 
-      * AOC_Auto is set to use the global fleet average of 0.18 ($/mi) for light duty vehicles. 
+      * AOC_AUTO is set to use the global fleet average of 0.18 ($/mi) for light duty vehicles. 
       * AOC_TRUCK is based on an annual survey conducted by ATRI and reported in "An Analysis of the Operation Costs of Trucking: 2019 Update." The averaged Truck AOC includes fuel, repair & maintenance, and tires - total cost of approximately $0.75/mile (adjusted to 2010 dollars).
       * VDF = [Modified BPR](soabm-volume-delay-function-definition); connectors have fixed travel times
 
