@@ -33,7 +33,7 @@ After these two steps are complete the SOABM scenario total disk space should no
 
 # PopulationSim
 
-[PopulationSim](https://github.com/ActivitySim/populationsim) is a linked tool; it is part of the ABM process.  In order to run the ABM, a synthetic population must be generated as an input to the ABM and the tool that ODOT uses to generate that input is PopulationSim.  A PopulationSim run can take up a Gigabyte or two of space in addition to the ABM.  Luckily PopulationSim is only run when the population or household component of the ABM scenario is impacted, so if household totals or demographics are shifted or changed a new PopulationSim run is typically needed.  But household changes are not an aspect of every ABM scenario and therefore PopulationSim is not run every time the ABM is run.  However, when PopulationSim is run it does take up significant space and therefore steps to monitor and manage the space of a PopulationSim run is an important step to the cleaning protocol as well.
+[PopulationSim](https://github.com/ActivitySim/populationsim) is a linked tool; it is part of the ABM process.  In order to run the ABM, a synthetic population must be generated as an input to the ABM and the tool that ODOT uses to generate that input is PopulationSim.  PopulationSim is only run when the population or household component of the ABM scenario is impacted, so there will not be a need to review and reduce the size of a PopulationSim run for every ABM scenario.  However, a PopulationSim run can take up a Gigabyte or two of space in addition to the ABM, therefore steps to monitor and manage the space of a PopulationSim run is an important step of the cleaning protocol.
 
 ## Cleaning Steps PopulationSim
 
