@@ -34,3 +34,29 @@ After these two steps are complete the SOABM scenario total disk space should no
 # PopulationSim
 
 [PopulationSim](https://github.com/ActivitySim/populationsim) is a linked tool; it is part of the ABM process.  In order to run the ABM, a synthetic population must be generated as an input to the ABM and the tool that ODOT uses to generate that input is PopulationSim.  A PopulationSim run can take up a Gigabyte or two of space in addition to the ABM.  Luckily PopulationSim is only run when the population or household component of the ABM scenario is impacted, so if household totals or demographics are shifted or changed a new PopulationSim run is typically needed.  But household changes are not an aspect of every ABM scenario and therefore PopulationSim is not run every time the ABM is run.  However, when PopulationSim is run it does take up significant space and therefore steps to monitor and manage the space of a PopulationSim run is an important step to the cleaning protocol as well.
+
+## Cleaning Steps PopulationSim
+
+There are two major contributors to large PopulationSim run size;
+  1. Raw seed data
+  2. The HDF5 data pipeline (output\pipeline.h5)
+
+When storing a PopulationSim run on the server, it's good to consider both of these sources of run size and consider removing these files if possible.  Other other files in a PopulationSim run should be relatively small or, if not small, they are likely essential, like the final output used as the input to the ABM.  The other potential set of files to clean/remove, would be any large documentation files that aren't actually used in the run of PopulationSim.  If those exist they should be reviewed and considered for deletion.
+
+### Raw seed data
+
+It is common practice to document the process of taking raw ACS PUMS data and processing it to be the input "seed" table for PopulationSim.  In order to allow a user to fully understand these steps, the practice has been to have the raw ACS data (typically for the entire state) as an initial input to a processing script.  The script than documents all the steps to take the raw PUMS product and transform it into the seed for PopulationSim.  This transformed seed is typically a much smaller file, because;
+  a. Many of the fields of the raw data are typically removed (since they are not needed), and
+  b. typically the seed is only for a sub-region of the state (one to several PUMAs), as opposed to all PUMAs in the state (or multi-state region).
+
+It's important to save the final seed to the process, so that the PopulationSim can be re-run, but it is not critical to save the raw (typically statewide) PUMS data with every PopulationSim run.  What is suggested is that raw PUMS census data for the State (or states if needed) be saved in one location on the Agency's shared drives.  The seed processing scripts should then point to that single location as opposed to a local directory / copy.  In this way the raw data and processing steps can be kept as a record, without duplicating the identical and large raw data set for every application of PopulationSim that uses that raw data file.
+
+### HDF5 data pipeline
+
+The HDF5 data pipeline (output\pipeline.h5) is the largest single file in a PopulationSim run.  This is because this file contains every step and data need of PopulationSim throughout the run sequence, so the run can be started up at any point, and so that data can be pulled from any point of the run for understanding of the data processing at various steps.  So the data pipeline is valuable, but the final resulting synthetic population and household tables are also written out as separate outputs, and so the pipeline may not be necessary.  For this reason, the project manager should consider whether the data pipeline should be kept (or stored) whenever moving a copy to the server.  
+
+One important reason to save the data pipeline is because of [repop mode](https://activitysim.github.io/populationsim/application_configuration.html#configuring-settings-file-for-repop-mode).  The PopulationSim tool has a feature called repop.  This feature allows a user to come back to a previously run PopulationSim scenario (say a final RTP adopted land use scenario).  If that scenario has a Traffic Impact Assessment (TIA) or similar, where only a few zones are impacted within the entire region, the user can make a copy of the PopulationSim run/scenario and then use the repop feature to only impact a handful of zones (as many as are specified by the user), leaving the rest of the region unchanged.  This feature makes it easier to do an apples to apples comparison, where all zones are the same except for the handful of zones that were desired to be altered.  Under a normal (full) run, the changes to a handful of zones might have ripple effects that change the values of many other zones throughout the modeling region.  So the repop feature can be a very helpful option for some scenarios.  
+
+Repop is not a full PopulationSim run.  It uses the data pipeline from a previous run copy and just makes changes to the specified zone in a way that is consistent with how the other households and persons for the region were developed and then exports a new set of sythetic output tables where the desired zones have been altered as specified.  This feature is not available if the data pipeline has been deleted.  
+
+**The point being, when considering whether to keep or delete the data pipeline, consider whether the it can be anticipated that the given PopulationSim run will be used for the basis of a repop run later in the future.**  The answer to that question will help determine if this file that is the majority of space in a PopulationSim run can be removed or if it needs to be kept before storing the run on the server.
