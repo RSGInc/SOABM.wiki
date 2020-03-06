@@ -11,7 +11,7 @@ The first step of the cleaning process is to run the script [ABM_OutputClean.R](
   - removes the PM peak highway assignment version file, as the final summary verision file is a copy of the PM with all other period data appended (meaning it's the PM version file, plus some); 
   - all interim files related to the commercial vehicle and external model;
   - all interim iteration files of the ABM run (and it will take the final iteration ABM result set and rename it without the final iteration reference, removes the "_X" notation from the file name, where X is the last iteration of the ABM); and 
-  - Removes all omx copies of the skim data (noting that skims are also stored in the version files).
+  - Removes all omx copies of the skim data (noting that skims are also stored in the version files).  The one exception is "outputs\skims\taz_skim_sov_pm.omx".  This file should be retained in case a specific hour assignment needs to be run.  This skim is needed to re-run CVM to generate period specific demands / assignments.  If a specific hour or specific period run is not needed, this skim can be removed by hand (the cleaning script saves it).
 
 If for some reason the application/scenario requires that some of the information above should be stored long term.  The analyst should either remove these files by hand (saving the ones that need to be saved), or modify the copy of the script for the given scenario to comment out (not remove) files that should be kept.
 
