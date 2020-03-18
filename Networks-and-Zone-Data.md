@@ -206,3 +206,15 @@ The version file uses the following VISUM network objects:
 | MD             | 8:30-16:30     | 8                  | Network\TOD_FACTOR_MD     |
 | PM             | 16:30-18:30    | 2                  | Network\TOD_FACTOR_PM     |
 | EV             | 18:30-27:00    | 8.5                | Network\TOD_FACTOR_EV     |
+
+### Toll Coding Context
+
+From Joel 3-17-2020:
+
+In SOABM, the mode choice models handle toll\non-toll choice. Its really toll eligibility; travelers in the SOV class can’t take a toll lane, travelers in the SOV-toll class might take a toll lane if it is a shorter generalized cost than the non-toll path. If you have a toll road, you would code it as SOV-Toll, and let the choice model see it as competition to the best non-toll path. Everyone who chooses toll would probably be assigned to the toll road, but some trips might detour around the road. This would be the same situation as a managed lane with a parallel free general purpose lane.
+
+If you have a toll bridge which is unavoidable, you would code it as SOV and just put a toll cost on it. Then the SOV class would see it as the cost of using the bridge rather than as a separate choice.
+
+Note that we’ve done a bunch more testing in San Diego and decided to simplify the choice models, taking out the toll\non-toll choice, and instead using value-of-time segmentation in assignment. We’ve found that the structure does a much better job of matching observed counts in the SR-125 toll road corridor than the previous model which used toll/non-toll choice.
+
+
