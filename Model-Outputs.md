@@ -284,8 +284,8 @@ OR-RAMP produces the following tour and trip microsimulation trip lists for both
 |                 | Work-Based                                                                                     |
 | orig_maz        | Origin MAZ                                                                                     |
 | dest_maz        | Destination MAZ                                                                                |
-| start_period    | [Tour start period](https://github.com/RSGInc/SOABM/wiki/Model-Outputs#time-period-codes) (30min  periods starting at 4:30)                                           |
-| end_period      | [Tour end period](https://github.com/RSGInc/SOABM/wiki/Model-Outputs#time-period-codes) (30min periods  starting at 4:30)                                             |
+| start_period    | [Tour start period](https://github.com/RSGInc/SOABM/wiki/Model-Outputs#time-period-codes) (periods starting at 03:00 AM)                                           |
+| end_period      | [Tour end period](https://github.com/RSGInc/SOABM/wiki/Model-Outputs#time-period-codes) (periods  starting at 03:00 AM)                                             |
 | tour_mode       | Tour mode (see [Tour and Trip Modes Codes](Model-Outputs#tour-and-trip-modes-codes))                                                                     |
 | tour_distance   | Tour distance                                                                                  |
 | tour_time       | Tour time                                                                                      |
