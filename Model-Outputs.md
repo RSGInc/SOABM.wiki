@@ -360,7 +360,7 @@ OR-RAMP produces the following tour and trip microsimulation trip lists for both
 | dest_maz             | Destination MAZ                                                                                                                                  |
 | universityParking    | University parking (1 for   true)                                                                                                                |
 | Parking_maz          | Parking MAZ                                                                                                                                      |
-| stop_period          | Trip period (30min periods see [Table](Model-Outputs#time_periodcodes))                                                                                                   |
+| stop_period          | Trip period (30min periods see [Table](https://github.com/RSGInc/SOABM/wiki/Model-Outputs#time-period-codes))                                                                                                   |
 | trip_mode            | Trip mode (see [Table](Model-Outputs#tour-and-trip-modes-codes))                                                                                                                       |
 | Trip_board_tap       | Trip boarding tap                                                                                                                                |
 | Trip_alight_tap      | Trip alighting tap                                                                                                                               |
