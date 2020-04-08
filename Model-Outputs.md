@@ -493,7 +493,7 @@ OR-RAMP produces the following tour and trip microsimulation trip lists for both
 37|10:30 PM to 11:00 PM
 38|11:00 PM to 11:30 PM
 39|11:30 PM to 12:00 AM
-40|12:00 PM to 03:00 AM
+40|12:00 AM to 03:00 AM
 
 [Go to Top](Model-Outputs)
 
