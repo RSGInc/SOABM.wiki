@@ -42,7 +42,7 @@ The version file uses the following VISUM network objects:
 | TypeNo            | Link type.  VISUM uses TypeNo to index into the VDF lookup grid in the procedures settings.  During the VDF data prep step, the TypeNo is set equal to the PlanNo (facility type) since there is a separate VDF configuration by facility type.  Therefore, this field is updated by the ABM process and should not be set by the user. Each VDF configuration makes use of the one [VDF](https://github.com/RSGInc/SOABM/wiki/soabm-volume-delay-function-definition) DLL developed for this ABM.   |
 | TSysSet           | Allowed transport systems (i.e. modes, transit systems descriptions are found [here](transit-network-coding#transit-transportation-systems)):    |
 |                   | SOV         = Single-occupant non-toll vehicle |                
-| SOVToll     = Single-occupant toll vehicle                                                                                                                                                                                              
+|                   | SOVToll     = Single-occupant toll vehicle                                                                                                                                                                                              
 |                   | HOV2        = High-occupant 2 person non-toll vehicle 
 |                   | HOV2Toll    = High-occupant 2 person toll vehicle                 
 |                   | HOV3        = High-occupant 3+ person non-toll vehicle
