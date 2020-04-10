@@ -46,8 +46,7 @@ The version file uses the following VISUM network objects:
 |                   | HOV2        = High-occupant 2 person non-toll vehicle 
 |                   | HOV2Toll    = High-occupant 2 person toll vehicle                 
 |                   | HOV3        = High-occupant 3+ person non-toll vehicle
-|                   | HOV3Toll    = High-occupant 3+ person toll vehicle                                                                                                                                                                                              |                   | Truck       = Truck non-toll vehicle 
-|                   | TruckToll   = Truck toll vehicle (actually this demand segment is not used in the model, but is currently left on the network coding due to complexities to remove it).                                                                                                                                                                                            
+|                   | HOV3Toll    = High-occupant 3+ person toll vehicle                                                                                                                                                                                              |                   | Truck       = All Trucks (note - the truck mode can be tolled in assignment, on the network, but the tolls will not impact destination choice or mode switching).                                                                                                                                                                                             
 |                   | Bike*        = Bike mode allowed 
 |                   | Walk*        = Walk mode allowed                                                                                                                                                                                                     
 |                   | It should be noted that CT-RAMP uses TSysySet to create bike and pedestrian networks. Bike and walking is only allowed where TSysSet is coded for those modes.  See the [Non-Motorized](https://github.com/RSGInc/SOABM/wiki/non-motorized-network-coding) page for additional information.
@@ -210,7 +209,7 @@ The version file uses the following VISUM network objects:
 
 ### Toll Coding Context
 
-From Joel 3-17-2020:
+From Joel Freedmand (RSG) 3-17-2020:
 
 In SOABM, the mode choice models handle toll\non-toll choice. Its really toll eligibility; travelers in the SOV class can’t take a toll lane, travelers in the SOV-toll class might take a toll lane if it is a shorter generalized cost than the non-toll path. If you have a toll road, you would code it as SOV-Toll, and let the choice model see it as competition to the best non-toll path. Everyone who chooses toll would probably be assigned to the toll road, but some trips might detour around the road. This would be the same situation as a managed lane with a parallel free general purpose lane.
 
@@ -218,4 +217,11 @@ If you have a toll bridge which is unavoidable, you would code it as SOV and jus
 
 Note that we’ve done a bunch more testing in San Diego and decided to simplify the choice models, taking out the toll\non-toll choice, and instead using value-of-time segmentation in assignment. We’ve found that the structure does a much better job of matching observed counts in the SR-125 toll road corridor than the previous model which used toll/non-toll choice.
 
+Added context from Alex Bettinardi (ODOT) 4-10-20:
+
+The truck demand segment comes from simpler models (that don't run through the ABM), those are;
+  - the [External Model](external-model), and
+  - the [Commercial Vehicle Model (CVM)](cvm).
+
+These models don't account for tolls, so there is just one demand segment for Trucks - Truck.  It's not split into Truck and TruckToll, like SOV and the other auto modes are.  If you want to code tolls for trucks, apply a toll to the Truck demand segment and the truck assignment will react to the cost of the toll.  Truck demand (destination, mode choice, time of day...) will not react to the cost of the toll in the current setup.
 
