@@ -23,6 +23,7 @@
   * [Value of Time](Value-of-Time-Handling)
   * [Person Type Coding Logic](Person-Type-Coding-in-SOABM)
   * [[MSA Feedback]]
+  * [[VMT Computation]]
   * [Methodology for Developing TAZ Boundaries](Model-Development#methodology-for-developing-taz-boundaries)
   * [Methodology for Developing MAZ Boundaries](Model-Development#methodology-for-developing-maz-boundaries)
   * [Methodology for Developing TAPS](Model-Development#methodology-for-developing-taps)
