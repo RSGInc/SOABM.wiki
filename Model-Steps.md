@@ -120,7 +120,7 @@ The second set of “skims” created are the MAZ (non-motorized) skims. The MAZ
 
 1) Starts VISUM via the Python win32 COM server
 2) Loads the outputs/networks/maz_skim_initial.ver version file
-3) Creates the MAZ to TAP output files – outputs/skims/tap2maz_[walk|bike].csv (see [TAP to MAZ DIstances](Model-Outputs#tap-to-maz-distances-bike-and-walk---tap2maz_bikewalkcsv)). The procedure loops by TAP node and runs the VISUM Isochrone procedure to code the travel distance from the TAP node to all network elements (including MAZ centroids). The setting by mode are:
+3) Creates the MAZ to TAP output files – outputs/skims/tap2maz_[walk|bike].csv (see [TAP to MAZ DIstances](Model-Outputs#tap-to-maz-distances-bike-and-walk---tap2maz_bikewalkcsv)). The procedure loops by TAP node and runs the VISUM Isochrone procedure to code the travel distance from the TAP node to all network elements (including MAZ centroids). The setting by mode are ([code can be seen here](https://github.com/RSGInc/SOABM/blob/master/template/scripts/SOABM.py#L324)):
 
    1. Walk - 3 mph and 2 miles max
    2. Bike – 10 mph and 5 miles max 
