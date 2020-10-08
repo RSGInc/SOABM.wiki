@@ -3,9 +3,9 @@
 The SOABM is run via the [RunModel.bat DOS batch file](https://github.com/RSGInc/SOABM/blob/master/template/RunModel.bat).  The model system has been developed as a ‘turnkey’ system; the user has only to code the model inputs and run the model through the batch file. It will run all model components, iterate the system, and write all outputs. The batch file performs the following sequential steps:
 
 0. Set properties and empty outputs folder
-1. Build networks for skimming in VISUM + Python for TAZs, then MAZs, and then TAPs
-2. Create skims using "warm start" speeds in VISUM + Python for TAZs, then MAZs, and then TAPs
-3. Runs the zone checker program to set and check a series of elements.
+1. Check model inputs for errors
+2. Build networks for skimming in VISUM + Python for TAZs, then MAZs, and then TAPs
+3. Create skims using "warm start" speeds in VISUM + Python for TAZs, then MAZs, and then TAPs
 4. Run the commercial vehicle model and external model in R
 5. Start a feedback loop up to max iterations
 
@@ -14,11 +14,16 @@ The SOABM is run via the [RunModel.bat DOS batch file](https://github.com/RSGInc
    3. Create skims and assignments using congested speeds in VISUM + Python for TAZs and then TAPs
    4. Check for completion and repeat feedback loop if needed
 
+6. Generate model summaries
+
 The subsequent sections describe these steps in detail.
 
 ## Step 0 – Set Properties and Empty Outputs Folder
 
 Before running any modeling procedures, software paths and scenario properties are set for the model run. These settings are automatically determined and are logged to the console. Meaning that the user doesn't need to change any file or directory pointers, those are all recalculated on the fly.  This allows a model setup (i.e. scenario) to be easily copied from one scenario to another, and from one machine to another.  The outputs folder and the subfolders are emptied to ensure model steps do not run with old input files.
+
+## Step 1 – Check Model Inputs for Errors
+The next step after setting all properties is to review the model inputs for any errors. The inputs are reviewed by calling the [Input Checker Tool](inputChecker.MD)
 
 ## Step 1 – Build Networks for Skimming
  
