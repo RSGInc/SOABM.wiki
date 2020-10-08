@@ -14,7 +14,6 @@ The SOABM is run via the [RunModel.bat DOS batch file](https://github.com/RSGInc
    3. Create skims and assignments using congested speeds in VISUM + Python for TAZs and then TAPs
    4. Check for completion and repeat feedback loop if needed
 
-6. Generate model summaries
 
 The subsequent sections describe these steps in detail.
 
@@ -25,7 +24,7 @@ Before running any modeling procedures, software paths and scenario properties a
 ## Step 1 – Check Model Inputs for Errors
 The next step after setting all properties is to review the model inputs for any errors. The inputs are reviewed by calling the [Input Checker Tool](inputChecker)
 
-## Step 1 – Build Networks for Skimming
+## Step 2 – Build Networks for Skimming
  
 The first step in the model process is to build the TAZ, TAP, and MAZ networks for skimming based on the input master [VISUM version file – SOABM.ver [PRIVATE]](https://github.com/RSGInc/SOABMTest/tree/master/inputs).
 
@@ -81,7 +80,7 @@ The third network created is the MAZ network, which is used to calculate non-mot
 
 [Go to Top](Model-Steps#model-flow)
 
-## Step 2 – Create Skims 
+## Step 3 – Create Skims 
 
 The next step in the model is to create skims using the TomTom link speed data.  As shown in [TomTom Data Integration](#tomtom-data-integration) below, the VISUM master version file includes TomTom link speeds by time-of-day (TOD).
 
@@ -166,11 +165,11 @@ The third set of skims created are the TAP (transit stop-to-stop) skims. The TAP
 [Go to Top](Model-Steps#model-flow)
 
 
-## Step 3 – Run The Commercial Vehicle Model
+## Step 4 – Run The Commercial Vehicle Model
 
 The next step in the model is to run the [commercial vehicle model](CVM) (CVM). The CVM model is run via RSCRIPT and is called by running the [scripts\cvm.R script](https://github.com/RSGInc/SOABM/blob/master/template/scripts/cvm.R). The CVM model input and output files are described in [CVM Outputs](Model-Outputs#cvm-outputs). The CVM is a trip-based commercial vehicle model that produces trips by car, single-unit truck, and multi-unit truck by time-of-day.
 
-## Step 4 – Run The External Model
+## Step 5 – Run The External Model
 
 The next step in the model is to run the SWIM [external model](external-model). The SWIM external model is run via RSCRIPT and is called by running the [scripts\externalModel_SWIM.R script](https://github.com/RSGInc/SOABM/blob/master/template/scripts/externalModel_SWIM.r). The SWIM external model input and output files are described on the [External Model](external-model) page. The SWIM external model, based on the Oregon statewide integrated model runs select link analysis in the SWIM assignment at each SOABM external station in order to build traversal matrices by mode and time-of-day for the SOABM external flows (as shown for example in [Swim Flows](#swim-flows-entering-southern-oregon-at-station-1-i-5-north)).
 
@@ -185,7 +184,7 @@ The model makes use of assignment warm starting in order to smooth convergence. 
 
 [Go to Top](Model-Steps#model-flow)
 
-## Step 5 – Run OR-RAMP ABM 
+## Step 6 – Run OR-RAMP ABM 
 
 OR-RAMP, the Oregon DOT version of CT-RAMP described in greater detail in [Activity Based Model](activity-based-model), is run in this model step. The procedure starts by instantiating three Java processes:
 1) Household data server to store all households and their persons, tours, and trips
@@ -215,7 +214,7 @@ The key outputs of OR-RAMP are:
 
 [Go to Top](Model-Steps#model-flow)
 
-## Step 6 – Build Trip Demand Matrices
+## Step 7 – Build Trip Demand Matrices
  
 After running the microsimulation person travel models, the trips output need to be aggregated to demand matrices for assignment in VISUM. This is done with the build_trip_matrices entry point in the SOABM.py Python script. The procedure has two steps:
 1. build CT-RAMP TAZ and TAP matrices
@@ -253,7 +252,7 @@ where,
 
 [Go to Top](Model-Steps#model-flow)
 
-## Step 7 – Create Skims and Assignments Using Congested Speeds
+## Step 8 – Create Skims and Assignments Using Congested Speeds
 
 The next step in the model is to assign the trip demand matrices to the network and to re-generate the TAZ and TAP skims as a function of congestion. The resident, commercial, and external trips generated in previous step are already in VISUM at this point, so this step essentially loads the previously created VISUM skimming version files and run different skimming and assignment procedures that use congested travel times instead of travel times calculated from TomTom speeds.  The MAZ level network impedances remained unchanged because they are a function of shortest path network distances.  This step is split into two entry points in the SOABM.py Python script: _taz_skim_ and _tap_skim_.
 
@@ -286,7 +285,7 @@ The TAP skims are created by calling the tap_skim entry point in the SOABM.py Py
 7) Revises skims across skim sets that have duplicate levels-of-service like before.
 8) Closes VISUM
 
-## Step 10 – Check for Completion
+## Step 9 – Check for Completion
  
 The final step is to check for model completion.  If the max number of overall model iterations (loops) has not been completed, then the model returns to the start of the feedback loop, runs CT-RAMP with the new set of skim matrices and then runs assignment and skimming as well.  Once the max number of iterations has been completed, then model run is finished, and the output summary [visualizer](Analyzing-Model-Outputs) is generated.
 
