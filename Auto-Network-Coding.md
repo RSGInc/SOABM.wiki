@@ -53,7 +53,7 @@ Examples of each of the four median treatments are shown below.
 
 Intersection edits focus on the Node and Turns Visum network elements. The following four VDF attributes should be coded at the intersections (nodes or main nodes) for all intersections that include a minimum collector classification or higher:
  - Intersection control type
- - Direction of stopped movement (unsignalized intersections only)
+ - Direction of free flow or major movement (unsignalized intersections or two-way stop only)
  - Lane lengths (signalized intersections only)
  - Intersection Configurations (signalized intersections only)
 
