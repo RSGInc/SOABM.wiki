@@ -82,7 +82,7 @@ At the end of the model run, assignment summaries are generated.
 
 Next, the [HTML Dashboard](Analyzing-Model-Outputs) is generated. By default, the RunModel.bat script is configured to generate the HTML dashboard comparing the model outputs to the OHAS and Census data as shown below:
 
-   ![](wiki_images/RM_summary.JPG)
+   ![](wiki_images/RM_html.JPG)
 
 The user can update the above [settings](Analyzing-Model-Outputs) to compare the model run to a base scenario.
 
