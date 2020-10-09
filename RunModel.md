@@ -60,7 +60,7 @@ These sets of instructions start the loop to run the maximum number of feedback 
 
 #### Run OR-RAMP ABM
 
-In each iteration, the ORRAMP is run using the sample rate specified for that run. The RunModel.bat script calls the appropriate Java processes to launch the OR-RAMP run. All Java processes are closed at the end of the run as shown below.
+In each iteration, ORRAMP is run using the sample rate specified for that run. The RunModel.bat script calls the appropriate Java processes to launch the OR-RAMP run. All Java processes are closed at the end of the run as shown below.
 
    ![](wiki_images/RM_orramp.JPG)
 
