@@ -15,7 +15,7 @@ The SOABM is run via the [RunModel.bat DOS batch file](https://github.com/RSGInc
    4. Check for completion and repeat feedback loop if needed
 
 
-The subsequent sections describe these steps in detail.
+More details on the RunModel.bat script can be found [here](RunModel). The subsequent sections describe these steps in detail.
 
 ## Step 0 – Set Properties and Empty Outputs Folder
 
