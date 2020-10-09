@@ -26,63 +26,63 @@ The RunModel.bat DOS script is designed to run without much user configuration. 
 
 By default, SOABM is setup to run 5 feedback iteration with the following sample rates for each run - 10%, 20%, 40%, 70%, and 100%. The user can set the maximum number of iterations and sample rate for each iteration as shown below:
 
-![](wiki_images/RM_sampleRate.JPG)
+   ![](wiki_images/RM_sampleRate.JPG)
 
 #### Software paths and directories
 
 The next group of instructions sets the software paths and project directories. The SOABM directory structure allows all software paths to be set on the fly. The RunModel.bat script fetches the IP address of the machine which is used by the Java processes. The last line in this group of properties deletes any existing files in the outputs folder.
 
-![](wiki_images/RM_paths.JPG)
+   ![](wiki_images/RM_paths.JPG)
 
 #### Input checker
 
 Next, the [Input Checker Tool](inputChecker) is called.
 
-![](wiki_images/RM_inputChecker.JPG)
+   ![](wiki_images/RM_inputChecker.JPG)
 
 #### Create skims
 
 The next set of instructions calls the Master_Runner.py Python script to create skims using the TomTom link speed data.
 
-![](wiki_images/RM_skimming.JPG)
+   ![](wiki_images/RM_skimming.JPG)
 
 #### CVM and External Model
 
 In this step, the CVM and external models are run via their respective R script.
 
-![](wiki_images/RM_cvm_ext.JPG)
+   ![](wiki_images/RM_cvm_ext.JPG)
 
 #### Feedback Loop
 
 These sets of instructions start the loop to run the maximum number of feedback iterations set by the user at the beginning of the script.
 
-![](wiki_images/RM_loop_start.JPG)
+   ![](wiki_images/RM_loop_start.JPG)
 
 #### Run OR-RAMP ABM
 
 In each iteration, the ORRAMP is run using the sample rate specified for that run. The RunModel.bat script calls the appropriate Java processes to launch the OR-RAMP run. All Java processes are closed at the end of the run as shown below.
 
-![](wiki_images/RM_orramp.JPG)
+   ![](wiki_images/RM_orramp.JPG)
 
 #### Assign trip tables and create skims
 
 For each iteration, trip tables are generated, assigned to the network, and skims are created as shown below
 
-![](wiki_images/RM_assign.JPG)
+   ![](wiki_images/RM_assign.JPG)
 
 The control is returned to the beginning of the feedback loop until the maximum number of iterations are completed.
 
-![](wiki_images/RM_loop_end.JPG)
+   ![](wiki_images/RM_loop_end.JPG)
 
 #### Generate final summaries
 
 At the end of the model run, assignment summaries are generated.
 
-![](wiki_images/RM_summary.JPG)
+   ![](wiki_images/RM_summary.JPG)
 
 Next, the [HTML Dashboard](Analyzing-Model-Outputs) is generated. By default, the RunModel.bat script is configured to generate the HTML dashboard comparing the model outputs to the OHAS and Census data as shown below:
 
-![](wiki_images/RM_summary.JPG)
+   ![](wiki_images/RM_summary.JPG)
 
 The user can update the above [settings](Analyzing-Model-Outputs) to compare the model run to a base scenario.
 
@@ -90,6 +90,6 @@ The user can update the above [settings](Analyzing-Model-Outputs) to compare the
 
 At the end of a successful run, the input checker summary is displayed using the instructions below
 
-![](wiki_images/RM_end.JPG)
+   ![](wiki_images/RM_end.JPG)
 
 
