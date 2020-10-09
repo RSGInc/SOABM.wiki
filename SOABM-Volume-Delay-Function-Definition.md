@@ -17,7 +17,7 @@ where:
   - αl, βl, αi, βi are parameters calibrated to result in monotonically increasing congestion with respect to increases in volume for link (l) and intersection (i) components
 
 ## VDF Implementation
-The required network variables for the VDF are calculated in the ```prepVDFData``` function of [SOABM.py]( https://github.com/RSGInc/SOABM/blob/master/template/scripts/SOABM.py).  The function starts by reading the ```inputs/vdf_lookup_table.csv```, which contains all the parameters for the VDF.  Next, the function gets all required link and node data, and then it loops through links and calculates all required fields.  The function saves the following user-defined link attributes for the custom VDF DLL to the current version file:
+The required network variables for the VDF are calculated in the ```prepVDFData``` function of [Master_Runner.py](https://github.com/RSGInc/SOABM/blob/master/template/scripts/Master_Runner.py).  The function starts by reading the ```inputs/vdf_lookup_table.csv```, which contains all the parameters for the VDF.  Next, the function gets all required link and node data, and then it loops through links and calculates all required fields.  The function saves the following user-defined link attributes for the custom VDF DLL to the current version file:
   - vdf_int_fc - intersecting functional class
   - vdf_rl - exclusive right lanes
   - vdf_tl - thru lanes

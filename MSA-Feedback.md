@@ -25,10 +25,10 @@ An alternative method was proposed whereby travel time skims would be averaged i
 
 Therefore this approach was rejected. Another commonly-used MSA approach is to average link volumes, and then re-calculate link travel times based on the averaged volumes. However, it is not possible to do so in Visum because link volumes and link times are read-only variables in Visum, where link volumes are computed by the assignment module and the link times are computed using a volume-delay function. Therefore, direct averaging of link volumes or times is not possible in Visum. However, MSA-averaged travel time skims can be computed from a user-defined MSA link time variable. 
 
-The updated assignment-skimming steps ([taz_skim](https://github.com/RSGInc/SOABM/blob/master/template/scripts/SOABM.py#L2180) entry point in the SOABM.py script) are as follows:
+The updated assignment-skimming steps ([taz_skim](https://github.com/RSGInc/SOABM/blob/master/template/scripts/Master_Runner.py#L2212) entry point in the SOABM.py script) are as follows:
 
    For each ABM feedback iteration and time-of-day period:
-   - Call the [MSA Preparation function](https://github.com/RSGInc/SOABM/blob/master/template/scripts/SOABM.py#L2011) which does the following:
+   - Call the [MSA Preparation function](https://github.com/RSGInc/SOABM/blob/master/template/scripts/Master_Runner.py#L2040) which does the following:
      - Create link-level user-defined-attributes (UDA) to store previous iteration link times for each demand segment (DSeg)<br/>
       tCur_SOV, tCur_SOVToll, tCur_HOV2, tCur_HOV2Toll, tCur_HOV3, tCur_HOV3Toll, tCur_TRUCK, tCur_TRUCKToll
      - Set travel time UDAs to previous iteration link times. For the first iteration, these are set to zero

@@ -30,7 +30,7 @@ The first step in the model process is to build the TAZ, TAP, and MAZ networks f
 
 ### TAZ Network
 
-The first network created is the TAZ network, which is used for auto skims. This network is created using the taz_initial entry point in the [SOABM.py Python script](https://github.com/RSGInc/SOABM/blob/master/template/scripts/SOABM.py). The taz_initial call of the script does the following:
+The first network created is the TAZ network, which is used for auto skims. This network is created using the taz_initial entry point in the [Master_Runner.py Python script](https://github.com/RSGInc/SOABM/blob/master/template/scripts/Master_Runner.py). The taz_initial call of the script does the following:
 1) Starts VISUM via the Python win32 COM server
 2) Loads the inputs/SOABM.ver master version file
 3) Codes TAZs connectors.  **Note this is a feature that can be used when first developing the network. This procedure generated a reasonable set of TAZ connectors that the user can (and has) further edit. As a result of the manual revisions to the connectors, the codeTAZConnectors() function that implements this step is currently commented out in the script.** When it is being applied, coding TAZ connectors starts by finding all candidate nodes, which are network nodes that serve arterial and collector link facility types (see [Link Attributes](Networks-and-Zone-Data#link-attributes)). Next, the procedure creates a TAZ connector for up to the four closest candidate nodes and calculates the travel time at 25 mph. The final step is to go back through the set of connectors generated and remove any that are too close to one another. Connectors are deemed too close if their network nodes are within 500 feet of one another. 
@@ -39,7 +39,7 @@ The first network created is the TAZ network, which is used for auto skims. This
 
 ### TAP Network
 
-The second network created is the TAP network, which is used for transit skims from boarding TAP through any potential transfer TAPs, to alighting TAP. This network is created using the _tap_initial_ entry point in the SOABM.py Python script. The tap_initial call of the script does the following:
+The second network created is the TAP network, which is used for transit skims from boarding TAP through any potential transfer TAPs, to alighting TAP. This network is created using the _tap_initial_ entry point in the Master_Runner.py Python script. The tap_initial call of the script does the following:
 
 1) Starts VISUM via the Python win32 COM server
 2) Loads the inputs/SOABM.ver master version file
@@ -52,7 +52,7 @@ The second network created is the TAP network, which is used for transit skims f
 
 ### MAZ Network
 
-The third network created is the MAZ network, which is used to calculate non-motorized times and distances, including access and egress walking times between MAZs and boarding\alighting TAPs, and walk\bike times between close MAZs. Drive times to TAPs are calculated after TAZ skims are created in the next model step. This network is created using the maz_initial entry point in the SOABM.py Python script. The maz_initial call of the script does the following:
+The third network created is the MAZ network, which is used to calculate non-motorized times and distances, including access and egress walking times between MAZs and boarding\alighting TAPs, and walk\bike times between close MAZs. Drive times to TAPs are calculated after TAZ skims are created in the next model step. This network is created using the maz_initial entry point in the Master_Runner.py Python script. The maz_initial call of the script does the following:
 
 1) Starts VISUM via the Python win32 COM server
 2) Loads the inputs/SOABM.ver master version file
@@ -89,7 +89,7 @@ The next step in the model is to create skims using the TomTom link speed data. 
 
 ### TAZ SKIMS
 
-The first set of skims created are the TAZ (auto) skims. The TAZ skims are created by calling the taz_skim_speed entry point in the SOABM.py Python script. The taz_skim_speed call of the script does the following by time-of-day:
+The first set of skims created are the TAZ (auto) skims. The TAZ skims are created by calling the taz_skim_speed entry point in the Master_Runner.py Python script. The taz_skim_speed call of the script does the following by time-of-day:
 
 1) Starts VISUM via the Python win32 COM server
 2) Loads the outputs/networks/taz_skim_initial.ver version file
@@ -120,11 +120,11 @@ The first set of skims created are the TAZ (auto) skims. The TAZ skims are creat
 
 ### MAZ SKIMS
 
-The second set of “skims” created are the MAZ (non-motorized) skims. The MAZ skims are created by calling the maz_skim entry point in the SOABM.py Python script. The maz_skim call of the script does the following for bike and then for walk:
+The second set of “skims” created are the MAZ (non-motorized) skims. The MAZ skims are created by calling the maz_skim entry point in the Master_Runner.py Python script. The maz_skim call of the script does the following for bike and then for walk:
 
 1) Starts VISUM via the Python win32 COM server
 2) Loads the outputs/networks/maz_skim_initial.ver version file
-3) Creates the MAZ to TAP output files – outputs/skims/tap2maz_[walk|bike].csv (see [TAP to MAZ DIstances](Model-Outputs#tap-to-maz-distances-bike-and-walk---tap2maz_bikewalkcsv)). The procedure loops by TAP node and runs the VISUM Isochrone procedure to code the travel distance from the TAP node to all network elements (including MAZ centroids). The setting by mode are ([code can be seen here](https://github.com/RSGInc/SOABM/blob/master/template/scripts/SOABM.py#L324)):
+3) Creates the MAZ to TAP output files – outputs/skims/tap2maz_[walk|bike].csv (see [TAP to MAZ DIstances](Model-Outputs#tap-to-maz-distances-bike-and-walk---tap2maz_bikewalkcsv)). The procedure loops by TAP node and runs the VISUM Isochrone procedure to code the travel distance from the TAP node to all network elements (including MAZ centroids). The setting by mode are ([code can be seen here](https://github.com/RSGInc/SOABM/blob/master/template/scripts/Master_Runner.py#L312)):
 
    1. Walk - 3 mph and 2 miles max
    2. Bike – 10 mph and 5 miles max 
@@ -136,7 +136,7 @@ The second set of “skims” created are the MAZ (non-motorized) skims. The MAZ
 
 ### TAP SKIMS
 
-The third set of skims created are the TAP (transit stop-to-stop) skims. The TAP skims are created by calling the tap_skim_speed entry point in the SOABM.py Python script. The tap_skim_speed call of the script does the following by time-of-day and skim set:
+The third set of skims created are the TAP (transit stop-to-stop) skims. The TAP skims are created by calling the tap_skim_speed entry point in the Master_Runner.py Python script. The tap_skim_speed call of the script does the following by time-of-day and skim set:
 
 1) Starts VISUM via the Python win32 COM server
 2) Loads the outputs/networks/taz-skim-[TOD]_speed.ver version file and writes the link speeds to a CSV file for updating the transit run times - outputs/networks/taz-skim-[TOD]-speed_linkspeeds.csv. The link speed used in the VCur_PrTSys(HOV3Toll) attribute (see [TAZ Assignment Speeds](https://github.com/RSGInc/SOABM/wiki/Model-Outputs#taz-assignment-speeds-for-transit-assignment---networkstaz_skim_tod_speed_linkspeedscsv)).
@@ -216,7 +216,7 @@ The key outputs of OR-RAMP are:
 
 ## Step 7 – Build Trip Demand Matrices
  
-After running the microsimulation person travel models, the trips output need to be aggregated to demand matrices for assignment in VISUM. This is done with the build_trip_matrices entry point in the SOABM.py Python script. The procedure has two steps:
+After running the microsimulation person travel models, the trips output need to be aggregated to demand matrices for assignment in VISUM. This is done with the build_trip_matrices entry point in the Master_Runner.py Python script. The procedure has two steps:
 1. build CT-RAMP TAZ and TAP matrices
 2. load the CT-RAMP matrices + the CVM and external matrices into VISUM
 
@@ -254,11 +254,11 @@ where,
 
 ## Step 8 – Create Skims and Assignments Using Congested Speeds
 
-The next step in the model is to assign the trip demand matrices to the network and to re-generate the TAZ and TAP skims as a function of congestion. The resident, commercial, and external trips generated in previous step are already in VISUM at this point, so this step essentially loads the previously created VISUM skimming version files and run different skimming and assignment procedures that use congested travel times instead of travel times calculated from TomTom speeds.  The MAZ level network impedances remained unchanged because they are a function of shortest path network distances.  This step is split into two entry points in the SOABM.py Python script: _taz_skim_ and _tap_skim_.
+The next step in the model is to assign the trip demand matrices to the network and to re-generate the TAZ and TAP skims as a function of congestion. The resident, commercial, and external trips generated in previous step are already in VISUM at this point, so this step essentially loads the previously created VISUM skimming version files and run different skimming and assignment procedures that use congested travel times instead of travel times calculated from TomTom speeds.  The MAZ level network impedances remained unchanged because they are a function of shortest path network distances.  This step is split into two entry points in the Master_Runner.py Python script: _taz_skim_ and _tap_skim_.
 
 ### TAZ Skims
 
-The TAZ skims are created by calling the taz_skim entry point in the SOABM.py Python script. The taz_skim call of the script does the following by time-of-day:
+The TAZ skims are created by calling the taz_skim entry point in the Master_Runner.py Python script. The taz_skim call of the script does the following by time-of-day:
 
 1) Starts VISUM via the Python win32 COM server
 2) Loads the outputs/networks/Highway_Assignment_Results__[TOD].ver version file created earlier
@@ -274,7 +274,7 @@ The TAZ skims are created by calling the taz_skim entry point in the SOABM.py Py
 6) Closes VISUM
 
 ### TAP SKIMS
-The TAP skims are created by calling the tap_skim entry point in the SOABM.py Python script.  The tap_skim call of the script does the following by time-of-day and skim set:
+The TAP skims are created by calling the tap_skim entry point in the Master_Runner.py Python script.  The tap_skim call of the script does the following by time-of-day and skim set:
 
 1) Starts VISUM via the Python win32 COM server
 2) Loads the outputs/networks/Highway_Assignment_Results_[TOD].ver version file and writes the link speeds to a CSV file for updating the transit run times - outputs/networks/Highway_Assignment_Link_Speeds_[TOD].csv. The link speed used in the VCur_PrTSys(HOV3Toll) attribute (see [TAZ Assignment Speeds](Model-Outputs#taz-assignment-speeds-for-transit-assignment---taz-skim-tod-_speed-linkspeedscsv)).

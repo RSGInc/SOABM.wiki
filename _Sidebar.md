@@ -14,6 +14,7 @@
   * [Commercial Vehicle Model](CVM)
   * [External Model](external-model)
   * [[Shadow Pricing Mechanism]]
+  * [RunModel.bat script](RunModel)
 ### Model Description
   * [Model Steps](Model-Steps)
   * [Activity-based Model](activity-based-model)

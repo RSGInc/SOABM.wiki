@@ -96,8 +96,8 @@ A number of initial output files are created before running OR-RAMP. These outpu
 |-------------|----------------------------------------------|
 | TAP    | TAP ID    |
 | TAZ    | TAP’s TAZ    |
-| LOTID    | Parking lot ID, which is currently set to the TAP ID by tazsToTapsForDriveAccess() in SOABM.py    |
-| CAPACITY    | Parking lot capacity, which is currently set to 1 by tazsToTapsForDriveAccess() in SOABM.py    |
+| LOTID    | Parking lot ID, which is currently set to the TAP ID by tazsToTapsForDriveAccess() in Master_Runner.py    |
+| CAPACITY    | Parking lot capacity, which is currently set to 1 by tazsToTapsForDriveAccess() in Master_Runner.py    |
 
 ### TAP Lines CSV File for OR-RAMP - skims\taplines.csv
 

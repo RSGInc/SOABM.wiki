@@ -48,7 +48,7 @@ On initial checkout/download, the user will need to:
   
   - Create a scenario folder with a scenario specific name, such as "NoBuild2040" 
   - Expand SOABM\dependencies.zip into a directory at the same level as the scenario folder since it will be used by multiple scenarios.
-  - Copy the SOABM\Template folder contents to the scenario folder.
+  - Copy the SOABM\template folder contents to the scenario folder.
   - Copy the SOABMTest\inputs folder to the inputs folder in the new scenario folder.  Or use your own inputs, such as the inputs for a "NoBuild2040".
   - Ensure that the [ODOT VDF](soabm-volume-delay-function-definition) files get copied to the user-defined DLL folder. Note that the DLL is copied by the RunModel.bat file to the AppData/Roaming directory of the current Windows session, so the user shouldn't need to copy anything by hand for this step.  The user just needs to be aware that this is a critical step that must occur, and if the model produces assignments that run too long or don't make sense, it might be due to this step not properly copying the VDF files.
 
@@ -64,7 +64,8 @@ Following is a description of each folder:
 ```
 root/dependencies/
   jdk1.8.0_111/ – Java installation directory
-  Python27/ – Python installation directory
+  Python27/ – Python 2.7 installation directory
+  Python37/ – Python 3.7 installation directory
   R-3.3.1/ – R installation directory
 root/scenario_name/
   RunModel.bat – Script used to run model
@@ -73,6 +74,7 @@ root/scenario_name/
     cvm/ – CVM model parameters
     visum/ – skimming procedure files
   inputs/ – Popsyn files, VISUM scenario version file, external model files, etc.
+  inputChecker/ - Input Checker Tool
   logs/ – ORRAMP output log files
   outputs/ – other model outputs – skims, trip lists, matrices, etc.
   scripts/ – VISUM skimming, OMX reader/writer, external model, CVM
