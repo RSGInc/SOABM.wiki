@@ -14,6 +14,8 @@ The key assumption under the transit everywhere scenario is the availability of 
 
 Coding TAPs and transit network to represent a door-to-door service can be a tedious and time-consuming exercise. An easier solution is to skip the SO-ABM skimming procedure altogether and instead create dummy skims based on the assumptions for the Transit Everywhere scenario. Similarly, the transit assignment procedure must also be skipped. The SO-ABM calls a Transit Everywhere skims creation procedure function to generate dummy transit skims and other required files under the Transit Everywhere scenario. 
 
+The demand that shifts to Transit Everywhere service can burden the highway system depending on how the service is being provided. If some portion of the Transit Everywhere demand gets served by a fixed guideway service, a portion of the demand will not use the highway system. On the contrary, use of Autonomous Vehicles (AV) can result in a higher auto demand due to deadheading vehicles. The model setup gives users the option to convert the Transit demand to an equivalent auto demand to be assigned to the highway network. The user can specify an auto factor and auto occupancy distribution to convert the Transit Everywhere demand to equivalent auto demand.
+
 ### Model Flow
 
 The SO-ABM model flow under the Transit Everywhere scenario is as follows:
