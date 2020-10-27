@@ -61,7 +61,7 @@ All the parameters used for creating the above described dummy inputs are expose
 
 
 
-##Configuring Transit Everywhere Run
+## Configuring Transit Everywhere Run
 
 The SO-ABM under the Transit Everywhere scenario is run the same way as the base run as described [here](https://github.com/RSGInc/SOABM/wiki/Getting-started#running-the-model). Configuring the Transit Everywhere run involves setting the following properties in the [OR-RAMP properties file](https://github.com/RSGInc/SOABM/wiki/activity-based-model#or-ramp-properties-file):
 
