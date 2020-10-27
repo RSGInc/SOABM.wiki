@@ -72,10 +72,14 @@ The SO-ABM under the Transit Everywhere scenario is run the same way as the base
 | Transit.Everywhere.Switch   | String      | true or false  | Switch to enable or disable the Transit Everywhere scenario |
 | Access.Walk.Time      | Double       | 5.0 | Global access walk time (in minutes) from each MAZ to dummy TAP  |
 | IVT.Multiplier      | Double       | 1.25         | Multiplier to convert TAZ-TAZ auto time to TAP-TAP local bus IVT |
-| Distance.Based. Fare.Multiplier   | Double      | 1.1 | Multiplier to convert TAZ-TAZ auto distance to TAP-TAP fare in cents |
+| Distance.Based.Fare.Multiplier   | Double      | 1.1 | Multiplier to convert TAZ-TAZ auto distance to TAP-TAP fare in cents |
 | Flat.Fare.Switch     | Double      | 0.0           | Flat fare switch (0 when fare is distance based else the flat fare)  | 
-| Transit.Everywhere. Bonus.Parameter     | Double      | 10.0           | Total minutes of benefit for transit in the Transit Everywhere scenario  | 
-| MAZ.Variables.To. Factor     | Comma separated Strings      | HPARKCOST, DPARKCOST, MPARKCOST           | MAZ-level variables to be factored  | 
+| Transit.Everywhere.Bonus.Parameter     | Double      | 10.0           | Total minutes of benefit for transit in the Transit Everywhere scenario  | 
+| Transit.Everywhere.Auto.Factor     | Double      | 1.2           | Total minutes of benefit for transit in the Transit Everywhere scenario  | 
+| Transit.Everywhere.SOV     | Double      | 10.0           | Total minutes of benefit for transit in the Transit Everywhere scenario  | 
+| Transit.Everywhere.HOV2     | Double      | 10.0           | Total minutes of benefit for transit in the Transit Everywhere scenario  | 
+| Transit.Everywhere.HOV3     | Double      | 10.0           | Total minutes of benefit for transit in the Transit Everywhere scenario  | 
+| MAZ.Variables.To.Factor     | Comma separated Strings      | HPARKCOST, DPARKCOST, MPARKCOST           | MAZ-level variables to be factored  | 
 | MAZ.Factors     | Floats stored as comma separated strings      | 1.0,1.0,1.0           | Factor value for each MAZ variable specified above  | 
 
 The first five properties in the above table are directly related to design and assumptions of the Transit Everywhere scenario. The *Transit.Everywhere.Bonus.Parameter* is applied to tour and trip mode choice UECs as an Alternative Specific Constant across all transit modes and purposes. This feature can be used to model scenario involving attractiveness to transit modes. Similarly, the *MAZ.Factors* can be used to modify MAZ-level variable to model different scenarios.
