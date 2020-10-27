@@ -75,10 +75,10 @@ The SO-ABM under the Transit Everywhere scenario is run the same way as the base
 | Distance.Based.Fare.Multiplier   | Double      | 1.1 | Multiplier to convert TAZ-TAZ auto distance to TAP-TAP fare in cents |
 | Flat.Fare.Switch     | Double      | 0.0           | Flat fare switch (0 when fare is distance based else the flat fare)  | 
 | Transit.Everywhere.Bonus.Parameter     | Double      | 10.0           | Total minutes of benefit for transit in the Transit Everywhere scenario  | 
-| Transit.Everywhere.Auto.Factor     | Double      | 1.2           | Total minutes of benefit for transit in the Transit Everywhere scenario  | 
-| Transit.Everywhere.SOV     | Double      | 10.0           | Total minutes of benefit for transit in the Transit Everywhere scenario  | 
-| Transit.Everywhere.HOV2     | Double      | 10.0           | Total minutes of benefit for transit in the Transit Everywhere scenario  | 
-| Transit.Everywhere.HOV3     | Double      | 10.0           | Total minutes of benefit for transit in the Transit Everywhere scenario  | 
+| Transit.Everywhere.Auto.Factor     | Double      | 1.2           | Factor to convert the Transit Everywhere demand to an equivalent auto demand. The equivalent auto demand is converted to vehicle trips using the user specified auto occupancy distribution specified below  | 
+| Transit.Everywhere.SOV     | Double      | 0.2           | Share of SOV Transit Everywhere autos  | 
+| Transit.Everywhere.HOV2     | Double      | 0.5           | Share of HOV2 Transit Everywhere autos   | 
+| Transit.Everywhere.HOV3     | Double      | 0.3           | Share of HOV3 Transit Everywhere autos. The SOV, HOV2, and HOV3 share must sum to 1.0   | 
 | MAZ.Variables.To.Factor     | Comma separated Strings      | HPARKCOST, DPARKCOST, MPARKCOST           | MAZ-level variables to be factored  | 
 | MAZ.Factors     | Floats stored as comma separated strings      | 1.0,1.0,1.0           | Factor value for each MAZ variable specified above  | 
 
