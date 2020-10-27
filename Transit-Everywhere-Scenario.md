@@ -68,7 +68,7 @@ The SO-ABM under the Transit Everywhere scenario is run the same way as the base
 ### Properties File - Transit Everywhere Scenario Properties
 
 |  Property   | Data Type  | Example | Purpose |  
-|--------|--------------|-------------|----------------------|
+|--------|---------|-------|----------------------|
 | Transit.Everywhere.Switch   | String      | true or false  | Switch to enable or disable the Transit Everywhere scenario |
 | Access.Walk.Time      | Double       | 5.0 | Global access walk time (in minutes) from each MAZ to dummy TAP  |
 | IVT.Multiplier      | Double       | 1.25         | Multiplier to convert TAZ-TAZ auto time to TAP-TAP local bus IVT |
