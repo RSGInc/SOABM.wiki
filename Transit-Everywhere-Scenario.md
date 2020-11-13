@@ -39,7 +39,7 @@ The SO-ABM model flow under the Transit Everywhere scenario is as follows:
 
 ### Transit Everywhere Skims Creation Procedure
 
-The Transit Everywhere skims creation procedure generates the transit LOS skims and other transit related inputs for the SO-ABM demand module (CT-RAMP). The following input files are created by the skims creation procedure - tap_data.csv, tap2maz_Walk.csv, drive_taz_tap.csv and TAP-TAP OMX skims. These files are generates using the user specified parameters and assumptions for the Transit Everywhere scenario as described below:
+The Transit Everywhere skims creation procedure generates the transit LOS skims and other transit related inputs for the SO-ABM demand module (CT-RAMP). The following input files are created by the skims creation procedure - tap_data.csv, tap2maz_Walk.csv, drive_taz_tap.csv and TAP-TAP OMX skims. These files are generated using the user specified parameters and assumptions for the Transit Everywhere scenario as described below:
 
 * tap_data.csv: The TAP inputs data file is created using a dummy TAP list assuming one TAP for each MAZ.
 
