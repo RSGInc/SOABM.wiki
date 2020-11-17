@@ -2,6 +2,7 @@
 
 ## Guides
   * [[Getting Started]]
+  * [RunModel.bat script](RunModel)
   * [[Networks and Zone Data]]
   * [Auto Network Coding](auto-network-coding)
   * [VDF Definition](soabm-volume-delay-function-definition)
@@ -13,8 +14,6 @@
   * [[Analyzing Model Outputs]]
   * [Commercial Vehicle Model](CVM)
   * [External Model](external-model)
-  * [[Shadow Pricing Mechanism]]
-  * [RunModel.bat script](RunModel)
 ### Model Description
   * [Model Steps](Model-Steps)
   * [Activity-based Model](activity-based-model)
@@ -25,6 +24,7 @@
   * [Person Type Coding Logic](Person-Type-Coding-in-SOABM)
   * [[MSA Feedback]]
   * [[VMT Computation]]
+  * [[Shadow Pricing Mechanism]]
   * [Methodology for Developing TAZ Boundaries](Model-Development#methodology-for-developing-taz-boundaries)
   * [Methodology for Developing MAZ Boundaries](Model-Development#methodology-for-developing-maz-boundaries)
   * [Methodology for Developing TAPS](Model-Development#methodology-for-developing-taps)
