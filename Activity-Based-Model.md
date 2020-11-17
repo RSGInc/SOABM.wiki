@@ -216,16 +216,16 @@ OR-RAMP is controlled by a Java properties file. The table below identifies, des
 
 |  Property   | Data Type  | Example | Purpose |  
 |--------|--------------|-------------|----------------------|
-| occ3plus.purpose.Work   | Float        | 3.5  | Specify 3+ occupancy multiplier for trip table creation for Work Purpose   |
-| occ3plus.purpose.University    | Float        | 3.5 | Specify 3+ occupancy multiplier for trip table creation for University Purpose  |
-| occ3plus.purpose.School   | Float     | 3.5    | Specify 3+ occupancy multiplier for trip table creation for School Purpose |
-| occ3plus.purpose.Escort   | Float      | 3.5    | Specify 3+ occupancy multiplier for trip table creation for Escort Purpose  |
-| occ3plus.purpose.Shop   | Float        | 3.5   | Specify 3+ occupancy multiplier for trip table creation for Shop Purpose |
-| occ3plus.purpose.Maintenance  | Float   | 3.5 | Specify 3+ occupancy multiplier for trip table creation for Maintenance Purpose |
-| occ3plus.purpose.EatingOut    | Float   | 3.5  | Specify 3+ occupancy multiplier for trip table creation for Eating Out Purpose  |
-| occ3plus.purpose.Visiting    | Float        | 3.5   | Specify 3+ occupancy multiplier for trip table creation for Visiting Purpose   |
-| occ3plus.purpose.Discretionary     | Float    | 3.5 | Specify 3+ occupancy multiplier for trip table creation for Discretionary Purpose  |
-| occ3plus.purpose.WorkBased   | Float        | 3.5 | Specify 3+ occupancy multiplier for trip table creation for At-Work Sub Tour Purpose |
+| occ3plus.purpose.Work   | Float        | 3.33  | Specify 3+ occupancy multiplier for trip table creation for Work Purpose   |
+| occ3plus.purpose.University    | Float        | 3.33 | Specify 3+ occupancy multiplier for trip table creation for University Purpose  |
+| occ3plus.purpose.School   | Float     | 3.33    | Specify 3+ occupancy multiplier for trip table creation for School Purpose |
+| occ3plus.purpose.Escort   | Float      | 3.33    | Specify 3+ occupancy multiplier for trip table creation for Escort Purpose  |
+| occ3plus.purpose.Shop   | Float        | 3.33   | Specify 3+ occupancy multiplier for trip table creation for Shop Purpose |
+| occ3plus.purpose.Maintenance  | Float   | 3.33 | Specify 3+ occupancy multiplier for trip table creation for Maintenance Purpose |
+| occ3plus.purpose.EatingOut    | Float   | 3.33  | Specify 3+ occupancy multiplier for trip table creation for Eating Out Purpose  |
+| occ3plus.purpose.Visiting    | Float        | 3.33   | Specify 3+ occupancy multiplier for trip table creation for Visiting Purpose   |
+| occ3plus.purpose.Discretionary     | Float    | 3.33 | Specify 3+ occupancy multiplier for trip table creation for Discretionary Purpose  |
+| occ3plus.purpose.WorkBased   | Float        | 3.33 | Specify 3+ occupancy multiplier for trip table creation for At-Work Sub Tour Purpose |
 
 ### Properties File - Household Manager
 
