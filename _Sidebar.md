@@ -2,7 +2,7 @@
 
 ## Guides
   * [[Getting Started]]
-  * [RunModel.bat script](RunModel)
+  * [RunModel bat file](RunModel)
   * [[Networks and Zone Data]]
   * [Auto Network Coding](auto-network-coding)
   * [VDF Definition](soabm-volume-delay-function-definition)
