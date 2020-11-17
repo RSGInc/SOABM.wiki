@@ -117,7 +117,7 @@ To create and run a new model scenario (run), do the following:
 5. Model setup – If desired, set the number of feedback iterations and the OR-RAMP household sample rate in the RunModel.bat file.
 6. If the scenario is for a different year, the user needs to update the year value in [config\swim_ext\SWIM_External_Properties.csv](https://github.com/RSGInc/SOABM/blob/master/template/config/swim_ext/SWIM_External_Properties.csv) to the correct scenario year.
 7. Open a DOS command prompt in the scenario folder via Shift + Right click then Open Command Window Here (or "Open PowerShell Window Here")
-8. As shown in below, type RunModel.bat in the DOS window to run the model (if in PowerShell type .\RunModel.bat). 
+8. As shown in below, type RunModel.bat in the DOS window to run the model (if in PowerShell type .\RunModel.bat).  Prior to running the RunModel.bat file the user can consider if any changes to the bat file are needed such as the number of iterations or the scenario to compare results to upon run completion.  More information on making changes to the bat file can be found on the [Run Model](RunModel) page.
  
 ### RunModel.bat
 ![](wiki_images/figure25.jpg)
