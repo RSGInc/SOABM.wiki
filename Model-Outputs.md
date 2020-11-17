@@ -255,6 +255,9 @@ OR-RAMP produces the following tour and trip microsimulation trip lists for both
 * Joint tours – outputs/other/jointTourData_[iteration].csv
 * Joint trips - outputs/other/jointTripData_[iteration].csv
 
+It is important to consider occupancy when reviewing these tables. The model generates person trips. A mode is chosen for each person trip, for personal vehicle travel this could be SOV, HOV2, or HOV3+. At an aggregate level, 100 HOV2 person trips must result in 50 vehicle trips. While this is true at an aggregate level, it may not be possible to pair up all HOV2 person trips produced in the model. But the model produces enough HOV2 person trips to match the target mode share.  For HOV3+, [3.33](activity-based-model#properties-file---trip-table-creation) is an average occupancy assumption based on what is generally observed in travel surveys.  When reviewing the joint table remember that these records include all travelers.  So only one row per trip, as opposed to one row per person or traveler.
+
+
 ### IndivTour Data Example
 ![](wiki_images/figure18.jpg)
 
