@@ -210,7 +210,7 @@ The version file uses the following VISUM network objects:
 
 ### Toll Coding Context
 
-From Joel Freedmand (RSG) 3-17-2020:
+From Joel Freedman (RSG) 3-17-2020:
 
 In SOABM, the mode choice models handle toll\non-toll choice. Its really toll eligibility; travelers in the SOV class can’t take a toll lane, travelers in the SOV-toll class might take a toll lane if it is a shorter generalized cost than the non-toll path. If you have a toll road, you would code it as SOV-Toll, and let the choice model see it as competition to the best non-toll path. Everyone who chooses toll would probably be assigned to the toll road, but some trips might detour around the road. This would be the same situation as a managed lane with a parallel free general purpose lane.
 
@@ -225,4 +225,17 @@ The truck demand segment comes from simpler models (that don't run through the A
   - the [Commercial Vehicle Model (CVM)](cvm).
 
 These models don't account for tolls, so there is just one demand segment for Trucks - Truck.  It's not split into Truck and TruckToll, like SOV and the other auto modes are.  If you want to code tolls for trucks, apply a toll to the Truck demand segment and the truck assignment will react to the cost of the toll.  Truck demand (destination, mode choice, time of day...) will not react to the cost of the toll in the current setup.
+
+### Parking Coding Context
+
+From Joel Freedman (RSG) 10-30-2019:
+(Context here - Alex Bettinardi is asking for a way to set a really high parking price to make a car free zone in a downtown)
+
+Nobody would pay $100 or $1000 dollars a day – it’s not realistic, so we shouldn’t expect the model results to be reasonable with such inputs. Thus my advice not to put such costs into the model. 
+
+But, the model is capable of testing a “no-parking” zone. Here is how I would suggest testing such a policy: Define a parking constrained area as PARKAREA==1. Remove all the parking in this area, except for an outer ring where you add parking spaces at a reasonably high cost ($400/month, $25/day, $5/hour) – still within PARKAREA==1.  The model would calculate a weighted cost of parking anywhere in the area as a function of the distance to the parking in the area and cost of parking in each area weighted by number of spaces. The cost would be fairly high and would strongly discourage auto trips to the area. You could make the PARKAREA 1 area even bigger and add even more peripheral parking. Unfortunately the model doesn’t have a weighted accessibility of walk/micromobility/transit for longer distance trips from very distant peripheral parking into the downtown core, but this would be fairly easy to introduce in the walk time calculator code.
+
+I agree that the PARKAREA field is confusing. I’ve just looked over the code and noticed that some of the code that was created to represent different calculations between PARKAREA 1 and other PARKAREA types has been removed. I think we should just make this field (0,1), unless you think that there might be other parking types that don’t fit the example above that need to be represented.
+
+
 
