@@ -25,6 +25,7 @@ Each of the elements of the Visualization Tool setup are described in the table 
 | Template directory     | this directory contains the template R markdown file which contains the source code to generate the HTML dashboard. A CSV file containing the list of all required summary files is also stored in this directory.|
 | generateDashboard.bat  | the main batch file which orchestrates the creation of HTML dashboard|
 
+### Visualizer Configuration
 The [generateDashboard.bat DOS batch file](https://github.com/RSGInc/SOABM/blob/master/template/visualizer/generateDashboard.bat) is called by the [RunModel.bat DOS batch file](https://github.com/RSGInc/SOABM/blob/master/template/RunModel.bat) to run the Visualization Tool at the end of each ABM run. The Visualization Tool can be configured by setting the following properties in the [RunModel.bat DOS batch file](https://github.com/RSGInc/SOABM/blob/master/template/RunModel.bat):
 
 |Setting            |Description                                                                 |Default Value                 |
@@ -38,7 +39,7 @@ The [generateDashboard.bat DOS batch file](https://github.com/RSGInc/SOABM/blob/
 
 The generateDashboard.bat DOS batch file writes out all the properties into a parameters file. Next, the batch file calls the [SummarizeABM.R](https://github.com/RSGInc/SOABM/blob/master/template/visualizer/scripts/SummarizeABM.R) script which processes the ABM outputs into the standard CSV summaries which are input to the Visualization Tool. Finally, the [Master.R](https://github.com/RSGInc/SOABM/blob/master/template/visualizer/scripts/Master.R) script is called which renders the HTML dashboard.
 
-
+### HTML Dashboard
 To view the results, open the output HTML file with Google Chrome or Internet Explorer. When the tool is open, the Welcome Page appears:
 
 ![](wiki_images/ABMVIZLandingPage.JPG)
