@@ -84,7 +84,7 @@ Next, the [HTML Dashboard](Analyzing-Model-Outputs) is generated. By default, th
 
    ![](wiki_images/RM_html.JPG)
 
-The user can update the above [settings](Analyzing-Model-Outputs) to compare the model run to a base scenario.
+The user can update the above [settings](Analyzing-Model-Outputs#visualizer-configuration) to compare the model run to a base scenario.
 
 #### Input checker summary
 
