@@ -1,7 +1,7 @@
 ## RunModel.bat DOS script
 
 
-The RunModel.bat DOS batch script orchestrates the SOABM model run. Before running any modeling procedures, software paths, and scenario properties are set for the model run. These settings are automatically determined and are logged to the console. This allows a model setup (i.e. scenario) to be easily copied from one scenario to another, and from one machine to another. The outputs folder and the subfolders are emptied to ensure model steps do not run with old input files. For each [model step](Model-Steps), the batch file either calls the main Python script (Master_Runner.py), Java process, or an R script. The Master_Runner.py script handles all VISUM-based calculations. The Master_Runner.py starts VISUM via the Python win32 COM server. The Master_Runner.py script has been designed to be called with a command line entry point token. For each entry point token, a specific VISUM-based modeling task is performed. For example, to create TAZ-level network, the RunModel.bat file call the Master_Runner.py script with a “taz_initial” entry point token. The table below shows the list of entry point tokens and the modeling task it triggers.
+The RunModel.bat DOS batch script orchestrates the ABM run. Before running any modeling procedures, software paths, and scenario properties are set for the model run. These settings are automatically determined and are logged to the console. This allows a model setup (i.e. scenario) to be easily copied from one scenario to another, and from one machine to another. The outputs folder and the subfolders are emptied to ensure model steps do not run with old input files. For each [model step](Model-Steps), the batch file either calls the main Python script (Master_Runner.py), Java process, or an R script. The Master_Runner.py script handles all VISUM-based calculations. The Master_Runner.py starts VISUM via the Python win32 COM server. The Master_Runner.py script has been designed to be called with a command line entry point token. For each entry point token, a specific VISUM-based modeling task is performed. For example, to create TAZ-level network, the RunModel.bat file call the Master_Runner.py script with a “taz_initial” entry point token. The table below shows the list of entry point tokens and the modeling task it triggers.
 
  
 | Attribute            | Description                                                            |
@@ -24,13 +24,13 @@ The RunModel.bat DOS script is designed to run without much user configuration. 
 
 #### Number of iterations and sample rate
 
-By default, SOABM is setup to run 5 feedback iteration with the following sample rates for each run - 10%, 20%, 40%, 70%, and 100%. The user can set the maximum number of iterations and sample rate for each iteration as shown below:
+By default, the ABM is setup to run 5 feedback iteration with the following sample rates for each run - 10%, 20%, 40%, 70%, and 100%. The user can set the maximum number of iterations and sample rate for each iteration as shown below:
 
    ![](wiki_images/RM_sampleRate.JPG)
 
 #### Software paths and directories
 
-The next group of instructions sets the software paths and project directories. The SOABM directory structure allows all software paths to be set on the fly. The RunModel.bat script fetches the IP address of the machine which is used by the Java processes. The last line in this group of properties deletes any existing files in the outputs folder.
+The next group of instructions sets the software paths and project directories. The ABM directory structure allows all software paths to be set on the fly. The RunModel.bat script fetches the IP address of the machine which is used by the Java processes. The last line in this group of properties deletes any existing files in the outputs folder.
 
    ![](wiki_images/RM_paths.JPG)
 
