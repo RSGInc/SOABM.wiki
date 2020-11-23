@@ -95,7 +95,7 @@ A door-to-door transit service can have a variety of impacts on the regional tra
 
 * Open the HTML Visualizer using an internet browser (preferably [Google Chrome](https://www.google.com/chrome/)). 
 * To review DAP and tour frequency summaries, click on _Tour Level_ on the menu at the top of the screen, and then select _Tour Summaries_. Select the _Person Type_ from the drop down menu next to each chart to review summaries for specific person type groups.
-* To review non-mandatory tour length frequency distributions, select _Destination_ from the _Tour Level_ drop down menu. Again, select the appropriate _Person Type_ from the drop down menu.
+* To review non-mandatory tour length frequency distributions, select _Destination_ from the _Tour Level_ drop down menu. Again, select the appropriate _Person Type_ from the drop down menu next to the chart.
 
 Household-level trip rates can be computed to understand travel behavior change across various demographic segments (zero-auto, low income, etc.). An equity analysis can also be useful for transit everywhere impact analysis. Zone level accessibility maps comparing before and after accessibilities can be used to perform basic equity analysis. The transit everywhere service will have operating expenses. Systemwide operating expenses can be estimated by assuming a per mile average operating cost for the transit everywhere service.
 
