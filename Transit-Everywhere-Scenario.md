@@ -99,11 +99,11 @@ A door-to-door transit service can have a variety of impacts on the regional tra
 
 Household-level trip rates can be computed to understand travel behavior change across various demographic segments (zero-auto, low income, etc.). Household and person trip rates by different demographic segments can be computed from ABM outputs. Below are example R code to read ABM outputs and compute trip rates from ABM outputs:
 
-Read ABM Outputs
+_Read ABM Outputs_
 
-Household Trip Rates
+_Household Trip Rates_
 
-Person Trip Rates
+_Person Trip Rates_
 
 An equity analysis can also be useful for transit everywhere impact analysis. Zone level accessibility maps comparing before and after accessibilities can be used to perform basic equity analysis. The transit everywhere service will have operating expenses. Systemwide operating expenses can be estimated by assuming a per mile average operating cost for the transit everywhere service.
 
