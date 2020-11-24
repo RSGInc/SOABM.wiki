@@ -110,9 +110,11 @@ _Household Trip Rates_
 _Person Trip Rates_
    ![](wiki_images/person_trip_rates.JPG)
    
-An equity analysis can also be useful for transit everywhere impact analysis. Zone level accessibility maps comparing before and after accessibilities can be used to perform basic equity analysis. 
+An equity analysis can also be useful for transit everywhere impact analysis. Zone level accessibility maps comparing before and after accessibilities can be used to perform basic equity analysis. The ABM outputs include the zonal accessibilities which are stored in the `outputs\other\accessibilities.csv` file. The first three columns in the `accessibilities.csv` file correspond to auto, transit, and non-motorized accessibility for all non-mandatory tour purposes.
 
-The transit everywhere service will have operating expenses. Systemwide operating expenses can be estimated by assuming a per mile average operating cost for the transit everywhere service.
+The transit everywhere service will have operating expenses. Systemwide operating expenses can be estimated by assuming a per mile average operating cost for the transit everywhere service. Below is an example R code snippet to compute an average systemwide operating cost:
+
+   ![](wiki_images/transit_operating_cost.JPG)
 
 
 
