@@ -97,114 +97,14 @@ A door-to-door transit service can have a variety of impacts on the regional tra
 * To review DAP and tour frequency summaries, click on _Tour Level_ on the menu at the top of the screen, and then select _Tour Summaries_. Select the _Person Type_ from the drop down menu next to each chart to review summaries for specific person type groups.
 * To review non-mandatory tour length frequency distributions, select _Destination_ from the _Tour Level_ drop down menu. Again, select the appropriate _Person Type_ from the drop down menu next to the chart.
 
-Household-level trip rates can be computed to understand travel behavior change across various demographic segments (zero-auto, low income, etc.). Household and person trip rates by different demographic segments can be computed from ABM outputs. Belo is example R code that can be used to compute trip rates from ABM outputs:
+Household-level trip rates can be computed to understand travel behavior change across various demographic segments (zero-auto, low income, etc.). Household and person trip rates by different demographic segments can be computed from ABM outputs. Below are example R code to read ABM outputs and compute trip rates from ABM outputs:
 
-`
-library(dplyr)
-library(data.table)
-library(omxr)
+Read ABM Outputs
 
-Parameters_File <- "D:/Clients/Projects/odot/Tasks/Contingency526/GitHubTest/SOABM/template/visualizer/runtime/parameters.csv"
+Household Trip Rates
 
-### Read parameters from Parameters_File
-parameters          <- read.csv(Parameters_File, header = TRUE)
-PROJECT_DIR         <- trimws(paste(parameters$Value[parameters$Key=="PROJECT_DIR"]))	
-WORKING_DIR         <- trimws(paste(parameters$Value[parameters$Key=="WORKING_DIR"]))
-MAX_ITER            <- trimws(paste(parameters$Value[parameters$Key=="MAX_ITER"]))
-BUILD_SAMPLE_RATE   <- as.numeric(trimws(paste(parameters$Value[parameters$Key=="BUILD_SAMPLE_RATE"])))
+Person Trip Rates
 
-# User Inputs
-WD            <- file.path(PROJECT_DIR, "outputs/other/ABM_Summaries")
-ABMOutputDir  <- file.path(PROJECT_DIR, "outputs/other")
-geogXWalkDir  <- file.path(PROJECT_DIR, "inputs")
-SkimDir       <- file.path(PROJECT_DIR, "outputs/skims")
-SkimFile_md   <- paste(SkimDir, "taz_skim_sov_md.omx", sep = "/")
-
-setwd(ABMOutputDir)
-hh                 <- fread(paste("householdData_",MAX_ITER, ".csv", sep = ""))
-per                <- fread(paste("personData_",MAX_ITER, ".csv", sep = ""))
-trips              <- fread(paste("indivTripData_",MAX_ITER, ".csv", sep = ""))
-jtrips             <- fread(paste("jointTripData_",MAX_ITER, ".csv", sep = ""))
-xwalk              <- fread(paste(geogXWalkDir, "maz_data_export.csv", sep = "/"), stringsAsFactors = F)
-
-## skim
-skimMat <- read_omx(SkimFile_md, "3", ,)
-skimLookUp <- read_lookup(SkimFile_md, "NO")
-
-
-## Household trip rate by low household income, zero autos
-###########################################################
-hh <- hh %>%
-  mutate(low_inc_hh = ifelse(income <= 25000, 1, 0)) %>%
-  mutate(zero_auto_hh = ifelse(autos==0, 1, 0))
-
-trips <- trips %>%
-  left_join(hh[,c("hh_id","low_inc_hh","zero_auto_hh")], by = c("hh_id"="hh_id"))
-
-jtrips <- jtrips %>%
-  left_join(hh[,c("hh_id","low_inc_hh","zero_auto_hh")], by = c("hh_id"="hh_id"))
-
-### Household trip rates
-total_trips <- nrow(trips) + sum(jtrips$num_participants)
-total_hh_trip_rate <- total_trips/nrow(hh)
-cat("Average Trips per HH: ", total_hh_trip_rate,"\n")
-
-total_hh_trips_0auto <- sum(trips$zero_auto_hh==1) + sum(jtrips$num_participants[jtrips$zero_auto_hh==1])
-auto0_hh_trip_rate <- total_hh_trips_0auto/sum(hh$zero_auto_hh==1)
-cat("Average Trips per Zero Auto HH: ", auto0_hh_trip_rate,"\n")
-
-total_hh_trips_lowinc <- sum(trips$low_inc_hh==1) + sum(jtrips$num_participants[jtrips$low_inc_hh==1])
-lowinc_hh_trip_rate <- total_hh_trips_lowinc/sum(hh$low_inc_hh==1)
-cat("Average Trips per Low Inc HH: ", lowinc_hh_trip_rate,"\n")
-
-
-## Person trip rates for retirees and non driving age students
-#################################################################
-
-trips <- trips %>%
-  left_join(per[,c("person_id","type")], by = c("person_id"="person_id"))
-
-### Individual Person trip rates
-total_trips <- nrow(trips)
-total_person_trip_rate <- total_trips/nrow(per)
-cat("Average Trips per Person: ", total_person_trip_rate,"\n")
-
-total_person_trips_retiree <- sum(trips$type=="Retired")
-retiree_person_trip_rate <- total_person_trips_retiree/sum(per$type=="Retired")
-cat("Average Trips per Retirees: ", retiree_person_trip_rate,"\n")
-
-total_person_trips_nondriv <- sum(trips$type=="Student of non-driving age")
-nondriv_person_trip_rate <- total_person_trips_nondriv/sum(per$type=="Student of non-driving age")
-cat("Average Trips per Non-Driv Student: ", nondriv_person_trip_rate,"\n")
-
-
-## transit everywhere operating cost
-#######################################
-trips$OTAZ <- xwalk$TAZ[match(trips$orig_maz, xwalk$MAZ)]
-trips$DTAZ <- xwalk$TAZ[match(trips$dest_maz, xwalk$MAZ)]
-
-trips$tripoindex<-match(trips$OTAZ, skimLookUp$Lookup)
-trips$tripdindex<-match(trips$DTAZ, skimLookUp$Lookup)
-trips$od_dist<-skimMat[cbind(trips$tripoindex, trips$tripdindex)]
-
-jtrips$OTAZ <- xwalk$TAZ[match(jtrips$orig_mgra, xwalk$MAZ)]
-jtrips$DTAZ <- xwalk$TAZ[match(jtrips$dest_mgra, xwalk$MAZ)]
-
-jtrips$tripoindex<-match(jtrips$OTAZ, skimLookUp$Lookup)
-jtrips$tripdindex<-match(jtrips$DTAZ, skimLookUp$Lookup)
-jtrips$od_dist<-skimMat[cbind(jtrips$tripoindex, jtrips$tripdindex)]	
-
-### Average operating expense ($) per mile
-avg_operating_cost <- 1.50
-
-### on-demand transit mode = 11 [walk-transit in base scenario]
-total_operating_cost <- sum(trips$od_dist[trips$trip_mode==11] * avg_operating_cost)
-
-cat("Total operating cost of on-demand transit service:  $", total_operating_cost,"\n")
-
-
-#finish
-`
 An equity analysis can also be useful for transit everywhere impact analysis. Zone level accessibility maps comparing before and after accessibilities can be used to perform basic equity analysis. The transit everywhere service will have operating expenses. Systemwide operating expenses can be estimated by assuming a per mile average operating cost for the transit everywhere service.
 
 
