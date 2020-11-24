@@ -101,10 +101,12 @@ Household-level trip rates can be computed to understand travel behavior change 
 
 _Read ABM Outputs_
    ![](wiki_images/read_abm_inputs.JPG)
+
    
 _Household Trip Rates_
    ![](wiki_images/hh_trip_rates.JPG)
-   
+ 
+  
 _Person Trip Rates_
    ![](wiki_images/person_trip_rates.JPG)
    
