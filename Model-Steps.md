@@ -10,7 +10,7 @@ The SOABM is run via the [RunModel.bat DOS batch file](https://github.com/RSGInc
 5. Start a feedback loop up to max iterations
 
    1. Run OR-RAMP ABM in Java
-   2. Build TAZ and TAP trip demand matrices for assignment
+   2. Build MAZ, TAZ, and TAP trip demand matrices for assignment
    3. Create skims and assignments using congested speeds in VISUM + Python for TAZs and then TAPs
    4. Check for completion and repeat feedback loop if needed
 
