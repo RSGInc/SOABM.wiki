@@ -293,10 +293,18 @@ The TAP skims are created by calling the tap_skim entry point in the Master_Runn
 
 ## Step 9 – Feedback Loop
  
-The final step is to check for model completion.  If the max number of overall model iterations (loops) has not been completed, then the model returns to the start of the feedback loop, runs CT-RAMP with the new set of skim matrices and then runs assignment and skimming as well.  
+If the max number of overall model iterations (loops) has not been completed, then the model returns to the start of the feedback loop, runs CT-RAMP with the new set of skim matrices and then runs assignment and skimming as well.  
 
 ## Step 10 - Non-motorized Assignment
 
-After the completion of feedback loops, the final walk and bike demand matrices are assigned to the all-streets network. This is a simple distance-based shortest path assignment performed for each time-of-day period separately. Once the max number of iterations has been completed, then model run is finished, and the output summary [visualizer](Analyzing-Model-Outputs) is generated.
+After the completion of feedback loops, the final walk and bike demand matrices are assigned to the all-streets network. The non-motorized assignment is performed by calling the nm_assignment entry point in the Master_Runner.py Python script. The nm_assignment call of the script does the following by time-of-day for both bike and walk mode:
+
+1) Starts VISUM via the Python win32 COM server
+2) Loads the outputs/networks/[Walk/Bike]_Assignment_Results__[TOD].ver version file created earlier
+3) Loads and run the MAZ assignment procedures stored in config/visum/maz_assign_[walk/bike].xml.  The procedures runs equilibrium assignment using link length as the impedance with a relative gap of 10-4, 100 iterations.
+4) Save the version file to outputs\networks\[Walk/Bike]_Assignment_Results_[TOD].ver
+5) Closes VISUM
+
+Once the non-motorized assignment has been completed, then model run is finished, and the output summary [visualizer](Analyzing-Model-Outputs) is generated.
 
 [Go to Top](Model-Steps#model-flow)
