@@ -540,7 +540,7 @@ The TAZ and TAP level assignment results are stored in VISUM version files. The 
 ![](wiki_images/figure24.jpg)
 
 ### MAZ Assignment Results
-![](wiki_images/walk_assignment.jpg)
+
 ![](wiki_images/bike_assignment.jpg)
 
 ### Common Assignment Outputs - Highway_Assignment_Results_[tod].ver, Walk/Bike_Assignment_Results_[tod].ver, Transit_Assignment_Results_[tod]_Set[setid].ver
