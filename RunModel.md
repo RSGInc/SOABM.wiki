@@ -76,6 +76,12 @@ The control is returned to the beginning of the feedback loop until the maximum 
 
    ![](wiki_images/RM_loop_end.JPG)
 
+#### Assign walk and bike demand
+
+The walk and bike demand is assigned to the all-streets network.
+
+   ![](wiki_images/assign_non_mot.JPG)
+
 #### Generate final summaries
 
 At the end of the model run, assignment summaries are generated.
