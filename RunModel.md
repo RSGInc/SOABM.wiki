@@ -17,7 +17,7 @@ The RunModel.bat DOS batch script orchestrates the ABM run. Before running any m
 | tap_skim               | Re-creates TAP skims |
 | nm_assignment          | Assigns walk and bike demand matrices to the all streets network |
 | generate_html_inputs   | Generate inputs for HTML dashboard creation |
-| generate_final_summary | Generate inputs for HTML dashboard creation |
+| generate_final_summary | Generate assignment summaries and copy to final summary version file |
 
 
 ### Configuring RunModel.bat script
