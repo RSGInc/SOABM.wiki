@@ -513,6 +513,7 @@ The output demand matrices from a run are shown in [Demand Matrices in OMX Forma
 |--------------------|-------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------|
 | ctrampTazTrips.omx | TAP level matrices by mode and   time-of-day | SOV_[TOD],   SOVToll_[TOD], HOV2_[TOD], HOV2Toll_[TOD],   HOV3_[TOD], HOV3Toll_[TOD] |
 | ctrampTapTrips.omx | TAP level matrices by mode and   time-of-day | Set1_[TOD],   Set2_[TOD], Set3_[TOD] |
+| ctrampNmTrips.omx | MAZ level matrices for walk and bike mode by time-of-day | Walk_[TOD],   Bike_[TOD] |
 | cvmTrips.omx | CVM TAZ level matrices by mode   and time-of-day | CAR_[TOD],   SU_[TOD], MU_[TOD] |
 | externalOD.omx | External model TAZ level   matrices by mode and time-of-day | [TOD]_hbw,   [TOD]_hbcoll, [TOD]_hbsch, [TOD]_hbo, [TOD]_hbr,   [TOD]_hbs, [TOD]_nhbnw, [TOD]_nhbw, [TOD]_truck |
 
@@ -529,6 +530,7 @@ The TAZ and TAP level assignment results are stored in VISUM version files. The 
 
 * TAZ - networks\Highway_Assignment_Results_[tod].ver (see [TAZ Assignment Results](Model-Outputs#taz-assignment-results))
 * TAP - networks\Transit_Assignment_Results_[tod]_Set[setid].ver (see [TAP Assignment Results](Model-Outputs#taz-assignment-results))
+* MAZ - networks\Bike_Assignment_Results_[tod].ver and networks\Walk_Assignment_Results_[tod].ver (see [MAZ Assignment Results](Model-Outputs#maz-assignment-results))
 []() lists commonly used VISUM assignment attributes.
 
 ### TAZ Assignment Results
@@ -537,7 +539,11 @@ The TAZ and TAP level assignment results are stored in VISUM version files. The 
 ### TAP Assignment Results
 ![](wiki_images/figure24.jpg)
 
-### Common Assignment Outputs - Highway_Assignment_Results_[tod].ver, Transit_Assignment_Results_[tod]_Set[setid].ver
+### MAZ Assignment Results
+![](wiki_images/walk_assignment.jpg)
+![](wiki_images/bike_assignment.jpg)
+
+### Common Assignment Outputs - Highway_Assignment_Results_[tod].ver, Walk/Bike_Assignment_Results_[tod].ver, Transit_Assignment_Results_[tod]_Set[setid].ver
 
 | Field | Description |
 |-------------------------------------|-----------------------------------------------|
@@ -569,12 +575,12 @@ The highway assignment results of interest are link-level flows by time-period (
 
 | Output Variable | Mode Segment|
 |-------------------------------------|-----------------------------------------------|
-| EA_Vol_[ModeSeg] | AUTO, TRUCK, TOTAL |
-| AM_Vol_[ModeSeg] | AUTO, TRUCK, TOTAL |
-| MD_Vol_[ModeSeg] | AUTO, TRUCK, TOTAL |
-| PM_Vol_[ModeSeg] | AUTO, TRUCK, TOTAL |
-| EV_Vol_[ModeSeg] | AUTO, TRUCK, TOTAL |
-| Daily_Vol_[ModeSeg] | AUTO, TRUCK, TOTAL |
+| EA_Vol_[ModeSeg] | AUTO, TRUCK, WALK, BIKE, TOTAL |
+| AM_Vol_[ModeSeg] | AUTO, TRUCK, WALK, BIKE, TOTAL |
+| MD_Vol_[ModeSeg] | AUTO, TRUCK, WALK, BIKE, TOTAL |
+| PM_Vol_[ModeSeg] | AUTO, TRUCK, WALK, BIKE, TOTAL |
+| EV_Vol_[ModeSeg] | AUTO, TRUCK, WALK, BIKE, TOTAL |
+| Daily_Vol_[ModeSeg] | AUTO, TRUCK, WALK, BIKE, TOTAL |
 
 The transit assignment outputs correspond to the following network objects in Visum - Line Route and Stop Point. The relevant output variables from these network objects are read from the output version file for each time-period and skim-set and copied to the final assignment results version file. The following transit assignment output variables are included in the final assignment results version file:
 
@@ -591,7 +597,7 @@ The transit assignment outputs correspond to the following network objects in Vi
 | [tod]_PassThroughStop_setID | Through-passengers with stop |
 | [tod]_PassThroughNoStop_setID | Through-passengers without stop |
 
-In addition to the highway and transit assignment results, the final assignment results version file also contains the MAZ-level density measures computed by the SOABM pre-processing step. The following density fields are included in the final assignment results file:
+In addition to the highway, non-motorized and transit assignment results, the final assignment results version file also contains the MAZ-level density measures computed by the SOABM pre-processing step. The following density fields are included in the final assignment results file:
 
 | Output Variable | Description|
 |-------------------------------------|-----------------------------------------------|
