@@ -97,7 +97,7 @@ A door-to-door transit service can have a variety of impacts on the regional tra
 * To review DAP and tour frequency summaries, click on _Tour Level_ on the menu at the top of the screen, and then select _Tour Summaries_. Select the _Person Type_ from the drop down menu next to each chart to review summaries for specific person type groups.
 * To review non-mandatory tour length frequency distributions, select _Destination_ from the _Tour Level_ drop down menu. Again, select the appropriate _Person Type_ from the drop down menu next to the chart.
 
-Household-level trip rates can be computed to understand travel behavior change across various demographic segments (zero-auto, low income, etc.). Household and person trip rates by different demographic segments can be computed from ABM outputs. Below are example R code to read ABM outputs and compute trip rates from ABM outputs:
+Household-level trip rates can be computed to understand travel behavior change across various demographic segments (zero-auto, low income, etc.). Household and person trip rates by different demographic segments can be computed from the ABM outputs. Below are example R code snippets to read ABM outputs and compute trip rates from the ABM outputs:
 
 _Read ABM Outputs_
    ![](wiki_images/read_abm_inputs.JPG)
@@ -110,7 +110,7 @@ _Household Trip Rates_
 _Person Trip Rates_
    ![](wiki_images/person_trip_rates.JPG)
    
-An equity analysis can also be useful for transit everywhere impact analysis. Zone level accessibility maps comparing before and after accessibilities can be used to perform basic equity analysis. The ABM outputs include the zonal accessibilities which are stored in the `outputs\other\accessibilities.csv` file. The second column in the `accessibilities.csv` file corresponds to the transit accessibilities to all non-mandatory activities. This can be used to compare the accessibility between the base and transit everywhere scenario.
+An equity analysis can also be useful for transit everywhere impact analysis. Zone level accessibility maps comparing before and after accessibilities can be used to perform basic equity analysis. The ABM outputs include the zonal accessibilities which are stored in the `outputs\other\accessibilities.csv` file. The second column in the `accessibilities.csv` file corresponds to the zone-level transit accessibilities to all non-mandatory activities. This can be used to compare the accessibility between the base and transit everywhere scenario.
 
 The transit everywhere service will have operating expenses. Systemwide operating expenses can be estimated by assuming a per mile average operating cost for the transit everywhere service. Below is an example R code snippet to compute an average systemwide operating cost:
 
