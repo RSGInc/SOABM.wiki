@@ -116,7 +116,7 @@ TAPs represents transit access points in the region – a TAP can be a single tr
 
 ## Procedure to Create TAPS
 
-The procedure selects stops to become TAPs through a series of sampling and buffering routines by mode. This procedure has been previously used to automate the TAP creation for MTC and Oregon Statewide network. For the SOABM model, all stops were used as TAPs since there were less than 500, which avoids runtime and data management issues. The procedure can be described in the following steps:  
+The procedure selects stops to become TAPs through a series of sampling and buffering routines by mode. This procedure has been previously used to automate the TAP creation for MTC and Oregon Statewide network. For SOABM, all stops were used as TAPs since there were less than 500, which avoids runtime and data management issues. The procedure can be described in the following steps:  
 
 1. Calculate or retrieve the following stop attributes:
    1. Number

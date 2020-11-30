@@ -1,4 +1,4 @@
-There are a large number of model outputs produced by the SOABM, described [here](model-outputs). These include the following:
+There are a large number of model outputs produced by the ABM, described [here](model-outputs). These include the following:
 
  - Loaded auto networks: Volumes and travel times on auto network links by time of day.
  - Transit boarding summaries: 
@@ -10,7 +10,7 @@ There are a large number of model outputs produced by the SOABM, described [here
  - Final assignment outputs summary file: A one-stop-shop Visum version file that contains all important assignment results. More details on the contents of this file can be found [here](model-outputs#assignment-outputs-summary). In addition to this summary version file, the CSV versions of the important highway and transit assignment outputs are also exported for easy reference and analysis.
  
 ## ABM Visualizer 
-In addition to these outputs, SOABM includes a Activity-based Model Visualization Tool that can be used to view CT-RAMP outputs and compare them to either base-year observed data or compare results to other scenarios. The two scenarios being compared are labelled as base and build within the tool system. The tool takes two sets of summary CSV files as inputs for the base and build runs. The directory structure of the Visualization Tool is presented below. 
+In addition to these outputs, the ABM includes a Activity-based Model Visualization Tool that can be used to view CT-RAMP outputs and compare them to either base-year observed data or compare results to other scenarios. The two scenarios being compared are labelled as base and build within the tool system. The tool takes two sets of summary CSV files as inputs for the base and build runs. The directory structure of the Visualization Tool is presented below. 
 
 ![](wiki_images/ABMVizDirectoryStructure.jpg)
 

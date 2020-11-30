@@ -26,7 +26,7 @@ The following table lists all the inputs required for running the CVM model.
 
 ## Production Rates 
 
-The following tables lists the Work and Non-Work production rates used in the SOABM CVM model.
+The following tables lists the Work and Non-Work production rates used in the ABM CVM model.
 
 ### Work Production Rates
 

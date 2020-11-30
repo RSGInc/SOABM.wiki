@@ -1,4 +1,4 @@
-This page describes multiple ways to interactively debug the SOABM Python code.
+This page describes multiple ways to interactively debug the ABM Python code.
 
 ## Visual Studio Community edition - v2019
   - Setup
@@ -6,7 +6,7 @@ This page describes multiple ways to interactively debug the SOABM Python code.
     - Open Visual Studio (initial setup might be required when opening the first time).
     - Go to File + New + Project + and select Python Application (click Next).  Save the project in a location for later use (Name and click Create).  
     - Go to View + Solution Explorer, then right click on Python Environments and select View all Python environments.
-    - Scroll to the bottom of the list of configured environments and click "Add Environment..." to create an environment for the SOABM dependencies setup.
+    - Scroll to the bottom of the list of configured environments and click "Add Environment..." to create an environment for the ABM dependencies setup.
     - Click on "Existing environment under the "Add environment" window.  Choose "Custom" under the Environment drop-down menu.  Under "Prefix path" browse to the "Python27" folder under the ABM "dependencies" folder on your machine.  All of the remaining fields should auto populate once you browse and choose the ABM's Python27 folder. Click Add (might need to refresh the DB load by clicking the refresh arrow).
     - The environment that was just added should show up in the Python Environments window as "Python27 Custom environment".  Switch the drop down menu set to "Overview" to "Configure" or click "Configure or remove environment".  The Change the Description to something more meaningful like "SOABM" and click Apply.
     - Go to View + Solution Explorer, then right click on Python Environments and select "Add environments" and select PythonSOABM choose "Existing environment" and set "Environment" to the custom environment that was just created and named above. Click Add.
@@ -14,7 +14,7 @@ This page describes multiple ways to interactively debug the SOABM Python code.
     - Right click on the Python Project in the Solutions Explorer and select Add and then Existing Item.  Browse to and select the Master_Runner.py script in order to add it to the project.
     - Go to Project + Properties:
       - Under General, set the working directory to the template folder (i.e. the same place as RunModel.bat) and ensure that Master_Runner.py is set as the startup script (it should appear **bold** in the Solution Explore window).
-      - Under Debug tab (still in the properties window), add a script arguments for the SOABM runmode to debug.  For example, type *taz_initial* in this setting in order to debug this step of the SOABM Python program.
+      - Under Debug tab (still in the properties window), add a script arguments for the ABM runmode to debug.  For example, type *taz_initial* in this setting in order to debug this step of the ABM Python program.
     - Make sure to click save to save the updated project properties.
   - Example
     - Set a breakpoint for when you debug the program.  Select a line in the source code and click on the grey area just left of the script to set a red breakpoint.  The print line in the startVisum() method is a good starting point.
@@ -29,11 +29,11 @@ This page describes multiple ways to interactively debug the SOABM Python code.
   - Setup
     - Install [Anaconda Python](https://www.anaconda.com/distribution/) to get the [Spyder IDE](https://www.spyder-ide.org/).
     - Open Spyder.
-    - If needed, make sure to create a Python 2.7 environment using [Anaconda Navigator](https://docs.anaconda.com/anaconda/navigator/getting-started/) since SOABM uses Python 2.  The Python interpreter being used is set via Tools + Preferences + Python interpreter.
+    - If needed, make sure to create a Python 3.7 environment using [Anaconda Navigator](https://docs.anaconda.com/anaconda/navigator/getting-started/) since ABM uses Python 3.  The Python interpreter being used is set via Tools + Preferences + Python interpreter.
     - Open the Master_Runner.py Python script for your scenario.
     - Go to Run + Configuration Per File menu option:
       - Set the working directory to the template folder (i.e. the same place as RunModel.bat).
-      - Add a command line option for the SOABM runmode to debug.  For example, type *taz_initial* in this setting in order to debug this step of the SOABM Python program.
+      - Add a command line option for the ABM runmode to debug.  For example, type *taz_initial* in this setting in order to debug this step of the ABM Python program.
   - Example
     - Set a breakpoint for when you debug the program.  Select a line in the source code to pause execution via Debug + Set/clear breakpoint (or F12).  The print line in the startVisum() method is a good starting point.
     - Click Debug + Debug to start the program.

@@ -1,14 +1,14 @@
-The SOABM is a collection of travel modeling components.  The core components of the system are:
+The ABM is a collection of travel modeling components.  The core components of the system are:
   - OR-RAMP – ODOT’s version of the CT-RAMP family of ABMs for modeling resident travel, implemented in Java.
   - VISUM and Python – Zone and network data management, as well as network skimming and assignment procedures.
   - Commercial vehicle model (CVM) – ODOT’s trip-based commercial vehicle model implemented in R.
-  - External model – ODOT’s external travel model based on select link analysis flows from SWIM at each SOABM external station location, implemented in R along with the CVM.
+  - External model – ODOT’s external travel model based on select link analysis flows from SWIM at each ABM external station location, implemented in R along with the CVM.
 
 The model system is run from a DOS batch program, RunModel.bat
 
 ### Hardware Requirements
 
-The SOABM can be run on a typical Windows 64-bit machine, with the following settings:
+The ABM can be run on a typical Windows 64-bit machine, with the following settings:
 * At least 24GB of RAM is required to run the base year version of the model
 * At least 4 processors – additional cores will reduce runtime
 * At least 10GB of free storage – a single model run currently takes around 7GB

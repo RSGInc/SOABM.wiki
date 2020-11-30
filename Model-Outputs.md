@@ -156,7 +156,7 @@ The CVM and SWIM external model both output OMX trip matrices for import into VI
 
 ## Skims
 
-SOABM produces multiple types of network LOS indicators, often called skim matrices.  The following skims are output.  
+The ABM produces multiple types of network LOS indicators, often called skim matrices.  The following skims are output.  
 
 ### TAP Skim Matrices - skims\tap_skim_[TOD]_set[SETID].omx
 
@@ -597,7 +597,7 @@ The transit assignment outputs correspond to the following network objects in Vi
 | [tod]_PassThroughStop_setID | Through-passengers with stop |
 | [tod]_PassThroughNoStop_setID | Through-passengers without stop |
 
-In addition to the highway, non-motorized and transit assignment results, the final assignment results version file also contains the MAZ-level density measures computed by the SOABM pre-processing step. The following density fields are included in the final assignment results file:
+In addition to the highway, non-motorized and transit assignment results, the final assignment results version file also contains the MAZ-level density measures computed by the ABM pre-processing step. The following density fields are included in the final assignment results file:
 
 | Output Variable | Description|
 |-------------------------------------|-----------------------------------------------|

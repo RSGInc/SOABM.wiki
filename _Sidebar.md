@@ -32,5 +32,5 @@
   * [Major University Model (Optional)](Major-University-Model-(Optional))
   * [Running Transit Everywhere Scenario](Transit-Everywhere-Scenario)
   * [[Building the ABM Java Program]]
-  * [[Debugging SOABM Python Code]]
+  * [[Debugging ABM Python Code]]
   * [[ABM Cleaning Protocol]]

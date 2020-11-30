@@ -1,8 +1,8 @@
 ### Introduction to Population Synthesis
 
-The population synthesizer software [PopulationSim](https://rsginc.github.io/populationsim/) is used to generate a synthetic population for SOABM. Users need to review the PopulationSim wiki before attempting to modify or use the tool. 
+The population synthesizer software [PopulationSim](https://rsginc.github.io/populationsim/) is used to generate a synthetic population for ABM. Users need to review the PopulationSim wiki before attempting to modify or use the tool. 
 
-PopulationSim for the 2010 SOABM has been set up to use the following constraints (controls) for generating synthetic population for the residential population:
+PopulationSim for the 2010 ABM has been set up to use the following constraints (controls) for generating synthetic population for the residential population:
 
  - Meta: 
    - Number of Persons by Age Group (0-5, 6-12, 13-15, 16-17, 18-24, 25-34, 35-44, 45-54, 55-64, 65-74, 75-84, 85+)
@@ -28,7 +28,7 @@ PopulationSim for the 2010 SOABM has been set up to use the following constraint
 | 6      | Production, Transportation, and Material Moving | 51, 53, 55                              |
 
  
-The final synthetic population should contain both residential and group quarters population. The residential and group quarter population are totally independent of each other and have separate controls. Therefore, the process of generating synthetic population is simplified by running PopulationSim separately for residential population and group quarter population. The final outputs from the two runs are combined in a post processing step to produce the final input synthetic population for SOABM. PopulationSim has been setup to use the following controls for generating the group quarter synthetic population for the 2010 SOABM:
+The final synthetic population should contain both residential and group quarters population. The residential and group quarter population are totally independent of each other and have separate controls. Therefore, the process of generating synthetic population is simplified by running PopulationSim separately for residential population and group quarter population. The final outputs from the two runs are combined in a post processing step to produce the final input synthetic population for SOABM. PopulationSim has been setup to use the following controls for generating the group quarter synthetic population for the 2010 ABM:
 
  - Meta: 
    - Number of Persons in Group Quarters 
@@ -70,7 +70,7 @@ To update the synthetic population for a subset of MAZs without changing the syn
 
 The following table describes the synthetic population household file format that is input to CT-RAMP in the current version of SOABM. The fields marked with an asterisk are not read by the CT-RAMP software, but may be used by other processes to summarize results.
 
-Note that the household file must be sorted by hhid before getting input into SOABM, which should be sequentially numbered from 1 to total number of households.
+Note that the household file must be sorted by hhid before getting input into ABM, which should be sequentially numbered from 1 to total number of households.
 
 |Field      | Description                                           |Values                                                                                                                                                                                                                                                                                                                                                            |
 |-----------|-------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|

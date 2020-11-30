@@ -1,15 +1,15 @@
 ## Introduction to Transit for the ABM
 
-There are several inter-related components that are used to represent transit accessibility and level-of-service in SOABM.
+There are several inter-related components that are used to represent transit accessibility and level-of-service in the ABM.
 
  - Line Routes: The transit routes that are coded on the auto network to represent the transit route alignment, stop locations, frequency, and fare.
  - Lines: Transit lines, with no required attributes. The line name is currently set to the Google transit operator and route number. The available Transport Systems for transit lines are Bus, Commuter Rail, Express Bus, and Light Rail.
  - Stop Points: Used to represent the boarding and alighting points for each transit route. No required attributes.
- - Stop Areas (TAPs): Transit Access Points (TAPs). Centroids that are used to represent the location of transit stops in the SOABM software (see description below)
+ - Stop Areas (TAPs): Transit Access Points (TAPs). Centroids that are used to represent the location of transit stops in the ABM software (see description below)
  - Non-motorized (walk) network: Used to find the walk path from each MAZ to each TAP
  - Auto network: Used for the calculation of travel times for non-fixed guideway transit routes, based on the congested auto speed.
  
-Before attempting to edit transit networks, it is important to understand how transit skimming and assignment works in the SOABM. Unlike many trip-based models, the SOABM uses Transit Access Points (TAPs) as 'dummy' zone centroids for transit skims. TAPs are centroids that represent one or more transit stops. For the SOABM model, all stops were used as TAPs since there were less than 500 total stops in the transit network. However, TAPs do not necessarily have to be coded uniquely for each stop; one TAP can be connected to multiple stops.
+Before attempting to edit transit networks, it is important to understand how transit skimming and assignment works in the ABM. Unlike many trip-based models, the ABM uses Transit Access Points (TAPs) as 'dummy' zone centroids for transit skims. TAPs are centroids that represent one or more transit stops. For the ABM model, all stops were used as TAPs since there were less than 500 total stops in the transit network. However, TAPs do not necessarily have to be coded uniquely for each stop; one TAP can be connected to multiple stops.
 
 The VISUM stop model (shown below) is used as follows: 1) stop points – transit stop locations, 2) stop areas – TAPs, and 3) stops – groups of stop areas for virtual transferring.  
 
@@ -27,7 +27,7 @@ Transit skims are built between TAPs instead of TAZs, and transit walk and drive
  - Set 2: 'Premium only': This TAP set only includes premium (express bus, Bus Rapid Transit, Light Rail Transit, Commuter Rail) modes.
  - Set 3: 'Local plus premium': This TAP set includes both local and premium modes. Any TAP pair without both local bus and premium (at least one transfer between the two modes) is zeroed out.
  
-The three TAP skim sets are skimmed in order to maximize the variation in transit paths found between each TAP pair. The SOABM software reads the three sets of TAP skims and the distances and times between each MAZ and each TAP it is accessible to. The accessibility, tour, and trip mode choice components of the software use this data to calculate the transit mode choice logsum, and if transit is chosen at the trip level, the boarding and alighting TAP pair is selected from one of the three skim sets. See the figure below for a graphical depiction of 'virtual path building' in the model.
+The three TAP skim sets are skimmed in order to maximize the variation in transit paths found between each TAP pair. The ABM software reads the three sets of TAP skims and the distances and times between each MAZ and each TAP it is accessible to. The accessibility, tour, and trip mode choice components of the software use this data to calculate the transit mode choice logsum, and if transit is chosen at the trip level, the boarding and alighting TAP pair is selected from one of the three skim sets. See the figure below for a graphical depiction of 'virtual path building' in the model.
 
 ### Transit Virtual Path Building
 ![](wiki_images/figure2.jpg)
@@ -124,7 +124,7 @@ Transit line run and dwell times are set automatically using congested link trav
 
 ## Stop Area (TAP) Coding
 
-TAPs must be coded with the attributes listed in [TAP (STOPAREA) Attributes](Networks-and-Zone-Data#tap-stoparea-attributes). The Stop area ID is used as the TAP ID in SOABM. There can be multiple stop points per stop area in VISUM.  Note that the SOABM has multiple cases where stop points for different lines are at the same point, and these duplicate stop points are captured in a single stop area (TAP).
+TAPs must be coded with the attributes listed in [TAP (STOPAREA) Attributes](Networks-and-Zone-Data#tap-stoparea-attributes). The Stop area ID is used as the TAP ID in SOABM. There can be multiple stop points per stop area in VISUM.  Note that the ABM has multiple cases where stop points for different lines are at the same point, and these duplicate stop points are captured in a single stop area (TAP).
 
 TAPs must be coded by the user in addition to the transit route, according to the following guidelines:
 

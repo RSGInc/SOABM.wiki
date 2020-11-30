@@ -1,6 +1,6 @@
 ## Overview
 
-Currently, an SOABM with 5 iterations takes about 9-10GBs of disk space, of which, about 95% of the disk space is in the output folder.  During the use and analysis of the given run, it is wise to save all of the files (to fully understand any questions about the run or to be able to pull and assemble data from multiple aspects of the ABM run).  However, after the run is complete ODOT requires that cleaning (space reduction) be applied prior to storing the ABM results to a backed-up server location.
+Currently, an ABM run with 5 iterations takes about 9-10 GBs of disk space, of which, about 95% of the disk space is in the output folder.  During the use and analysis of the given run, it is wise to save all of the files (to fully understand any questions about the run or to be able to pull and assemble data from multiple aspects of the ABM run).  However, after the run is complete ODOT requires that cleaning (space reduction) be applied prior to storing the ABM results to a backed-up server location.
 
 ## Cleaning Steps
 
@@ -29,7 +29,7 @@ These are saved so that time of day specific flow bundles can be produced.  If t
 
 ## Final Assessment
 
-After these two steps are complete the SOABM scenario total disk space should now be between 1 and 2 GBs - appropriately sized for server storage (might be larger if the specifics of the scenario require extra files be kept).  The analyst can do another review to remove any additional unneeded files, but the project team authorizing this instruction set has already done a review and files remaining after these two steps are fairly unique and important to understanding the run, and they likely all should be kept.  But there's always special circumstances and user judgment that might suggest that additional files should be removed.
+After these two steps are complete the ABM scenario total disk space should now be between 1 and 2 GBs - appropriately sized for server storage (might be larger if the specifics of the scenario require extra files be kept).  The analyst can do another review to remove any additional unneeded files, but the project team authorizing this instruction set has already done a review and files remaining after these two steps are fairly unique and important to understanding the run, and they likely all should be kept.  But there's always special circumstances and user judgment that might suggest that additional files should be removed.
 
 # PopulationSim
 

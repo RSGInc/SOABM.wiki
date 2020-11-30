@@ -8,7 +8,7 @@ These values and additional value of time related controls are found in the [pro
 
 A key aspect of implementation of value of time in the ABM is that the ABM assigns a unique value of time to each household based on a lognormal distribution.  The above values are the mean values of time by income category.  The following describes how value of time is assigned for each household, noting that a minimum value ($1/hr) and a maximum value of time ($50/hr) are also inputs that have been set.
 
-The version of the SANDAG model from which the SOABM was transferred uses a distributed value of time. The value of time is drawn from a set of lognormal distributions by income with mean values of time for each income group according to the values above in the properties file. There are four income groups with breakpoints as defined  (the last income group breakpoint isn’t defined explicitly). The formula for a lognormal distribution is as follows:
+The version of the SANDAG model from which the ABM was transferred uses a distributed value of time. The value of time is drawn from a set of lognormal distributions by income with mean values of time for each income group according to the values above in the properties file. There are four income groups with breakpoints as defined  (the last income group breakpoint isn’t defined explicitly). The formula for a lognormal distribution is as follows:
 
 fx(x;μ,σ)=1/(xσ√2π) e^(-〖ln⁡(x-μ)〗^2/〖2σ〗^2 ),  x>0
 

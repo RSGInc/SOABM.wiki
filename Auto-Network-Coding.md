@@ -4,9 +4,9 @@ Editing networks requires an understanding of the model inputs as described on t
 
 Typically network editing involves adding, deleting, or modifying nodes and links. Whenever you add, delete, or modify a link, you need to make sure that all of the required values in the [Link Attributes](Networks-and-Zone-Data#link-attributes) table are populated.
 
-Unlike a traditional trip-based model, which has one zone system, the SOABM has three zone systems. Since VISUM’s network data model only supports one zone system for skimming and assignment, the VISUM Zones need to be changed on-the-fly from TAZs to MAZs or TAPs. This means that each version file created during the model run may have a different set of zones and connectors depending on the purpose. Thus, it is important to always start with the input master version file when making editing since it contains all three zone systems. **The VISUM Zones are TAZs, the VISUM MainZones are MAZs, and the VISUM StopAreas are TAPs**.
+Unlike a traditional trip-based model, which has one zone system, the ABM has three zone systems. Since VISUM’s network data model only supports one zone system for skimming and assignment, the VISUM Zones need to be changed on-the-fly from TAZs to MAZs or TAPs. This means that each version file created during the model run may have a different set of zones and connectors depending on the purpose. Thus, it is important to always start with the input master version file when making editing since it contains all three zone systems. **The VISUM Zones are TAZs, the VISUM MainZones are MAZs, and the VISUM StopAreas are TAPs**.
 
-The SOABM model network is based off a NAVTEQ network that includes local and in some locations even private roads. Therefore, given the overall scale of the model network, all manual network coding is only performed for roadways and intersections containing at least a collector classification street or greater (arterial, ramp, interstate).
+The ABM model network is based off a NAVTEQ network that includes local and in some locations even private roads. Therefore, given the overall scale of the model network, all manual network coding is only performed for roadways and intersections containing at least a collector classification street or greater (arterial, ramp, interstate).
 
 ## Introduction to Coding VDF Specific Detail
 
@@ -71,7 +71,7 @@ Intersection control type can be identified from base-year Google Earth aerial i
  - Uncontrolled
  - Unknown (default)
 
-The figure below shows examples of each type of control used in the SOABM network.
+The figure below shows examples of each type of control used in the ABM network.
 
 ![](wiki_images/intersectionControlTypes.jpg)
 
@@ -90,7 +90,7 @@ Signalized intersections require additional network detail, including auxiliary 
 
 ### Intersection Configuration
 
-In additional to turn lanes and storage lengths, the SOABM model requires all signalized intersections to have the correct allowed movements. The allowed movements for a specific lane can be visualized for editing with the following steps:
+In additional to turn lanes and storage lengths, the ABM model requires all signalized intersections to have the correct allowed movements. The allowed movements for a specific lane can be visualized for editing with the following steps:
 
 1.	Open junction editor for the target intersection (node)
 2.	Click on the “Geometry” tab of the junction editor viewer (this typically opens in a separate view from the junction editor itself)
@@ -105,7 +105,7 @@ All movements are allowed by default when they do not conflict with another allo
 
 ### Main Nodes
 
-In several locations throughout the SOABM network, links are separated by direction at intersections. This situation typically occurs on major arterials with raised medians. In these locations, the Visum “Main Node” network elements are used to consolidate the signalized intersections to the appropriate movements required for the VDF functions. The figure below shows an example of how to apply a main node to an intersection with links separated by direction of traffic flow.
+In several locations throughout the ABM network, links are separated by direction at intersections. This situation typically occurs on major arterials with raised medians. In these locations, the Visum “Main Node” network elements are used to consolidate the signalized intersections to the appropriate movements required for the VDF functions. The figure below shows an example of how to apply a main node to an intersection with links separated by direction of traffic flow.
 
 ![](wiki_images/mainNodeEx.jpg)
 
