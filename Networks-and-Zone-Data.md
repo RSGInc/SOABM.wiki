@@ -174,7 +174,7 @@ The version file uses the following VISUM network objects:
 
 | Field     | Description                                 |
 |-----------|---------------------------------------------|
-| No        | TAP number. From 1 to N (number of TAPs)    |
+| No        | TAP number. From 1 to N (number of TAPs).  This is not required to be fully sequential, but the code does run into issues if TAP numbers are too high, so the TAP numbers should be kept as close to sequential as possible, to ensure the model runs smooth and as fast as possible.    |
 | CanPnr    | 1 for park and ride available; 0 if not     |
 | FAREZONE | Linked is inputs\fares.csv.  Any district identified in the from or to fare districts in "fares.csv" needs to be properly designated in the FAREZONE TAP attribute |
 
