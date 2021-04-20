@@ -124,7 +124,7 @@ Transit line run and dwell times are set automatically using congested link trav
 
 ## Stop Area (TAP) Coding
 
-TAPs must be coded with the attributes listed in [TAP (STOPAREA) Attributes](Networks-and-Zone-Data#tap-stoparea-attributes). The Stop area ID is used as the TAP ID in SOABM. There can be multiple stop points per stop area in VISUM.  Note that the ABM has multiple cases where stop points for different lines are at the same point, and these duplicate stop points are captured in a single stop area (TAP).
+TAPs must be coded with the attributes listed in [TAP (STOPAREA) Attributes](Networks-and-Zone-Data#tap-stoparea-attributes). The Stop area ID is used as the TAP ID in SOABM. **Note, due to limitations in the java code, TAP numbering needs to be limited to as small a number as possible, ideally the TAPs are fully sequential numbers (although this is not required).  Using larger numbers for TAPs can increase model run times and potentially crash the model if the numbering is too high.  Keep TAP numbers as low as is possible and practical.** There can be multiple stop points per stop area in VISUM.  Note that the ABM has multiple cases where stop points for different lines are at the same point, and these duplicate stop points are captured in a single stop area (TAP).
 
 TAPs must be coded by the user in addition to the transit route, according to the following guidelines:
 
