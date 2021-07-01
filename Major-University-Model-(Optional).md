@@ -25,3 +25,101 @@ The model will choose a parking lot MAZ for each worker and student who travel t
 ## Additional Instruction Needed
 
 A note that the university model is not fully implemented or tested in SOABM.  There are a handful of other [properties](https://github.com/RSGInc/SOABM/blob/master/template/config/orramp.properties) and settings that will need to be reviewed and documented here prior to use.  This page is a place holder for the full set of University Model instructions that will ultimately need to be developed prior to use of this feature.
+
+### Data Inputs
+
+| File Name               | Description                 |
+|-------------------------|-----------------------------|
+| ss11pLCOGWithZeros.csv  | 2011 ACS PUMS Person File, with zeros for missing integer fields and N.A. for missing text fields. This file is not year-specific or scenario-specific. |
+| ss11hLCOGWithZeros.csv  | 2011 ACS PUMS Household File, with zeros for missing integer fields and N.A. for missing text fields. This file is not year-specific or scenario-specific. |
+| persons_clean.csv       | Synthetic population person file; year-specific or land-use scenario specific. |
+| households_clean.csv    | Synthetic population household file; year-specific or land-use scenario specific. |
+| tazData.csv             | Input TAZ data file; year-specific or land-use scenario specific.  Fields and description are given in Table 27. |
+| Skim files              | An EMME databank containing matrices as shown in Table 29. |
+
+
+### TAZ Data File Fields
+
+| File Name               | Description                 |
+|-------------------------|-----------------------------|
+|TAZ	                  | LCOG TAZ ID for the zone	|
+|TD	                      | Not Used	|
+|SF	                      | Number of Single Family households in the zone	|
+|Duplex	                  | Number of Duplexes in the zone	|
+|MF	                      | Number of Multi-Family households in the zone	|
+|MH	                      | Number of Mobile Homes in the zone	|
+|TotalHH	              | Total number of households in the zone	|
+|Food_Emp	              | Number of employees in the food manufacturing industry	|
+|OthDur_Emp	              | Number of employees working in non-food durable goods manufacturing	|
+|OthNonDur_Emp	          | Number of employees working in non-durable goods manufacturing	|
+|Constr_Emp	              | Number of employees in the construction industry	|
+|TCU_Emp	              | Number of employees working in transportation, communications, and utilities	|
+|Wholesale_Emp	          | Number of employees working in wholesale	|
+|FIRE_Emp	              | Number of employees working in finance, insurance, or real estate	|
+|GenRetail_Emp	          | Number of employees working at retail establishments that are local attractors	|
+|GenServ_Emp	          | Number of employees working at service establishments that are local attractors	|
+|MajRet_Emp	              | Number of employees working at retail establishments that are regional attractors	|
+|MajSvc_Emp	              | Number of employees working at service establishments that are regional attractors	|
+|TempGrp_Emp	          | Number of employees working in temporary housing (i.e. hotels, motels, etc.)	|
+|Lumber_Emp	              | Number of employees working in the lumber industry	|
+|Mining_Emp	              | Number of employees working in the mining industry	|
+|Federal_Emp	          | Number of federal government employees	|
+|StateLocGov_Emp          | Number of state and local government employees	|
+|StateLocEduc_Emp         | Number of state and local education employees	|
+|Agric_Emp	              | Number of employees working in agriculture	|
+|Other_Emp	              | All other employees	|
+|TotalEmp	              | Total employment	|
+|GQ	                      | Number of group quarters housing units	|
+|GQType	                  | Type of group quarters housing	|
+|universitySqFt	          | Number of square feet of University of Oregon classroom space	|
+|universitySqFtClass	  | Number of group quarters housing units	|
+|universitySqFtOffice	  | Type of group quarters housing	|
+|universitySqFtRec	      | Number of square feet of University of Oregon classroom space	|
+
+
+
+### Level of Service Skims
+
+| Skim Name   | Description                 |
+|-------------|-----------------------------|
+|mf9	      | IVT time for Bus-Walk mode	|
+|mf10	      | Walk time for Bus-Walk mode |
+|mf11	      | Transit wait time for Bus-Walk mode	|
+|mf12	      | First wait time for Bus-Walk mode	|
+|mf14	      | Number of boardings for Bus-Walk mode	|
+|mf19	      | Drive alone travel time	|
+|mf20	      | Carpool travel time	|
+|mf21	      | Auto distance	|
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
