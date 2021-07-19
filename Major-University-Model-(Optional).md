@@ -34,13 +34,101 @@ A note that the university model is not fully implemented or tested in SOABM.  T
 | ss11hLCOGWithZeros.csv  | 2011 ACS PUMS Household File, with zeros for missing integer fields and N.A. for missing text fields. This file is not year-specific or scenario-specific. |
 | persons_clean.csv       | Synthetic population person file; year-specific or land-use scenario specific. |
 | households_clean.csv    | Synthetic population household file; year-specific or land-use scenario specific. |
-| tazData.csv             | Input TAZ data file; year-specific or land-use scenario specific.  Fields and description are given in Table 27. |
-| Skim files              | An EMME databank containing matrices as shown in Table 29. |
+| tazData.csv             | Input TAZ data file; year-specific or land-use scenario specific.  Fields and description are described [here](### TAZ Data File Fields) |
+| Skim files              | An EMME databank containing [matrices](### Level of Service Skims) |
+
+
+### PUMS Household File Fields
+
+| Field Name  | Description                 | Values                      |
+|-------------|-----------------------------|-----------------------------|
+|SERIALNO	  |Original serial number in the PUMS sample |                             |
+|TYPE	      |Type of unit | 1=Housing unit, 2=Institutional group quarters, 3=Noninstitutional group quarters  |
+|VEH	      |Number of autos  |                             |
+
+
+### PUMS Person File Fields
+
+| Field Name  | Description                 | Values                      |
+|-------------|-----------------------------|-----------------------------|
+|SERIALNO	  |Original serial number in the PUMS sample |                             |
+|RELP	      |Relationship to the reference person | 0=Reference person, 1=Husband/wife, 2=Son/daughter, 3=Brother/sister, 4=Father/mother, 5=Grandchild, 6=In-law, 7=Other relative, 8=Roomer,boarder, 9=Housemate,roommate, 10=Unmarried partner, 11=Foster child, 12=Other nonrelative, 13=Institutionalized group quarters population, 14=Noninstitutionalized group quarters population|
+|PINCP	      |Total person's income (signed)|                             |
+|PWGTP	      |Person's weight              |                             |
+|AGEP	      |Person age                   |Number of years              |
+|ESR	      |Employment status recode (1,2,4,5 identify worker) |0=less than 16 years old/did not work, 1=Civilian employed, at work, 2 =Civilian employed, with a job but not at work, 3=Unemployed, 4=Armed forces, at work, 5=Armed forces, with a job but not at work, 6=Not in labor force |
+|SEX	      |Gender                       |1=male, 2=female             |
+|SCHG	      |School grade attending       |0=under 3 years or not enrolled, 1=Nursery school or preschool, 2=Kindergarten, 3=Grade 1 to grade 4, 4=Grade 5 to grade 8, 5=Grade 9 to grade 12, 6=College undergraduate, 7=Graduate or professional school                             |
+|WKHP	      |Hours worked per week        |Number of hours             |
+
+
+### Synthetic Population - Household File Fields
+
+| Field Name  | Description                 | Values                      |
+|-------------|-----------------------------|-----------------------------|
+|tempId       |Temporary household ID of the unexpanded household sample |                             |
+|REGION       |Region ID                    | 1                           |
+|PUMA         |PUMA ID                      | 600                         |
+|taz          |TAZ number                   | 100-1293                    |
+|maz          |MAZ number                   | 1-930                       |
+|WGTP         |Initial PUMS weight of the household in the PUMS sample  | > 0                            |
+|finalPumsId  |Temporary Populatoin Synthesizer household ID |                             |
+|finalweight  |Final Population Synthesizer weight |                             |
+|serialno     |Original serial number in the PUMS sample |                             |
+|np        	  |Household size               |1-number of persons          |
+|nwrkrs_esr   |Number of workers            |number of workers (ESR in [1,2,4,5])   |
+|hincp        |Unadjusted household income  |In year of PUMS record       |
+|hhincAdj     |Household income             |In $2010 dollars             |
+|adjinc       |PUMS Income adjustment factor |                             |
+|veh          |Number of autos in PUMS sample |                             |
+|hht          |Household/family type        |1=Married-couple family household, 2=Other family hh, Male householder, no wife,3=Other family hh,Female householder, no husband, 4=Nonfamily hh, Male householder, living alone, 5=Nonfamily hh, Male householder, not living alone,6=Nonfamily hh, Female householder, living alone, 7=Nonfamily hh, Female householder, not living alone |
+|bld          |units in structure           |1=Mobile home or trailer, 2=One-family house detached, 3=One-family house attached, 4=2 Apartments, 5=3-4 Apartments, 6=5-9 Apartments, 7=10-19 Apartments, 8=20-49 Apartments, 9=50 or more apartments, 10=Boat, RV, van, etc. |
+|type         |Type of unit                 |1=Housing unit, 2=Institutional group quarters, 3=Noninstitutional group quarters  |
+|npf          |Number of persons in family (unweighted) |-9=N/A (GQ/vacant/non-family household), 2-20 |
+|agehoh       |Age of household head        | >17                         |
+|n        	  |Expansion ID of household    |1 - final weight of unexpanded household record |
+|HHID         |Final sequential household ID |                             |
+|tract        |Tract ID                     |                             |
+
+
+### Synthetic Population - Person File FIelds
+
+| Field Name  | Description                 | Values                      |
+|-------------|-----------------------------|-----------------------------|
+|tempId       |Temporary household ID of the unexpanded household sample |                             |
+|REGION       |Region ID                    | 1                           |
+|PUMA         |PUMA ID                      | 600                         |
+|taz          |TAZ number                   | 100-1293                    |
+|maz          |MAZ number                   | 1-930                       |
+|WGTP         |Initial PUMS weight of the household in the PUMS sample |                             |
+|finalPumsId  |Temporary Populatoin Synthesizer household ID |                             |
+|finalweight  |Final Population Synthesizer weight |                             |
+|sporder      |Person number within a household |                             |
+|agep         |Person age                   |Number of years              |
+|relp         |Relationship to the reference person | 0=Reference person, 1=Husband/wife, 2=Son/daughter, 3=Brother/sister, 4=Father/mother, 5=Grandchild, 6=In-law, 7=Other relative, 8=Roomer,boarder, 9=Housemate,roommate, 10=Unmarried partner, 11=Foster child, 12=Other nonrelative |
+|employed     |Recoded from ESR             |0=unemployed, 1=employed     |
+|occp         |Person occupation class      |1=Management of business, science, and the arts; 2=White collar jobs; 3=Blue collar; 4=Sales and Office; 5=Natural resource extraction, construction, and maintenance; 6=Production, transportation, material moving; 7=Military occupation; 8=Protective service occupations |
+|sex          |Gender                       |1=male, 2=female             |
+|esr          |Employment status recode (1,2,4,5 identify worker) | -9=less than 16 years old/did not work, 1=Civilian employed, at work, 2 =Civilian employed, with a job but not at work, 3=Unemployed, 4=Armed forces, at work, 5=Armed forces, with a job but not at work, 6=Not in labor force                            |
+|wkw          |Weeks worked in past 12 months (less than 27 is part-time)|-9= less than 16 years old/did not work, 1=50 to 52, 2=48 to 49, 3 =40 to 47, 4=27 to 39, 5=14 to 26, 6=less than 14 |
+|wkhp         |Hours worked per week (less than 35 is part-time) |Number of hours   |
+|mil          |Military indicator           |-9 = less than 17 years old, 1 = Yes, now on active duty, 2 = Yes, on active duty during the last 12 months, but not now, 3 = Yes, on active duty in the past, but not during the last 12 months, 4 = No, training for Reserves/National Guard only, 5 = No, never served in the military                             |
+|schg         |School grade attending       |-9=under 3 years or not enrolled, 1=Nursery school or preschool, 2=Kindergarten, 3=Grade 1 to grade 4, 4=Grade 5 to grade 8, 5=Grade 9 to grade 12, 6=College undergraduate, 7=Graduate or professional school     |
+|schl         |Educational attainment       | -9=Under 3 years,1=No schooling completed, 2=Nursery school to 4th grade, 3=5th grade or 6th grade, 4=7th grade or 8th grade, 5=9th grade, 6=10th grade, 7=11th grade, 8=12th grade, no diploma, 9=High school graduate, 10=Some college, but less than 1 year,11=One or more years of college, no degree, 12=Associate degree, 13=Bachelor’s degree,14=Master’s degree, 15=Professional degree, 16=Doctorate degree |
+|UofOTag      |University of Oregon tag     |0: Not a student, >0: Major university student  |
+|indp02       |Industry 2002 recode         |                             |
+|indp07       |Industry 2002 recode         |                             |
+|occp02       |Occupation 2002 recode       |                             |
+|occp10       |Occupation 2010 recode       |                             |
+|n        	  |Expansion ID of household    |1 - final weight of unexpanded household record |
+|PERID        |Final sequential person ID   |                             |
+|HHID         |Final sequential household ID|                             |
+|tract        |Tract ID                     |                             |
 
 
 ### TAZ Data File Fields
 
-| File Name               | Description                 |
+| Field Name              | Description                 |
 |-------------------------|-----------------------------|
 |TAZ	                  | LCOG TAZ ID for the zone	|
 |TD	                      | Not Used	|
