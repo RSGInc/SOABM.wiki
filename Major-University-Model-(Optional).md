@@ -135,41 +135,41 @@ The following table describes the format of the synthetic persons file. The fiel
 ### TAZ Data File Fields
 The following table presents the TAZ level attributes used by the CALM university model.
 
-| Field Name              | Description                 |
-|-------------------------|-----------------------------|
-|TAZ	                  | CALM TAZ ID for the zone. There are 930 internal zone whose IDs go from 100 to 1293. There are 23 external zones and their IDs go from 1 to 23	|
-|TD	                  | Not Used	|
-|SF	                  | Number of Single Family households in the zone	|
-|Duplex	                  | Number of Duplexes in the zone	|
-|MF	                      | Number of Multi-Family households in the zone	|
-|MH	                      | Number of Mobile Homes in the zone	|
-|TotalHH	              | Total number of households in the zone	|
-|Food_Emp	              | Number of employees in the food manufacturing industry	|
-|OthDur_Emp	              | Number of employees working in non-food durable goods manufacturing	|
-|OthNonDur_Emp	          | Number of employees working in non-durable goods manufacturing	|
-|Constr_Emp	              | Number of employees in the construction industry	|
-|TCU_Emp	              | Number of employees working in transportation, communications, and utilities	|
-|Wholesale_Emp	          | Number of employees working in wholesale	|
-|FIRE_Emp	              | Number of employees working in finance, insurance, or real estate	|
-|GenRetail_Emp	          | Number of employees working at retail establishments that are local attractors	|
-|GenServ_Emp	          | Number of employees working at service establishments that are local attractors	|
-|MajRet_Emp	              | Number of employees working at retail establishments that are regional attractors	|
-|MajSvc_Emp	              | Number of employees working at service establishments that are regional attractors	|
-|TempGrp_Emp	          | Number of employees working in temporary housing (i.e. hotels, motels, etc.)	|
-|Lumber_Emp	              | Number of employees working in the lumber industry	|
-|Mining_Emp	              | Number of employees working in the mining industry	|
-|Federal_Emp	          | Number of federal government employees	|
-|StateLocGov_Emp          | Number of state and local government employees	|
-|StateLocEduc_Emp         | Number of state and local education employees	|
-|Agric_Emp	              | Number of employees working in agriculture	|
-|Other_Emp	              | All other employees	|
-|TotalEmp	              | Total employment	|
-|GQ	                      | Number of group quarters housing units	|
-|GQType	                  | Type of group quarters housing	|
-|universitySqFt	          | Number of square feet of University of Oregon classroom space	|
-|universitySqFtClass	  | Number of group quarters housing units	|
-|universitySqFtOffice	  | Type of group quarters housing	|
-|universitySqFtRec	      | Number of square feet of University of Oregon classroom space	|
+| Field Name              | Description                 | NAICS Codes (2010 Census)   |
+|-------------------------|-----------------------------|-----------------------------|
+|TAZ	                  | CALM TAZ ID for the zone. There are 930 internal zone whose IDs go from 100 to 1293. There are 23 external zones and their IDs go from 1 to 23	|  |
+|TD	                  | Not Used	|  |
+|SF	                  | Number of Single Family households in the zone	|  |
+|Duplex	                  | Number of Duplexes in the zone	|  |
+|MF	                      | Number of Multi-Family households in the zone	|  |
+|MH	                      | Number of Mobile Homes in the zone	|  |
+|TotalHH	              | Total number of households in the zone	|  |
+|Food_Emp	              | Number of employees in the food manufacturing industry  | (31)	|
+|OthDur_Emp	              | Number of employees working in non-food durable goods manufacturing  | (32-33)	|
+|OthNonDur_Emp	          | Number of employees working in non-durable goods manufacturing  | (32-33)	|
+|Constr_Emp	              | Number of employees in the construction industry  | (23)	|
+|TCU_Emp	              | Number of employees working in transportation, communications, and utilities  | (22, 48-49)	|
+|Wholesale_Emp	          | Number of employees working in wholesale  | (42)	|
+|FIRE_Emp	              | Number of employees working in finance, insurance, or real estate  | (52-53,55)	|
+|GenRetail_Emp	          | Number of employees working at retail establishments that are local attractors  | (44-45)	|
+|GenServ_Emp	          | Number of employees working at service establishments that are local attractors  | (515-519, 532-54, 56-81)	|
+|MajRet_Emp	              | Number of employees working at retail establishments that are regional attractors  | (44-45)	|
+|MajSvc_Emp	              | Number of employees working at service establishments that are regional attractors  | (515-519, 532-54, 56-81)	|
+|TempGrp_Emp	          | Number of employees working in temporary housing (i.e. hotels, motels, etc.)  | (721)	|
+|Lumber_Emp	              | Number of employees working in the lumber industry  | (3219, 4233)	|
+|Mining_Emp	              | Number of employees working in the mining industry  | (21)	|
+|Federal_Emp	          | Number of federal government employees  |(92)	|
+|StateLocGov_Emp          | Number of state and local government employees  | (92)	|
+|StateLocEduc_Emp         | Number of state and local education employees  | (92)	|
+|Agric_Emp	              | Number of employees working in agriculture  | (11)	|
+|Other_Emp	              | All other employees	|  |
+|TotalEmp	              | Total employment	|  |
+|GQ	                      | Number of group quarters housing units	|  |
+|GQType	                  | Type of group quarters housing	|  |
+|universitySqFt	          | Number of square feet of University of Oregon classroom space	|  |
+|universitySqFtClass	  | Number of group quarters housing units	|  |
+|universitySqFtOffice	  | Type of group quarters housing	|  |
+|universitySqFtRec	      | Number of square feet of University of Oregon classroom space	|  |
 
 
 
