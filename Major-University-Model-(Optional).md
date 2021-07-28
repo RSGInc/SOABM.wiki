@@ -144,24 +144,24 @@ The following table presents the TAZ level attributes used by the CALM universit
 |MF	                      | Number of Multi-Family households in the zone	|  |
 |MH	                      | Number of Mobile Homes in the zone	|  |
 |TotalHH	              | Total number of households in the zone	|  |
-|Food_Emp	              | Number of employees in the food manufacturing industry  | (31)	|
-|OthDur_Emp	              | Number of employees working in non-food durable goods manufacturing  | (32-33)	|
-|OthNonDur_Emp	          | Number of employees working in non-durable goods manufacturing  | (32-33)	|
-|Constr_Emp	              | Number of employees in the construction industry  | (23)	|
-|TCU_Emp	              | Number of employees working in transportation, communications, and utilities  | (22, 48-49)	|
-|Wholesale_Emp	          | Number of employees working in wholesale  | (42)	|
-|FIRE_Emp	              | Number of employees working in finance, insurance, or real estate  | (52-53,55)	|
-|GenRetail_Emp	          | Number of employees working at retail establishments that are local attractors  | (44-45)	|
-|GenServ_Emp	          | Number of employees working at service establishments that are local attractors  | (515-519, 532-54, 56-81)	|
-|MajRet_Emp	              | Number of employees working at retail establishments that are regional attractors  | (44-45)	|
-|MajSvc_Emp	              | Number of employees working at service establishments that are regional attractors  | (515-519, 532-54, 56-81)	|
-|TempGrp_Emp	          | Number of employees working in temporary housing (i.e. hotels, motels, etc.)  | (721)	|
-|Lumber_Emp	              | Number of employees working in the lumber industry  | (3219, 4233)	|
-|Mining_Emp	              | Number of employees working in the mining industry  | (21)	|
-|Federal_Emp	          | Number of federal government employees  |(92)	|
-|StateLocGov_Emp          | Number of state and local government employees  | (92)	|
-|StateLocEduc_Emp         | Number of state and local education employees  | (92)	|
-|Agric_Emp	              | Number of employees working in agriculture  | (11)	|
+|Food_Emp	              | Number of employees in the food manufacturing industry  | 31	|
+|OthDur_Emp	              | Number of employees working in non-food durable goods manufacturing  | 32-33	|
+|OthNonDur_Emp	          | Number of employees working in non-durable goods manufacturing  | 32-33	|
+|Constr_Emp	              | Number of employees in the construction industry  | 23	|
+|TCU_Emp	              | Number of employees working in transportation, communications, and utilities  | 22, 48-49	|
+|Wholesale_Emp	          | Number of employees working in wholesale  | 42	|
+|FIRE_Emp	              | Number of employees working in finance, insurance, or real estate  | 52-53,55	|
+|GenRetail_Emp	          | Number of employees working at retail establishments that are local attractors  | 44-45	|
+|GenServ_Emp	          | Number of employees working at service establishments that are local attractors  | 515-519, 532-54, 56-81	|
+|MajRet_Emp	              | Number of employees working at retail establishments that are regional attractors  | 44-45	|
+|MajSvc_Emp	              | Number of employees working at service establishments that are regional attractors  | 515-519, 532-54, 56-81	|
+|TempGrp_Emp	          | Number of employees working in temporary housing (i.e. hotels, motels, etc.)  | 721	|
+|Lumber_Emp	              | Number of employees working in the lumber industry  | 3219, 4233	|
+|Mining_Emp	              | Number of employees working in the mining industry  | 21	|
+|Federal_Emp	          | Number of federal government employees  |92	|
+|StateLocGov_Emp          | Number of state and local government employees  | 92	|
+|StateLocEduc_Emp         | Number of state and local education employees  | 92	|
+|Agric_Emp	              | Number of employees working in agriculture  | 11	|
 |Other_Emp	              | All other employees	|  |
 |TotalEmp	              | Total employment	|  |
 |GQ	                      | Number of group quarters housing units	|  |
