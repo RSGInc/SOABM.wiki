@@ -174,11 +174,11 @@ The following table presents the TAZ level attributes used by the CALM universit
 
 
 ### Level of Service Skims
-The following table summarizes the skims used by the CALM university model. The skims should be in ZMX format. These skims can be produced using any transportation software (e.g., Emme, VISUM, etc.), but the skims names should be kept the same.
+The following table summarizes the level of service (LOS) skims used by the CALM university model. The skims should be in ZMX format. In the current CALM university model, these skims are produced using the VISUM transportation software. The skims names and descriptions are summarized in the table below. Note that skim names should be kept the same. The LOS skims depend on various network attributes and settings. The auto skims depend on roadway attributes such as speed limits, number of lanes, capacities, and volume-delay functions. The transit skims depends on transit routes, headways, dwell times, and transit runtimes. 
 
-| Skim Name   | Description                 |
+| Skim Name   | Description                 | 
 |-------------|-----------------------------|
-|mf9	      | IVT time for Bus-Walk mode	|
+|mf9	      | IVT time for Bus-Walk mode  | 
 |mf10	      | Walk time for Bus-Walk mode |
 |mf11	      | Transit wait time for Bus-Walk mode	|
 |mf12	      | First wait time for Bus-Walk mode	|
