@@ -31,8 +31,8 @@ The data inputs required to run the university model are summarized in the table
 
 | File Name               | Description                 |
 |-------------------------|-----------------------------|
-| ss11pRVMPOwithzeros.csv  | 2011 ACS PUMS Person File, with zeros for missing integer fields and N.A. for missing text fields. This file is not year-specific or scenario-specific. The fields are described [here](#pums-household-file-fields). |
-| ss11hRVMPOwithzeros.csv  | 2011 ACS PUMS Household File, with zeros for missing integer fields and N.A. for missing text fields. This file is not year-specific or scenario-specific. The fields are described [here](#pums-household-file-fields).|
+| ss11pRVMPOwithzeros.csv  | 2011 ACS PUMS Person File, with zeros for missing integer fields and N.A. for missing text fields. This file is not year-specific or scenario-specific. The fields are described [here](#pums-household-file-fields). The filename is specified in the University Model settings file (*tpau_tbm.properties*) using the `GroupQuartersPopulation.PUMS.HouseholdFile` token|
+| ss11hRVMPOwithzeros.csv  | 2011 ACS PUMS Household File, with zeros for missing integer fields and N.A. for missing text fields. This file is not year-specific or scenario-specific. The fields are described [here](#pums-household-file-fields). The filename is specified in the University Model settings file (*tpau_tbm.properties*) using the `GroupQuartersPopulation.PUMS.HouseholdFile` token|
 | persons_clean.csv       | Synthetic population person file; year-specific or land-use scenario specific. Fields and descriptions are summarized [here](#synthetic-person-file-fields)|
 | households_clean.csv    | Synthetic population household file; year-specific or land-use scenario specific. Fields and descriptions are summarized [here](#synthetic-household-file-fields)|
 | tazData.csv             | Input TAZ data file; year-specific or land-use scenario specific.  Fields and descriptions are summarized [here](#taz-data-file-fields) |
