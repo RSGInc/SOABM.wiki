@@ -16,6 +16,11 @@ where:
   - P is a factor representing progression for coordinated signals, or lack of progression for uncoordinated signals
   - αl, βl, αi, βi are parameters calibrated to result in monotonically increasing congestion with respect to increases in volume for link (l) and intersection (i) components
 
+|     Link Functional Class             |     αl term    |     βl Term    |  αi term    |     βi Term    |
+|---------------------------------------|-------------------|------------------|-------------------|------------------|
+|     Interstate (access controlled)    |     0.3           |     6.0          |    2.0           |     2.0         |
+|     All Other                         |     0.15          |     4.0          |    2.0          |     2.0          |
+
 ## VDF Implementation
 The required network variables for the VDF are calculated in the ```prepVDFData``` function of [Master_Runner.py](https://github.com/RSGInc/SOABM/blob/master/template/scripts/Master_Runner.py).  The function starts by reading the ```inputs/vdf_lookup_table.csv```, which contains all the parameters for the VDF.  Next, the function gets all required link and node data, and then it loops through links and calculates all required fields.  The function saves the following user-defined link attributes for the custom VDF DLL to the current version file:
   - vdf_int_fc - intersecting functional class
