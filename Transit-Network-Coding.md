@@ -116,7 +116,7 @@ Transit line run and dwell times are set automatically using congested link trav
 
 1. Set Lines as the active network objects
 2. Switch the dialog to Line Routes and double click the line route of interest
-3. Switch to the Items and time profiles tab as shown in the figure below.  
+3. Switch to the Items and time profiles tab as shown in the figure below (this step is no longer needed as of Visum 2023).  
 4. Make sure the Board, Alight, Stop time, and Run time values are as expected.  It is important to do this after the Set Run and Dwell Times procedure is run by the TAP skimming and assignment procedures since it updates these values.  
 
 ### Line Route Run and Dwell Times
