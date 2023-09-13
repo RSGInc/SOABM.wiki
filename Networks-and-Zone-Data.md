@@ -191,7 +191,7 @@ The version file uses the following VISUM network objects:
 
 | Field         | Description                     |
 |---------------|---------------------------------|
-| EA_Headway    | EA period headway in seconds    |
+| EA_Headway    | EA period headway in seconds (if route not available in the given time period enter 99999)   |
 | AM_Headway    | AM period headway in seconds    |
 | MD_Headway    | MD period headway in seconds    |
 | PM_Headway    | PM period headway in seconds    |
