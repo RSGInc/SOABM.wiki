@@ -40,7 +40,7 @@ TAZ centroids should be the center of activity for automobiles, i.e. where autom
 
 ## Anticipating Developments
 
-Areas in the region that could potentially undergo development in the future should be identified and the analyst should consider separate TAZs even if it falls within a bigger TAZ based on the rules stated above.
+Areas in the region that could potentially undergo development in the future should be identified and the analyst should consider separate TAZs even if the exact development boundaries are fully known in the current year.
 
 ## Methodology for Developing MAZ Boundaries
 
