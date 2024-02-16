@@ -48,7 +48,7 @@ MAZ is the smallest spatial unit of analysis in the ABM and is intended to model
 
 * MAZs should nest within TAZs and they should be coded with the ID of the TAZ it nests in (this coding can be achieved programmatically).
 * As noted earlier, MAZs are used to characterize walk access – hence in areas where there is a significant amount of walk travel (dense developments such as CBD) MAZs should be small enough to walk across.
-* As with TAZ, MAZs should contain homogenous land-use so that measures of density and land use mix are meaningful. For example, if one zone has two distinct areas, one with housing and one with employment, each distinct area should be a separate MAZ.
+* As with TAZ, MAZs should contain homogenous land-use. For example, if one zone has two distinct areas, one with housing and one with employment, each distinct area should be a separate MAZ.
 * MAZs of small irregular shapes should be reviewed and the possibility of merging it with adjacent MAZs should be explored.
 * MAZs that only encompass a roadway element (e.g., a rectangular-shaped MAZ that covers a freeway and no open space, buildings, or households) should be combined with neighboring MAZs.
 * MAZs should recognize physical boundaries. Ideally, if a TAZ is delineated properly there will not be any conflicts of MAZ boundaries with barriers and major facilities. But for a MAZ, care should be taken so as not to cut across streets, unless the street experiences very low volumes or it is an alley. If MAZs encompass land on either side of a higher-level street, they should be split.
