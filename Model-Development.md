@@ -22,8 +22,6 @@ TAZ boundaries should be consistent with political boundaries such as city, coun
 
 Consistency with previous zone boundaries should be maintained whenever possible. This would help preserve valuable socioeconomic data and the capability for comparisons.
 
-[Go to Top](Model-Development#methodology-for-developing-taz-boundaries)
-
 ## Transportation Network
 
 Another factor to consider when delineating TAZ boundary is the highway network. Similar to physical boundaries discussed above, facilities including freeways, expressways, and arterials act as access barriers and hence should not split a TAZ. Arterials are used as TAZ boundaries, because they are frequently used as Census boundaries. Linking connectors to arterials results in better distribution of traffic on the network.
@@ -34,7 +32,7 @@ TAZs should be created such that it has homogenous land-use and socioeconomic ch
 
 ## Uniqueness
 
-Each TAZ should consist of one non-overlapping polygon and should be uniquely identifiable using an identification code. In general, the identification code should be continuous (no skipped IDs) for the set of TAZs in the region. Also, the TAZ system should be contiguous and its coverage should span the study region (MPO in this case).
+Each TAZ should consist of one non-overlapping polygon and should be uniquely identifiable using an identification code. In general, the identification code should be continuous (no skipped IDs) for the set of TAZs in the region (although it can be helpful and common practice to create discrete number series for sub-regions within the model; example MPO is TAZ series 1000, outside the MPO is TAZ series 2000). Also, the TAZ system should be contiguous and its coverage should span the study region (MPO in this case).
 
 ## Centroids
 
