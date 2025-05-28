@@ -434,7 +434,7 @@ It is important to consider occupancy when reviewing these tables. The model gen
 |    Tour_mode    |    Tour mode (see [Table](Model-Outputs#tour-and-trip-modes-codes))    |
 |    Set    |    Transit set ID    |
 
-### Tour and Trip Modes Codes
+### Tour and Trip Modes Codes - Raw CT-RAMP Output
 
 | Code | Mode | Description |
 |------|----------------|------------------------------------------------------------------------------------------------------|
@@ -452,6 +452,20 @@ It is important to consider occupancy when reviewing these tables. The model gen
 | 12 | PNR_SET | Park and Ride transit tour, or   PNR-transit-walk if outbound trip, walk-transit-PNR if inbound trip |
 | 13 | KNR_SET | Kiss and Ride transit tour, or   KNR-transit-walk if outbound trip, walk-transit-KNR if inbound trip |
 | 14 | SCHBUS | School bus |
+
+### Tour and Trip Modes Codes - Processed Through Visualizer Code
+
+| Code | Mode | Description |
+|------|----------------|------------------------------------------------------------------------------------------------------|
+| 1 | DRIVEALONE | Drive alone |
+| 2 | SHARED2HOV | Shared-2 HOV-eligible |
+| 3 | SHARED3HOV | Shared 3+ HOV-eligible |
+| 4 | WALK | Walk |
+| 5 | BIKE | Bike |
+| 6 | WALK_SET | Walk-transit tour, or   walk-transit-walk trip |
+| 7 | PNR_SET | Park and Ride transit tour, or   PNR-transit-walk if outbound trip, walk-transit-PNR if inbound trip |
+| 8 | KNR_SET | Kiss and Ride transit tour, or   KNR-transit-walk if outbound trip, walk-transit-KNR if inbound trip |
+| 9 | SCHBUS | School bus |
 
 ### Time Period Codes
 
