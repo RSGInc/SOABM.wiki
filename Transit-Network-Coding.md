@@ -46,6 +46,7 @@ If transit is chosen in the trip mode choice model, a TAP pair is selected from 
 
 To code a new route in the transit network, follow these steps:
   - Open your scenario version file
+  - It can be helpful to have the stop points established before adding the new lines.  If the stops don't yet exist, add stop points, stop areas and stops along the route at designated stop points prior to adding the line.
   - Select Lines from the Network Table of Contents and Insert object (i.e. the plus sign) in the Network Editor
   - Click on the map to create a Line, set the Name, and set the Transport System (most commonly Bus)
   - Click on the map to create a Line Route, select the new Line, and set the Name.  Currently all routes are coded as round-trip; if coding a new route using this convention, use default Direction.
